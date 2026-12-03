@@ -210,9 +210,11 @@ class Handler(BaseHTTPRequestHandler):
         now = time.time()
         HITS[ip] = [t for t in HITS[ip] if now - t < 3600]
         if len(HITS[ip]) >= 10:
-            return self._json(429, {"error": "Ten live runs an hour per visitor. The recorded run is shown instead."})
-        HITS[ip].append(now)
-        self._json(*LIVE.start(m.group(1)))
+            return self._json(429, {"error": "Ten live runs an hour per visitor. Try again later."})
+        code, body = LIVE.start(m.group(1))
+        if code == 202:  # only runs that started count toward the hourly limit
+            HITS[ip].append(now)
+        self._json(code, body)
 
     def log_message(self, fmt, *args):
         if "/api/" in (args[0] if args else ""):

@@ -22,5 +22,6 @@
 ## Known issues
 
 - The agent's verdicts did not beat one model call on this docs set, and none of its fixes passed; docs-bug verdicts without a passing fix are marked unproven.
+- Three of the agent's four proposed fixes were prose instructions, not code, so their re-runs fail on the first word; the baseline's correct fix for `examples/providers/README.md:63` could not reach the model endpoint in its check (a docsrun fault).
 - Live runs take one example on its own, so an example that needs an earlier step can fail live and pass in the recorded page run.
 - The rules and instructions were written while looking at this same docs set; the numbers are not a held-out test.

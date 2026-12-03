@@ -44,6 +44,8 @@ p,li{max-width:var(--measure)}
 .muted{color:var(--ink-2)}
 /* tally table */
 table{border-collapse:collapse;width:100%}
+.prose table{display:block;overflow-x:auto}
+ol.trace code,.live code,.facts code{overflow-wrap:anywhere}
 th{font-size:11px;color:var(--ink-2);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--ink)}
 td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
 tr.go{cursor:pointer}

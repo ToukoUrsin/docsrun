@@ -27,7 +27,7 @@
  "verdict": {
   "category": "needs_terminal",
   "by": "rule:tty",
-  "explanation": "Without a terminal it printed its usage text and exited 2. Run again in a pseudo-terminal it kept running for 20 s, waiting for input, so it is interactive by design.",
+  "explanation": "Without a terminal it exited 2. Run again in a pseudo-terminal it kept running for 20 s, waiting for input, so it is interactive by design.",
   "evidence": "Choose your model provider:"
  },
  "author_label": {

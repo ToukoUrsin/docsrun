@@ -53,8 +53,9 @@ def triage(item: Item, run: dict) -> dict | None:
         how = f"kept running for {TTY_SECONDS} s, waiting for input" if tty.get("timed_out") else "ran and exited 0"
         first = next((ln.strip() for ln in tty.get("output", "").splitlines() if ln.strip()), "")
         return {"category": "needs_terminal", "by": "rule:tty",
-                "explanation": f"Without a terminal it printed its usage text and exited {run.get('exit_code')}. "
-                               f"Run again in a pseudo-terminal it {how}, so it is interactive by design.",
+                "explanation": (f"Without a terminal it printed its usage text and exited {run.get('exit_code')}. "
+                                if USAGE_ONLY.match(run.get("output", "")) else f"Without a terminal it exited {run.get('exit_code')}. ")
+                               + f"Run again in a pseudo-terminal it {how}, so it is interactive by design.",
                 "evidence": first[:240] or f"pseudo-terminal run: {how}"}
     if run.get("timed_out") and re.search(r"Serving .* at http|Listening on|Uvicorn running|Press Ctrl", out):
         return {"category": "needs_terminal", "explanation": "Starts a long-running server; it was still serving when stopped.",

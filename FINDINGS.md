@@ -2,22 +2,22 @@
 
 # Findings
 
-What we used in OpenMinion 0.1.25, what worked, what broke, and what we would change. Every bug below has a repro in the [repro folder](repro/) or a request id.
+What we used in OpenMinion 0.1.25, what worked, what broke, and what we would change. Findings 1, 2, 4, 6 and 7 have a repro in the [repro folder](repro/); finding 5 has provider request ids; finding 3 is a count measured against a local mock, with the upstream measurement cited.
 
 ## Building blocks tested
 
-| Block                | How docsrun uses it                                                                                    | Result                                                           |
-|----------------------|--------------------------------------------------------------------------------------------------------|------------------------------------------------------------------|
-| Agent execution      | `Agent(...).run()`, one agent per failing example, 15 runs                                             | Worked; 15 of 15 ended with a verdict                            |
-| Tools                | `@tool` functions with typed arguments; read-only tools marked `min_scope="READ_ONLY"`                 | Worked                                                           |
-| Permissions          | `approval_callback` gates `run_candidate`; 21 approvals asked                                          | Worked; read-only tools never asked                              |
-| Structured output    | `output_type=Verdict` (Pydantic)                                                                       | Finding 4                                                        |
-| Forced tools         | `forced_tools=["get_case"]`                                                                            | Worked; the workaround for finding 2                             |
-| Sessions             | `session_id` per example; the docs' own `examples/sdk/sessions.py` run as written                      | Worked for docsrun; the example hit finding 7 in one of our runs |
-| Models and providers | `openminion setup --provider cortensor-portal` in every sandbox; OpenAI-compatible relay for the agent | Findings 1 and 5                                                 |
-| Config and budgets   | `agents.json` brain settings: memory, reflection and fact extraction off; token and tool budgets       | Finding 3                                                        |
-| Diagnostics          | `run_id` and stats on each result; request ids from the provider                                       | Worked                                                           |
-| CLI                  | `openminion --help` trees as evidence for the agent; every shell example in the docs                   | Worked; finding 6                                                |
+| Block                | How docsrun uses it                                                                                    | Result                                                                                             |
+|----------------------|--------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|
+| Agent execution      | `Agent(...).run()`, one agent per failing example, 15 runs                                             | Worked; 15 of 15 ended with a verdict                                                              |
+| Tools                | `@tool` functions with typed arguments; read-only tools marked `min_scope="READ_ONLY"`                 | Worked                                                                                             |
+| Permissions          | `approval_callback` gates `run_candidate`; 21 approvals asked                                          | Worked; read-only tools never asked. Every request was a sandbox run, so the deny path never fired |
+| Structured output    | `output_type=Verdict` (Pydantic)                                                                       | Finding 4                                                                                          |
+| Forced tools         | `forced_tools=["get_case"]`                                                                            | Worked; the workaround for finding 2                                                               |
+| Sessions             | `session_id` per example; the docs' own `examples/sdk/sessions.py` run as written                      | Worked for docsrun; the example hit finding 7 in one of our runs                                   |
+| Models and providers | `openminion setup --provider cortensor-portal` in every sandbox; OpenAI-compatible relay for the agent | Findings 1 and 5                                                                                   |
+| Config and budgets   | `agents.json` brain settings: memory, reflection and fact extraction off; token and tool budgets       | Finding 3                                                                                          |
+| Diagnostics          | `run_id` and stats on each result; request ids from the provider                                       | Worked                                                                                             |
+| CLI                  | `openminion --help` trees as evidence for the agent; every shell example in the docs                   | Worked; finding 6                                                                                  |
 
 ## 1. `setup` writes a config the bare command never reads
 
@@ -27,7 +27,7 @@ Upstream: related to [\#591](https://github.com/openminion/openminion/issues/591
 
 **Steps:** `bash repro/setup_cwd.sh`. **Expected:** the bare launch finds the config setup just wrote. **Actual:** without a terminal, `Default config file not found at ~/.openminion/agents.json`, exit 2, after setup and after following the hint. In a terminal (docsrun's pseudo-terminal re-run of `README.md:82`), the provider chooser `Choose your model provider:` instead of a chat. **Suggestion:** write to the path the bare launch reads, or have the bare launch also look in `./.openminion`, and print the written path.
 
-## 2. Agent instructions are cut to about 600 characters, silently
+## 2. Agent instructions are cut to about 640 characters, silently
 
 Upstream: already open as [\#811](https://github.com/openminion/openminion/issues/811) (reported there as about 860 characters). We confirm it on 0.1.25 with a 640-character cut and show the effect on an agent whose case was in its instructions.
 
@@ -80,7 +80,7 @@ Tools are offered to the model under underscore names (`tool_request`, `memory_w
 
 ## 8. What the docs run found
 
-78 of 167 examples ran as written. Rules explained 74 of the 89 failures, 10 of them after a pseudo-terminal re-run showed the command waiting for input. The agent investigated 15 and called 4 doc bugs. One matches the author's label: [`examples/providers/README.md:63`](#/i/14b221b496) passes `--agent default`, while the page's setup creates the profile `openminion`. None of the agent's 4 fixes passed when docsrun ran them, so none is presented as proven, and 3 docs-bug calls were withdrawn after their fix failed. [The list, with every fix and its re-run](https://hk-2418.fly.dev/#/c/doc_bug).
+78 of 167 examples ran as written. Rules explained 74 of the 89 failures, 10 of them after a pseudo-terminal re-run showed the command waiting for input. The agent investigated 15 and called 4 doc bugs. One matches the author's label: [`examples/providers/README.md:63`](#/i/14b221b496) passes `--agent default`, while the page's setup creates the profile `openminion`. None of the agent's 4 fixes passed when docsrun ran them, so none is presented as proven. Three were written as prose instructions instead of code and the fourth kept placeholders, so none could run as written; the one-call baseline's command for the real bug was right but its check failed because the sandbox could not reach the model endpoint (connection refused), a docsrun fault. Also, and 3 docs-bug calls were withdrawn after their fix failed. [The list, with every fix and its re-run](https://hk-2418.fly.dev/#/c/doc_bug).
 
 **Honest result:** on this docs set the agent did not beat one model call with the same facts: its category matched the author's labels 10 of 15 times, the one call 12 of 15, using 432 model calls against 15. What did the work was evidence: running every example, re-running in a pseudo-terminal, and running every proposed fix. The pseudo-terminal re-run also corrected five of the author's own labels.
 

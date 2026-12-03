@@ -1,6 +1,6 @@
 # docsrun
 
-Runs every code example in the OpenMinion 0.1.25 docs exactly as written, explains each failure with rules, a pseudo-terminal re-run and an OpenMinion agent, and counts a fix only after it runs.
+Runs every code example in the OpenMinion 0.1.25 docs exactly as written, sorts each failure by cause with rules, a pseudo-terminal re-run and an OpenMinion agent, and counts a fix only after it runs.
 
 **Live:** https://hk-2418.fly.dev (open any failing example and press *Run this example live*)
 
@@ -17,7 +17,7 @@ Runs every code example in the OpenMinion 0.1.25 docs exactly as written, explai
 - Model: hk-llm-relay gpt-6-luna; 432 agent model calls, median 66.7 s per investigation, review took 2861 s. Source: `web/data/numbers.json`.
 <!-- numbers:end -->
 
-On this docs set the agent did not beat one model call with the same facts, and none of its fixes passed; the evidence steps (running every example, the pseudo-terminal re-run, running every fix) did the work. Details: FINDINGS.md, section 8.
+On this docs set the agent did not beat one model call with the same facts, and none of its fixes passed: three were prose instructions rather than code and one kept placeholders. The evidence steps (running every example, the pseudo-terminal re-run, running every fix) did the work. Details: FINDINGS.md, section 8.
 
 Every number above and on the site comes from one file, `web/data/numbers.json`, written by `docsrun publish` from the recorded review (`web/data/items/*.json` holds each example's run, verdict, agent steps and request ids).
 
@@ -69,7 +69,7 @@ Any OpenAI-compatible endpoint can be set, Cortensor Portal included (`DOCSRUN_A
 Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md) and the site's Findings page. Product feedback in priority order: [WHAT_WE_LEARNED.md](WHAT_WE_LEARNED.md).
 
 1. `setup` writes a config the bare `openminion` command never reads (`repro/setup_cwd.sh`).
-2. `Agent(instructions=...)` is cut to about 600 characters, silently (`repro/instructions_cut.py`; open upstream as #811).
+2. `Agent(instructions=...)` is cut to about 640 characters, silently (`repro/instructions_cut.py`; open upstream as #811).
 3. One SDK turn costs 7 to 8 model calls (see upstream #777).
 4. `output_type` is never shown to the model (`repro/output_schema.py`; open upstream as #853).
 5. Cortensor Portal: default turns timed out on 2026-12-03 (request ids in FINDINGS.md).
@@ -78,7 +78,7 @@ Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md
 
 ## Real, synthetic, simulated
 
-- Real: every run, verdict, fix and request id in `web/data` comes from one recorded review of the unmodified OpenMinion 0.1.25 docs (tag `19ec40cd`). Live runs on the site are real runs on the server.
+- Real: every run, verdict, fix and request id in `web/data` comes from one recorded review of the unmodified OpenMinion 0.1.25 docs (tag `19ec40cd`), run with docsrun d1ec708 on the author's machine (paths to its Python packages are shown as `<venv>/`). Live runs on the site are real runs on the server.
 - Model: the recorded review and the live site use gpt-6-luna through a capped OpenAI-compatible relay. The Cortensor Portal measurements in FINDINGS.md are separate real runs, with request ids.
 - Nothing is simulated. Three repros (`repro/instructions_cut.py`, `output_schema.py`, `tool_name_history.py`) use a local stand-in model to show what OpenMinion sends; the failures they show were first seen in the real review.
 - The verdict accuracy line compares against labels the author assigned by hand (`labels.json`), after reading each failure's output and, for most, the verdicts. Treat it as one reader's check, not a blind benchmark. Five labels were changed after docsrun's pseudo-terminal re-run showed a different cause than the author had assumed; each changed label says so in its note.
@@ -86,7 +86,9 @@ Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md
 ## Limits
 
 - The sandbox is a temporary directory with resource limits, not a container. Fine for a project's own docs; do not point it at untrusted ones.
-- Verdict categories are a model's judgement; the proven-fix count is not, because each fix was run.
+- "Ran as written" means exit code 0. An example that exits 0 with an unhelpful answer counts as ran (`examples/sdk/sessions.py` asked a clarifying question and exited 0).
+- Verdict categories are a model's judgement, and they vary between runs; the proven-fix count is not, because each fix was run.
+- Fix checks run the proposed fix as written. A fix written as prose fails on its first word; the site says so on that example. In the recorded review the baseline's fix for `examples/providers/README.md:63` was the right command but its check could not reach the model endpoint (connection refused), a docsrun fault.
 - The rules and the agent's instructions were written while looking at this same docs set, so the numbers are not a held-out test.
 - Live runs take one example on its own, so an example that depends on an earlier step can fail live and pass in the recorded page run.
 - The live site allows one run at a time and a daily ceiling, because model calls are capped.

@@ -11,7 +11,7 @@
   "exit_code": 1,
   "seconds": 4.5,
   "timed_out": false,
-  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-075570329c0f-ui_lv_4o/work/_docsrun_af9408d9.py\", line 3, in <module>\n    runtime = APIRuntime.from_config_path(\"agents.json\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 210, in from_config_path\n    manager = ConfigManager.load(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/base/config/manager.py\", line 63, in load\n    raise ConfigManagerError(f\"config file not found: {resolved_config_path}\")\nopenminion.base.config.manager.ConfigManagerError: config file not found: /tmp/docsrun-075570329c0f-ui_lv_4o/work/agents.json\n",
+  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-075570329c0f-ui_lv_4o/work/_docsrun_af9408d9.py\", line 3, in <module>\n    runtime = APIRuntime.from_config_path(\"agents.json\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<venv>/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 210, in from_config_path\n    manager = ConfigManager.load(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"<venv>/lib/python3.12/site-packages/openminion/base/config/manager.py\", line 63, in load\n    raise ConfigManagerError(f\"config file not found: {resolved_config_path}\")\nopenminion.base.config.manager.ConfigManagerError: config file not found: /tmp/docsrun-075570329c0f-ui_lv_4o/work/agents.json\n",
   "ok": false
  },
  "agent": {

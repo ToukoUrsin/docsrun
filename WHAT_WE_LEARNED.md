@@ -10,7 +10,7 @@ Product feedback for OpenMinion 0.1.25 from building docsrun. Each point links t
 
 ## Make the SDK honest about limits
 
-4. **Warn when instructions are cut** (finding 2, open as #811). About 600 characters of `Agent(instructions=...)` reach the model; the rest is cut inside the prompt with no warning to the caller. Our first investigator answered about examples it had never seen; a warning, or a larger identity budget for SDK instructions, would have pointed straight at the cause.
+4. **Warn when instructions are cut** (finding 2, open as #811). About 640 characters of `Agent(instructions=...)` reach the model; the rest is cut inside the prompt with no warning to the caller. Our first investigator answered about examples it had never seen; a warning, or a larger identity budget for SDK instructions, would have pointed straight at the cause.
 5. **A lean mode for SDK agents** (finding 3, measured in #777). Each `run()` wraps the tool calls in an entry call, a freshness classifier, continue checks and a closure judge: 7 to 8 calls for a one-tool turn. On a slow provider that multiplies latency; on Portal it was the difference between an answer and a timeout (finding 5).
 6. **Say what is wrong** (finding 6). `openminion --dir` without a terminal prints 137 lines of usage and exits 1; `--add-dir` already prints the right one-line error.
 

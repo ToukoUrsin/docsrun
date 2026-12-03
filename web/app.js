@@ -15,7 +15,7 @@ const STAMP = {
 };
 const ABOUT = {
   ran: "Ran to the end with exit code 0, exactly as written.",
-  doc_bug: "The docs say something 0.1.25 does not do: a command, flag, API, path or output that is wrong for this release. These are worth fixing first.",
+  doc_bug: "The agent's call that the docs say something 0.1.25 does not do: a command, flag, API, path or output that is wrong for this release. A call is proven only when its fix runs; each page also shows the author's label.",
   runtime_bug: "The docs look right, but OpenMinion itself crashed or misbehaved.",
   model_output: "Code and docs are fine; the model's answer did not have the shape the example expects.",
   depends_on_earlier: "Fails only because an earlier step on the same page did not happen.",
@@ -40,7 +40,7 @@ function show(html, title) {
   document.title = (title ? title + " · " : "") + "docsrun";
   window.scrollTo(0, 0);
 }
-function fail(e) { show('<h1 style="margin-top:56px">Could not load this page.</h1><p class="lead">' + esc(e.message) + '. Reload to try again.</p>'); }
+function fail(e) { const nf = /404|not found/i.test(e.message); show('<h1 style="margin-top:56px">' + (nf ? "No such page." : "Could not load this page.") + '</h1><p class="lead">' + (nf ? 'It is not in this report. <a href="#/">Back to the report</a>.' : esc(e.message) + ". Reload to try again.") + "</p>"); }
 
 async function report() {
   setNav("");
@@ -65,7 +65,7 @@ async function report() {
     '<table><thead><tr><th>Verdict</th><th>Meaning</th><th class="barcell"></th><th style="text-align:right">Count</th></tr></thead><tbody>' + rows + "</tbody></table>" +
     '<p class="note" style="margin-top:14px">Plus <a href="#/c/ran">' + n.ran_as_written + " that ran</a>. Every row opens the examples behind it, and every example shows its run, its verdict and the agent's steps.</p>" +
     '<nav class="next" aria-label="Next">' +
-      '<a href="#/c/doc_bug"><span>The docs bugs, with the fixes that ran</span><span>' + (n.by_category.doc_bug || 0) + "</span></a>" +
+      '<a href="#/c/doc_bug"><span>The agent's docs-bug calls, with their fix re-runs</span><span>' + (n.by_category.doc_bug || 0) + "</span></a>" +
       '<a href="#/findings"><span>What we learned about OpenMinion</span><span>Findings</span></a>' +
       '<a href="#/method"><span>How it works, and how to reproduce it</span><span>Method</span></a>' +
     "</nav>", "OpenMinion 0.1.25 docs, run as written");
@@ -77,7 +77,8 @@ async function category(cat) {
   const r = await get("/data/report.json");
   const list = r.items.filter((i) => (cat === "ran" ? i.ok : i.category === cat));
   list.sort((a, b) => (b.fix_verified - a.fix_verified) || a.page.localeCompare(b.page) || a.line - b.line);
-  const name = cat === "ran" ? "Ran as written" : r.categories[cat] || cat;
+  if (cat !== "ran" && !(cat in r.categories)) throw new Error("404");
+  const name = cat === "ran" ? "Ran as written" : r.categories[cat];
   show('<p class="crumb"><a href="#/">Report</a></p><h1>' + esc(name) + '</h1><p class="lead">' + esc(ABOUT[cat] || "") + "</p>" +
     '<p class="muted" style="margin:28px 0 10px">' + list.length + (list.length === 1 ? " example" : " examples") + "</p>" +
     '<ul class="rows">' + list.map((i) => '<li><a href="#/i/' + i.id + '"><span class="where">' + where(i) + "</span><code>" + esc(i.head) + "</code>" +
@@ -110,7 +111,7 @@ function verdictBlock(v, fix, label) {
 }
 function fixBlock(v, fix) {
   if (!v || !v.fixed_code) return "";
-  return "<h3>Proposed fix</h3><pre>" + esc(v.fixed_code) + "</pre>" + (fix ? '<p class="facts">Sandbox re-run: <b>' + (fix.ok ? "passed" : "failed") + "</b> exit " + fix.exit_code + (fix.timed_out ? ", timed out" : "") + " in " + fix.seconds + " s</p>" + (fix.ok && fix.runs_example === false ? '<p class="note">' + SKIPS + "</p>" : "") +
+  return "<h3>Proposed fix</h3><pre>" + esc(v.fixed_code) + "</pre>" + (fix ? '<p class="facts">Sandbox re-run: <b>' + (fix.ok ? "passed" : "failed") + "</b> exit " + fix.exit_code + (fix.timed_out ? ", timed out" : "") + " in " + fix.seconds + " s</p>" + (!fix.ok && fix.exit_code === 127 ? '<p class="note">The proposed fix is written as prose, not as code that runs, so the re-run fails on its first word.</p>' : "") + (fix.ok && fix.runs_example === false ? '<p class="note">' + SKIPS + "</p>" : "") +
     (fix.ok ? "" : '<details><summary>Re-run output</summary><pre class="out">' + esc(fix.output) + "</pre></details>") : "");
 }
 function calls(list) {

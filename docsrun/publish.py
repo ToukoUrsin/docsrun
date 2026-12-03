@@ -3,9 +3,12 @@ report.json (the list) and one record per item. Run on the final commit; the sit
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
+
+from .triage import USAGE_ONLY
 
 CATEGORY_NAMES = {
     "doc_bug": "Docs are wrong for 0.1.25",
@@ -63,6 +66,23 @@ def render_readme(path: Path, n: dict) -> None:
         head, rest = text.split(a, 1)
         _, tail = rest.split(b, 1)
         path.write_text(head + a + "\n" + readme_block(n) + "\n" + b + tail)
+
+
+VENV_PATH = re.compile(r"/[^\s\"']*?/\.venv/")
+OLD_TTY = re.compile(r"Without a terminal it printed its usage text and exited (\d+)\. ")
+
+
+def _public(text: str) -> str:
+    """Published records name the interpreter's packages as <venv>/..., not the build machine's directories."""
+    return VENV_PATH.sub("<venv>/", text)
+
+
+def _tty_text(r: dict) -> dict:
+    """Records made before the tty rule checked its wording: say 'printed its usage text' only when it did."""
+    v = r.get("verdict") or {}
+    if v.get("by") == "rule:tty" and not USAGE_ONLY.match(r["run"].get("output", "")):
+        r = {**r, "verdict": {**v, "explanation": OLD_TTY.sub(r"Without a terminal it exited \1. ", v.get("explanation", ""))}}
+    return r
 
 
 def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels_path: Path | None = None) -> dict:
@@ -148,6 +168,7 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
     labels_all = json.loads(labels_path.read_text()) if labels_path and labels_path.exists() else {}
     report = []
     for r in recs:
+        r = _tty_text(r)
         if r["id"] in labels_all:
             r = {**r, "author_label": labels_all[r["id"]]}
         v = r.get("verdict") or {}
@@ -155,7 +176,7 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
                        "head": r["code"].strip().splitlines()[0][:110] if r["code"].strip() else "",
                        "ok": r["run"]["ok"], "category": None if r["run"]["ok"] else cat(r), "by": v.get("by"),
                        "fix_verified": _fix_ok(r.get("agent"))})
-        (out_dir / "items" / f"{r['id']}.json").write_text(json.dumps(r, indent=1))
+        (out_dir / "items" / f"{r['id']}.json").write_text(_public(json.dumps(r, indent=1)))
     (out_dir / "report.json").write_text(json.dumps({"categories": CATEGORY_NAMES, "items": report}, indent=1))
     (out_dir / "numbers.json").write_text(json.dumps(numbers, indent=1))
     return numbers
