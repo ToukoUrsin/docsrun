@@ -31,7 +31,7 @@ VENV_BIN = Path(os.environ.get("DOCSRUN_VENV_BIN", "/opt/venv/bin"))
 AGENT_HOME = Path(os.environ.get("DOCSRUN_AGENT_HOME", "/tmp/docsrun-agent"))
 LIVE_PER_DAY = int(os.environ.get("DOCSRUN_LIVE_PER_DAY", "60"))
 TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
-         ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain"}
+         ".woff2": "font/woff2", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".txt": "text/plain", ".mp4": "video/mp4"}
 
 
 class Live:
@@ -157,8 +157,10 @@ HITS: dict[str, list[float]] = defaultdict(list)
 class Handler(BaseHTTPRequestHandler):
     server_version = "docsrun"
 
-    def _send(self, code: int, body: bytes, ctype: str, cache: str = "no-store") -> None:
+    def _send(self, code: int, body: bytes, ctype: str, cache: str = "no-store", headers: dict | None = None) -> None:
         self.send_response(code)
+        for k, v in (headers or {}).items():
+            self.send_header(k, v)
         self.send_header("content-type", ctype)
         self.send_header("content-length", str(len(body)))
         self.send_header("cache-control", cache)
@@ -183,11 +185,22 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(*LIVE.get(m.group(1), int(q.group(1)) if q else 0))
         if path in ("/", "/index.html"):
             path = "/index.html"
+        if path == "/video":
+            path = "/video.mp4"
         f = (WEB / path.lstrip("/")).resolve()
         if not str(f).startswith(str(WEB.resolve())) or not f.is_file():
             return self._send(404, b"not found", "text/plain")
         cache = "public, max-age=31536000, immutable" if f.suffix == ".woff2" else "public, max-age=60"
-        self._send(200, f.read_bytes(), TYPES.get(f.suffix, "application/octet-stream"), cache)
+        data, ctype = f.read_bytes(), TYPES.get(f.suffix, "application/octet-stream")
+        rng = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("range") or "")
+        if rng and (rng.group(1) or rng.group(2)):  # byte ranges, so the demo video can be played and seeked
+            n = len(data)
+            start, end = (int(rng.group(1)), int(rng.group(2) or n - 1)) if rng.group(1) else (max(0, n - int(rng.group(2))), n - 1)
+            end = min(end, n - 1)
+            if start >= n or start > end:
+                return self._send(416, b"", ctype, cache, {"content-range": f"bytes */{n}"})
+            return self._send(206, data[start:end + 1], ctype, cache, {"content-range": f"bytes {start}-{end}/{n}", "accept-ranges": "bytes"})
+        self._send(200, data, ctype, cache, {"accept-ranges": "bytes"})
 
     def do_POST(self):  # noqa: N802
         m = re.fullmatch(r"/api/run/([a-f0-9]{10})", self.path.split("?")[0])

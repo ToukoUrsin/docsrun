@@ -4,6 +4,8 @@ Runs every code example in the OpenMinion 0.1.25 docs exactly as written, explai
 
 **Live:** https://hk-2418.fly.dev (open any failing example and press *Run this example live*)
 
+**Demo video (1:40):** https://hk-2418.fly.dev/video
+
 ## The numbers
 
 <!-- numbers:start -->
