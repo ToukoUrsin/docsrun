@@ -185,6 +185,13 @@ def cli_help_for(sb: PageSandbox, cmd: str) -> str:
     return ""
 
 
+def last_error_line(output: str) -> str:
+    """The last line that reads like an error: in a traceback the final line names the cause."""
+    hits = [ln.strip() for ln in output.splitlines()
+            if re.search(r"(Error|Exception|error:|failed|not found|No such file|Traceback)", ln) and " INFO " not in ln]
+    return hits[-1][:400] if hits else ""
+
+
 def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[Item, dict]] | None = None,
                 changed: list[str] | None = None, setup_log: list[dict] | None = None) -> str:
     what = {"python": "Python block", "shell": "shell command", "example": "example script"}[item.kind]
@@ -213,6 +220,8 @@ def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[
         if failed:
             lines += ["Setup lines that failed: " + "; ".join(f"{s['line']} -> exit {s['exit_code']}: {s['output'][-200:]}" for s in failed), ""]
     lines += [f"Run exactly as written, it {result} {run.get('seconds')} s. Last output:", _clip(run.get("output", ""), 2000)]
+    if err := last_error_line(run.get("output", "")):
+        lines += ["", "Last error line in the output: " + err]
     if help_text:
         lines += ["", "Help text of the installed CLI for this command:", help_text]
     return "\n".join(lines)

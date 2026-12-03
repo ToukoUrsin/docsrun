@@ -720,10 +720,12 @@
    "ATTEMPT_PARENT=\"$(dirname \"$OPENMINION_ROOT\")/workspace-tmp/blockchain-testnet-write-$ATTEMPT_ID\"",
    "WRITE_CONFIG=\"$ATTEMPT_PARENT/testnet-write.json\"",
    "ATTEMPT_ROOT=\"$ATTEMPT_PARENT/$ATTEMPT_ID\"",
+   "mkdir -p \"$ATTEMPT_PARENT\"",
+   "cp tests/e2e/fixtures/blockchain/testnet_write.example.json \"$WRITE_CONFIG\"",
+   "chmod 700 \"$ATTEMPT_PARENT\"",
+   "chmod 600 \"$WRITE_CONFIG\"",
    "PY=.venv/bin/python3.11",
-   "export OPENMINION_BLOCKCHAIN_TESTNET_WRITE_CONFIG=\"$WRITE_CONFIG\"",
-   "PYTHONPATH=src \"$PY\" - <<'PY'",
-   "OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_SOURCE_COMMIT=\"$APPROVED_SHA\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_CONFIG_SHA256=\"$CONFIG_SHA256\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_PARENT_ROOT=\"$ATTEMPT_PARENT\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_ATTEMPT_ROOT=\"$ATTEMPT_ROOT\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_CHAIN_ID=\"$CHAIN_ID\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_GENESIS_HASH=\"$GENESIS_HASH\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_CHECKPOINT_DIGEST=\"$CHECKPOINT_DIGEST\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_RPC_ORIGIN=\"$RPC_ORIGIN\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_SIGNER_ADDRESS=\"$SIGNER_ADDRESS\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_CONTRACT_ADDRESS=\"$CONTRACT_ADDRESS\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_FUNCTION_SIGNATURE=\"$FUNCTION_SIGNATURE\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_ARGUMENTS_DIGEST=\"$ARGUMENTS_DIGEST\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_VALUE_WEI=\"$VALUE_WEI\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_MAX_TOTAL_FEE_WEI=\"$MAX_TOTAL_FEE_WEI\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_CONFIRMATION_DEPTH=\"$CONFIRMATION_DEPTH\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_MAX_DURATION_SECONDS=\"$MAX_DURATION_SECONDS\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_PRECONDITION_DIGEST=\"$PRECONDITION_DIGEST\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_POSTCONDITION_DIGEST=\"$POSTCONDITION_DIGEST\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_ATTEMPT_ID=\"$ATTEMPT_ID\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_OPERATOR_ID=\"$OPERATOR_ID\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_MUTATION_INVOCATIONS=1 OPENMINION_BLOCKCHAIN_TESTNET_WRITE_APPROVED_MAX_BROADCASTS=1 OPENMINION_BLOCKCHAIN_TESTNET_WRITE_CONFIG=\"$WRITE_CONFIG\" OPENMINION_BLOCKCHAIN_TESTNET_WRITE_E2E=1 \"$PY\" tests/e2e/runners/run_blockchain_testnet_write.py"
+   "export OPENMINION_BLOCKCHAIN_TESTNET_WRITE_CONFIG=\"$WRITE_CONFIG\""
   ]
  },
  {
@@ -877,6 +879,16 @@
   "preamble": []
  },
  {
+  "id": "9e5bfdab7a",
+  "page": "docs/runtime-database-upgrades.md",
+  "line": 538,
+  "kind": "shell",
+  "code": "OPENMINION_AGENT_ID=AGENT openminion tools run task.list --runtime-source inproc --json '{\"limit\": 50}'",
+  "heading": "Memory consolidation jobs from earlier packages",
+  "context": "`paused` with `enabled: false`, and its `last_run` failed with the message above. The `tasks` commands act on the default agent's tasks; add `--agent-id AGENT` for another agent's. `openminion tools run` acts as the agent `openminion`, whatever the default agent is. For another agent, set `OPENMINION_AGENT_ID` and run the tool in this process:",
+  "preamble": []
+ },
+ {
   "id": "0bfd724a51",
   "page": "docs/runtime-database-upgrades.md",
   "line": 555,
@@ -884,9 +896,7 @@
   "code": "openminion tools run task.consolidate_memory --json '{\"interval_hours\": 12, \"batch_limit\": 8}'",
   "heading": "Memory consolidation jobs from earlier packages",
   "context": "`openminion tasks cancel TASK_ID --json`, which also works on a job that its failed run paused. A cancelled job cannot be resumed next to its replacement. `openminion tasks pause TASK_ID --json` also stops a job that has not run yet, but leaves it resumable. 3. Create the replacement through `task.consolidate_memory`, with the same settings:",
-  "preamble": [
-   "OPENMINION_AGENT_ID=AGENT openminion tools run task.list --runtime-source inproc --json '{\"limit\": 50}'"
-  ]
+  "preamble": []
  },
  {
   "id": "5b4b5fa456",
@@ -1382,7 +1392,8 @@
   "heading": "Graph Viewer Example",
   "context": "This example opens OpenMinion's visual graph lens over a small third-brain provider envelope. It is intentionally static: the envelope is a checked-in sample of the shape a document, code, or artifact graph provider can expose to GraphFakos. From the package root, copy the two fixtures into an isolated runtime home so the example does not write state into the tracked examples tree:",
   "preamble": [
-   "graph_home=\"$(mktemp -d)\""
+   "graph_home=\"$(mktemp -d)\"",
+   "cp examples/graph-viewer/agents.json examples/graph-viewer/repo-viewer-envelope.json \"$graph_home/\""
   ]
  },
  {
@@ -1394,7 +1405,8 @@
   "heading": "Graph Viewer Example",
   "context": "This example opens OpenMinion's visual graph lens over a small third-brain provider envelope. It is intentionally static: the envelope is a checked-in sample of the shape a document, code, or artifact graph provider can expose to GraphFakos. From the package root, copy the two fixtures into an isolated runtime home so the example does not write state into the tracked examples tree:",
   "preamble": [
-   "graph_home=\"$(mktemp -d)\""
+   "graph_home=\"$(mktemp -d)\"",
+   "cp examples/graph-viewer/agents.json examples/graph-viewer/repo-viewer-envelope.json \"$graph_home/\""
   ]
  },
  {
@@ -1406,7 +1418,8 @@
   "heading": "Graph Viewer Example",
   "context": "For a no-browser proof:",
   "preamble": [
-   "graph_home=\"$(mktemp -d)\""
+   "graph_home=\"$(mktemp -d)\"",
+   "cp examples/graph-viewer/agents.json examples/graph-viewer/repo-viewer-envelope.json \"$graph_home/\""
   ]
  },
  {
@@ -1418,7 +1431,8 @@
   "heading": "Graph Viewer Example",
   "context": "For host-app integration, start with the JSON probe:",
   "preamble": [
-   "graph_home=\"$(mktemp -d)\""
+   "graph_home=\"$(mktemp -d)\"",
+   "cp examples/graph-viewer/agents.json examples/graph-viewer/repo-viewer-envelope.json \"$graph_home/\""
   ]
  },
  {
@@ -1639,8 +1653,7 @@
   "context": "Stage the matching skill:",
   "preamble": [
    "lab_socket='unix:///absolute/path/to/docker.sock'",
-   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'",
-   "lab_target_id=$(docker --host \"$lab_socket\" run --detach --name openminion-security-target --pull=never --network=none --read-only --user=10001:10001 --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --cpus=0.5 --memory=67108864 --restart=no --no-healthcheck --entrypoint=python3 \"$lab_target_image\" -B -u -c '"
+   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'"
   ]
  },
  {
@@ -1653,8 +1666,7 @@
   "context": "Record the returned `version_hash` and admit that exact version. Use `none` only for first admission; otherwise supply the current active version hash.",
   "preamble": [
    "lab_socket='unix:///absolute/path/to/docker.sock'",
-   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'",
-   "lab_target_id=$(docker --host \"$lab_socket\" run --detach --name openminion-security-target --pull=never --network=none --read-only --user=10001:10001 --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --cpus=0.5 --memory=67108864 --restart=no --no-healthcheck --entrypoint=python3 \"$lab_target_image\" -B -u -c '"
+   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'"
   ]
  },
  {
@@ -1667,8 +1679,7 @@
   "context": "Load the identity and start Focus without project context:",
   "preamble": [
    "lab_socket='unix:///absolute/path/to/docker.sock'",
-   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'",
-   "lab_target_id=$(docker --host \"$lab_socket\" run --detach --name openminion-security-target --pull=never --network=none --read-only --user=10001:10001 --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --cpus=0.5 --memory=67108864 --restart=no --no-healthcheck --entrypoint=python3 \"$lab_target_image\" -B -u -c '"
+   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'"
   ]
  },
  {
@@ -1681,8 +1692,7 @@
   "context": "Load the identity and start Focus without project context:",
   "preamble": [
    "lab_socket='unix:///absolute/path/to/docker.sock'",
-   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'",
-   "lab_target_id=$(docker --host \"$lab_socket\" run --detach --name openminion-security-target --pull=never --network=none --read-only --user=10001:10001 --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=32 --cpus=0.5 --memory=67108864 --restart=no --no-healthcheck --entrypoint=python3 \"$lab_target_image\" -B -u -c '"
+   "lab_target_image='target-repository@sha256:APPROVED_DIGEST'"
   ]
  },
  {
@@ -1806,16 +1816,6 @@
   "preamble": []
  },
  {
-  "id": "9adeaafc20",
-  "page": "examples/modules/sample/__main__.py",
-  "line": 1,
-  "kind": "example",
-  "code": "python examples/modules/sample/__main__.py",
-  "heading": "examples/modules/sample/__main__.py",
-  "context": "",
-  "preamble": []
- },
- {
   "id": "2cc1eff1ec",
   "page": "examples/modules/sample/cli.py",
   "line": 1,
@@ -1836,16 +1836,6 @@
   "preamble": []
  },
  {
-  "id": "e7465c1028",
-  "page": "examples/sdk/delegation.py",
-  "line": 1,
-  "kind": "example",
-  "code": "python examples/sdk/delegation.py",
-  "heading": "examples/sdk/delegation.py",
-  "context": "Run a bounded subagent or expose a peer Agent as a handoff.",
-  "preamble": []
- },
- {
   "id": "3c99715023",
   "page": "examples/sdk/error_handling.py",
   "line": 1,
@@ -1853,16 +1843,6 @@
   "code": "python examples/sdk/error_handling.py",
   "heading": "examples/sdk/error_handling.py",
   "context": "Handle provider, turn deadline and structured-output failures explicitly.",
-  "preamble": []
- },
- {
-  "id": "b8918f475b",
-  "page": "examples/sdk/provider_switching.py",
-  "line": 1,
-  "kind": "example",
-  "code": "python examples/sdk/provider_switching.py",
-  "heading": "examples/sdk/provider_switching.py",
-  "context": "Run the same Agent program through any configured agent profile.",
   "preamble": []
  },
  {
@@ -1903,26 +1883,6 @@
   "code": "python examples/sdk/submitted_stream.py",
   "heading": "examples/sdk/submitted_stream.py",
   "context": "Stream one submitted turn through the public runtime handle.",
-  "preamble": []
- },
- {
-  "id": "6a160901be",
-  "page": "examples/sdk/tool_agent.py",
-  "line": 1,
-  "kind": "example",
-  "code": "python examples/sdk/tool_agent.py",
-  "heading": "examples/sdk/tool_agent.py",
-  "context": "Run a tool-using Agent with a verifiable first tool call.",
-  "preamble": []
- },
- {
-  "id": "717e5fe082",
-  "page": "examples/starter/quickstart.py",
-  "line": 1,
-  "kind": "example",
-  "code": "python examples/starter/quickstart.py",
-  "heading": "examples/starter/quickstart.py",
-  "context": "Run one Agent turn with the configured OpenMinion runtime.",
   "preamble": []
  }
 ]

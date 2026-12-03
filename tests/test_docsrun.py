@@ -190,5 +190,13 @@ class CategoryTest(unittest.TestCase):
         self.assertIsNone(parse_verdict('{"category": "weird", "explanation": "x"}'))
 
 
+class ErrorLineTest(unittest.TestCase):
+    def test_last_error_line(self):
+        from docsrun.investigate import last_error_line
+        out = "Traceback (most recent call last):\n  File x\nRuntimeError: no loop\n\nINFO ok\nProviderError: HTTP 400: bad name\n"
+        self.assertEqual(last_error_line(out), "ProviderError: HTTP 400: bad name")
+        self.assertEqual(last_error_line("all good"), "")
+
+
 if __name__ == "__main__":
     unittest.main()

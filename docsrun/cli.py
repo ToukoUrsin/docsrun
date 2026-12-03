@@ -57,6 +57,9 @@ def cmd_review(a) -> int:
     out = Path(a.out)
     records: list[dict] = []
     t0 = time.time()
+    from .publish import _git
+    here = Path(__file__).parent
+    commit = _git("rev-parse", "--short", "HEAD", cwd=here) + ("-dirty" if _git("status", "--porcelain", "docsrun", cwd=here.parent) else "")
 
     def emit(ev: dict) -> None:
         if ev["type"] == "item":
@@ -66,12 +69,12 @@ def cmd_review(a) -> int:
             print(f"{'ok ' if ev['run']['ok'] else 'ERR'} {ev['page']}:{ev['line']} {ev['code'][:60]!r} "
                   f"-> {v.get('category', '')} {v.get('by', '')} {'FIX-OK' if fix.get('ok') else ''}", flush=True)
             out.write_text(json.dumps({"sandbox_model": sandbox_ep.label if sandbox_ep else None,
-                                       "agent_model": agent_ep.label, "started": t0, "records": records}, indent=1))
+                                       "agent_model": agent_ep.label, "docsrun_commit": commit, "started": t0, "records": records}, indent=1))
 
     extra = review(Path(a.corpus), Path(a.venv_bin), items, sandbox_ep, agent_ep, Path(a.agent_home), emit,
                    with_oneshot=not a.no_oneshot, use_agent=not a.no_agent, rpm=a.rpm)
     out.write_text(json.dumps({"sandbox_model": sandbox_ep.label if sandbox_ep else None, "agent_model": agent_ep.label,
-                               "started": t0, "finished": time.time(), "records": records, **extra}, indent=1))
+                               "docsrun_commit": commit, "started": t0, "finished": time.time(), "records": records, **extra}, indent=1))
     print(f"{len(records)} items in {time.time() - t0:.0f}s -> {out}")
     return 0
 

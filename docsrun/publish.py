@@ -120,7 +120,7 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
         "sandbox_model": rv.get("sandbox_model"),
         "review_seconds": round((rv.get("finished") or 0) - (rv.get("started") or 0)),
         "review_finished": rv.get("finished"),
-        "docsrun_commit": _git("rev-parse", "--short", "HEAD", cwd=Path(__file__).parent),
+        "docsrun_commit": rv.get("docsrun_commit") or _git("rev-parse", "--short", "HEAD", cwd=Path(__file__).parent),
     }
     if baseline_path and baseline_path.exists():
         b = json.loads(baseline_path.read_text())["results"]
