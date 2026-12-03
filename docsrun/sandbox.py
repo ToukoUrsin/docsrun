@@ -90,6 +90,27 @@ class PageSandbox:
         if self.seeded:
             self.env["CORTENSOR_API_KEY"] = endpoint.api_key
             self._seed()
+        self._baseline = self._snapshot()
+
+    def _snapshot(self) -> dict[str, float]:
+        snap: dict[str, float] = {}
+        for base, label in ((self.home, "~"), (self.work, ".")):
+            for dirpath, dirnames, filenames in os.walk(base):
+                dirnames[:] = [d for d in dirnames if d not in ("__pycache__", ".git", "node_modules")]
+                for f in filenames:
+                    p = Path(dirpath) / f
+                    try:
+                        snap[f"{label}/{p.relative_to(base)}"] = p.stat().st_mtime
+                    except OSError:
+                        pass
+        return snap
+
+    def changed_files(self, limit: int = 30) -> list[str]:
+        """Files the page's examples created or changed so far, in the sandbox HOME (~) and the docs tree (.)."""
+        now = self._snapshot()
+        out = [f"{p} ({'new' if p not in self._baseline else 'changed'})" for p, m in sorted(now.items())
+               if self._baseline.get(p) != m]
+        return out[:limit] + ([f"... and {len(out) - limit} more"] if len(out) > limit else [])
 
     def _seed(self) -> None:
         """Configure a default provider the way a Cortensor builder does (setup with the Portal preset),

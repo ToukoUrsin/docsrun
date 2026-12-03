@@ -49,7 +49,8 @@ example, how it failed and the rules. Then use at most 4 more tool calls. Answer
 
 RULES = """It failed when run exactly as written in a clean sandbox (fresh HOME, openminion==0.1.25 installed, a
 working model provider configured unless the page sets one up itself, the docs tree as the working directory).
-Find out why with the tools; do not guess.
+Find out why with the tools; do not guess. When an error says a file or setting is missing, compare where the
+command looks with the files the page created.
 
 Decide one category:
 - doc_bug: the docs are wrong for 0.1.25 (unknown command or flag, wrong API, wrong path, wrong output).
@@ -179,7 +180,8 @@ def cli_help_for(sb: PageSandbox, cmd: str) -> str:
     return ""
 
 
-def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[Item, dict]] | None = None) -> str:
+def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[Item, dict]] | None = None,
+                changed: list[str] | None = None) -> str:
     what = {"python": "Python block", "shell": "shell command", "example": "example script"}[item.kind]
     result = "timed out (still running) after" if run.get("timed_out") else f"exited with code {run.get('exit_code')} after"
     lines = [
@@ -196,6 +198,9 @@ def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[
         lines += [f"- line {h.line}: {h.code.strip().splitlines()[0][:100] if h.code.strip() else ''} -> "
                   f"{'ok' if r.get('ok') else 'exit ' + str(r.get('exit_code'))}" for h, r in history[-12:]]
         lines += [""]
+    if changed is not None:
+        lines += ["Files the earlier examples on this page created or changed (~ = HOME, . = docs tree, the working directory): "
+                  + ("; ".join(changed) if changed else "none"), ""]
     if item.preamble:
         lines += ["Earlier lines on the page that set state (export/cd), run before it: " + "; ".join(item.preamble), ""]
     lines += [f"Run exactly as written, it {result} {run.get('seconds')} s. Last output:", _clip(run.get("output", ""), 2000)]
@@ -239,7 +244,8 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     # asks the model to quote the user's request verbatim in a task_update, and long multi-line requests
     # come back misquoted, which ends the turn with "I could not safely update the task conditions".
     help_text = cli_help_for(sb, item.code) if item.kind == "shell" else ""
-    inv = Investigation(sb, item, site_packages, RULES + "\n## The failing example\n" + item_prompt(item, run, help_text, history), on_event)
+    changed = sb.changed_files()
+    inv = Investigation(sb, item, site_packages, RULES + "\n## The failing example\n" + item_prompt(item, run, help_text, history, changed), on_event)
     try:
         with Agent(instructions=INSTRUCTIONS, tools=inv.tools(), config_path=str(config_path), forced_tools=["get_case"],
                    output_type=Verdict, session_id=f"docsrun-{item.id}") as agent:
@@ -261,6 +267,7 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
         out.update(verdict=None, error=f"{type(exc).__name__}: {str(exc)[:400]}")
     out["seconds"] = round(time.time() - t, 1)
     out["help_text"] = help_text
+    out["changed_files"] = changed
     out["trace"] = inv.log
     v = out.get("verdict")
     if v and v.get("fixed_code"):

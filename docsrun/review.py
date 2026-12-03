@@ -63,7 +63,8 @@ def review(corpus: Path, venv_bin: Path, items: list[Item], sandbox_ep: ModelEnd
                                 rec["verdict"] = {**res["verdict"], "by": "agent"}
                             if with_oneshot:
                                 n1 = len(pacer.calls)
-                                o = oneshot.ask(paced, it, run, help_text, history=list(history))
+                                o = oneshot.ask(paced, it, run, help_text, history=list(history),
+                                                changed=res.get("changed_files"))
                                 o["model_calls"] = pacer.calls[n1:]
                                 if o.get("verdict") and o["verdict"].get("fixed_code"):
                                     o["fix_check"] = oneshot.check_fix(sb, it, o["verdict"]["fixed_code"])
