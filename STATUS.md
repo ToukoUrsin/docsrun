@@ -7,10 +7,10 @@
 ## Current state
 
 - Live at https://hk-2418.fly.dev: the recorded review of the OpenMinion 0.1.25 docs, one page per example, and a button that runs any example again on the server (sandbox, rules, agent, fix check).
-- Recorded review on docsrun d1ec708: 167 examples from 36 pages; 78 ran as written, 89 did not. Rules explained 74, the OpenMinion agent investigated 15.
+- Recorded review on docsrun 067d2e0: 167 examples from 36 pages; 78 ran as written, 89 did not. Rules explained 74, the OpenMinion agent investigated 15.
 - Fixes proven by re-running them: agent 0 of 4; one-call baseline 0 of 2.
 - Verdict category against the author's hand labels: agent 10 of 15, one-call baseline 12 of 15.
-- Seven findings about OpenMinion with repros (FINDINGS.md); three were already open upstream and are cited.
+- Seven findings about OpenMinion with steps, expected and actual results (FINDINGS.md): offline repros for five, request ids for the Portal one; three were already open upstream and are cited.
 - `python -m unittest discover -s tests`: offline unit tests, no model needed.
 
 ## Next steps

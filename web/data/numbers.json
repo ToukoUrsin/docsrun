@@ -70,7 +70,7 @@
  "sandbox_model": "hk-llm-relay gpt-6-luna",
  "review_seconds": 2861,
  "review_finished": 1796296600.1770155,
- "docsrun_commit": "d1ec708",
+ "docsrun_commit": "067d2e0",
  "accuracy_vs_labels": {
   "agent": {
    "correct": 10,

@@ -78,7 +78,7 @@ Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md
 
 ## Real, synthetic, simulated
 
-- Real: every run, verdict, fix and request id in `web/data` comes from one recorded review of the unmodified OpenMinion 0.1.25 docs (tag `19ec40cd`), run with docsrun d1ec708 on the author's machine (paths to its Python packages are shown as `<venv>/`). Live runs on the site are real runs on the server.
+- Real: every run, verdict, fix and request id in `web/data` comes from one recorded review of the unmodified OpenMinion 0.1.25 docs (tag `19ec40cd`), run with docsrun 067d2e0 on the author's machine (paths to its Python packages are shown as `<venv>/`). Live runs on the site are real runs on the server.
 - Model: the recorded review and the live site use gpt-6-luna through a capped OpenAI-compatible relay. The Cortensor Portal measurements in FINDINGS.md are separate real runs, with request ids.
 - Nothing is simulated. Three repros (`repro/instructions_cut.py`, `output_schema.py`, `tool_name_history.py`) use a local stand-in model to show what OpenMinion sends; the failures they show were first seen in the real review.
 - The verdict accuracy line compares against labels the author assigned by hand (`labels.json`), after reading each failure's output and, for most, the verdicts. Treat it as one reader's check, not a blind benchmark. Five labels were changed after docsrun's pseudo-terminal re-run showed a different cause than the author had assumed; each changed label says so in its note.
