@@ -47,7 +47,7 @@ def review(corpus: Path, venv_bin: Path, items: list[Item], sandbox_ep: ModelEnd
                 for it in page_items:
                     run = run_item(sb, it)
                     rec: dict = {"type": "item", "id": it.id, "page": it.page, "line": it.line, "kind": it.kind,
-                                 "code": it.code, "run": run}
+                                 "code": it.code, "preamble": it.preamble, "run": run}
                     if not run["ok"]:
                         rule = triage(it, run)
                         if rule:
@@ -64,7 +64,7 @@ def review(corpus: Path, venv_bin: Path, items: list[Item], sandbox_ep: ModelEnd
                             if with_oneshot:
                                 n1 = len(pacer.calls)
                                 o = oneshot.ask(paced, it, run, help_text, history=list(history),
-                                                changed=res.get("changed_files"))
+                                                changed=res.get("changed_files"), setup_log=res.get("setup_log"))
                                 o["model_calls"] = pacer.calls[n1:]
                                 if o.get("verdict") and o["verdict"].get("fixed_code"):
                                     o["fix_check"] = oneshot.check_fix(sb, it, o["verdict"]["fixed_code"])

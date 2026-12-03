@@ -17,11 +17,11 @@ ONESHOT_RULES = ("You diagnose one failing example from the OpenMinion 0.1.25 do
 
 
 def ask(endpoint: ModelEndpoint, item: Item, run: dict, help_text: str = "", timeout: float = 240,
-        history: list | None = None, changed: list[str] | None = None) -> dict:
+        history: list | None = None, changed: list[str] | None = None, setup_log: list[dict] | None = None) -> dict:
     """Same facts as the agent gets from get_case (including the CLI help text), one call, no tools."""
     body = {"model": endpoint.model, "messages": [
         {"role": "system", "content": ONESHOT_RULES},
-        {"role": "user", "content": item_prompt(item, run, help_text, history, changed)},
+        {"role": "user", "content": item_prompt(item, run, help_text, history, changed, setup_log)},
     ]}
     req = urllib.request.Request(endpoint.base_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {endpoint.api_key}", "content-type": "application/json"})
@@ -39,5 +39,5 @@ def ask(endpoint: ModelEndpoint, item: Item, run: dict, help_text: str = "", tim
 
 
 def check_fix(sb: PageSandbox, item: Item, fixed_code: str) -> dict:
-    r = sb.run_python(fixed_code) if item.kind == "python" else sb.run_shell(fixed_code, preamble=item.preamble)
+    r = sb.run_python(fixed_code, preamble=item.preamble) if item.kind == "python" else sb.run_shell(fixed_code, preamble=item.preamble)
     return r.to_dict()

@@ -160,7 +160,7 @@ class Investigation:
         def run_candidate(code: str, kind: str = "shell") -> str:
             if stop := self._spend():
                 return stop
-            r = sb.run_python(code, timeout=90) if kind == "python" else sb.run_shell(code, preamble=item.preamble, timeout=60)
+            r = sb.run_python(code, timeout=90, preamble=item.preamble) if kind == "python" else sb.run_shell(code, preamble=item.preamble, timeout=60)
             self._note("run_candidate", lang=kind, code=code[:400], exit_code=r.exit_code, timed_out=r.timed_out)
             return f"exit_code={r.exit_code} timed_out={r.timed_out}\n{_clip(r.output, 1500)}"
 
@@ -186,7 +186,7 @@ def cli_help_for(sb: PageSandbox, cmd: str) -> str:
 
 
 def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[Item, dict]] | None = None,
-                changed: list[str] | None = None) -> str:
+                changed: list[str] | None = None, setup_log: list[dict] | None = None) -> str:
     what = {"python": "Python block", "shell": "shell command", "example": "example script"}[item.kind]
     result = "timed out (still running) after" if run.get("timed_out") else f"exited with code {run.get('exit_code')} after"
     lines = [
@@ -207,7 +207,11 @@ def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[
         lines += ["Files the earlier examples on this page created or changed (~ = HOME, . = docs tree, the working directory): "
                   + ("; ".join(changed) if changed else "none"), ""]
     if item.preamble:
-        lines += ["Earlier lines on the page that set state (export/cd), run before it: " + "; ".join(item.preamble), ""]
+        lines += ["Setup lines from earlier on the page (variables, export, cd, file copies), already run once in this sandbox: "
+                  + "; ".join(item.preamble), ""]
+        failed = [s for s in (setup_log or []) if s.get("exit_code") != 0]
+        if failed:
+            lines += ["Setup lines that failed: " + "; ".join(f"{s['line']} -> exit {s['exit_code']}: {s['output'][-200:]}" for s in failed), ""]
     lines += [f"Run exactly as written, it {result} {run.get('seconds')} s. Last output:", _clip(run.get("output", ""), 2000)]
     if help_text:
         lines += ["", "Help text of the installed CLI for this command:", help_text]
@@ -250,7 +254,8 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     # come back misquoted, which ends the turn with "I could not safely update the task conditions".
     help_text = cli_help_for(sb, item.code) if item.kind == "shell" else ""
     changed = sb.changed_files()
-    inv = Investigation(sb, item, site_packages, RULES + "\n## The failing example\n" + item_prompt(item, run, help_text, history, changed), on_event)
+    setup_log = list(sb.setup_log)
+    inv = Investigation(sb, item, site_packages, RULES + "\n## The failing example\n" + item_prompt(item, run, help_text, history, changed, setup_log), on_event)
     try:
         with Agent(instructions=INSTRUCTIONS, tools=inv.tools(), config_path=str(config_path), forced_tools=["get_case"],
                    output_type=Verdict, session_id=f"docsrun-{item.id}") as agent:
@@ -273,10 +278,11 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     out["seconds"] = round(time.time() - t, 1)
     out["help_text"] = help_text
     out["changed_files"] = changed
+    out["setup_log"] = setup_log
     out["trace"] = inv.log
     v = out.get("verdict")
     if v and v.get("fixed_code"):
         kind = "python" if item.kind == "python" else "shell"
-        r: RunResult = sb.run_python(v["fixed_code"]) if kind == "python" else sb.run_shell(v["fixed_code"], preamble=item.preamble)
+        r: RunResult = sb.run_python(v["fixed_code"], preamble=item.preamble) if kind == "python" else sb.run_shell(v["fixed_code"], preamble=item.preamble)
         out["fix_check"] = r.to_dict()
     return out

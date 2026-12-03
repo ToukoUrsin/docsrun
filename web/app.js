@@ -123,7 +123,8 @@ async function record(id) {
   const by = v ? (v.by === "agent" ? "Decided by the OpenMinion agent." : "Decided by a rule (" + esc(String(v.by).replace("rule:", "")) + "), no model call.") : "";
   let h = '<div class="rec"><p class="crumb"><a href="#/">Report</a> / <a href="#/c/' + (run.ok ? "ran" : (v ? v.category : "unexplained")) + '">' + esc(run.ok ? "Ran" : (STAMP[v && v.category] || ["No verdict"])[0]) + "</a></p>" +
     "<h1>" + where(it) + "</h1>" +
-    '<div class="sect"><span class="k">The example</span><div><pre>' + esc(it.code) + "</pre></div></div>" +
+    '<div class="sect"><span class="k">The example</span><div><pre>' + esc(it.code) + "</pre>" +
+      ((it.preamble || []).length ? "<details><summary>" + it.preamble.length + " setup line" + (it.preamble.length > 1 ? "s" : "") + " from earlier on the page ran first</summary><pre>" + esc(it.preamble.join("\n")) + "</pre></details>" : "") + "</div></div>" +
     '<div class="sect"><span class="k">Run as written</span><div><p class="facts"><span>Exit <b>' + (run.exit_code ?? "none") + "</b></span><span><b>" + run.seconds + "</b> s</span>" + (run.timed_out ? "<span><b>Timed out</b></span>" : "") + "</p>" +
       (run.ok ? '<div class="verdict">' + stamp("ran", true) + "</div>" : "") +
       '<details' + (run.ok ? "" : " open") + '><summary>Output</summary><pre class="out">' + esc(run.output || "(no output)") + "</pre></details></div></div>";

@@ -161,5 +161,25 @@ class PreambleTest(unittest.TestCase):
         self.assertEqual([(i.code, i.preamble) for i in items], [("OPENMINION_AGENT_ID=a openminion tasks list", ["export K=1"])])
 
 
+class SetupStateTest(unittest.TestCase):
+    def test_setup_runs_once_and_keeps_variables(self):
+        import shutil, sys
+        from docsrun.sandbox import PageSandbox
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "f.txt").write_text("x")
+            sb = PageSandbox(Path(d), Path(sys.executable).parent, None)
+            try:
+                pre = ['h="$(mktemp -d)"', 'cp f.txt "$h/"']
+                a = sb.run_shell('ls "$h"', preamble=pre)
+                b = sb.run_shell('echo "$h"; ls "$h"', preamble=pre + ["export K=1"])
+                c = sb.run_shell("echo k=$K", preamble=None)
+            finally:
+                sb.close()
+        self.assertEqual(a.output.strip(), "f.txt")
+        self.assertEqual(b.output.split()[1], "f.txt")
+        self.assertEqual(len(sb.setup_log), 3)  # each line ran once
+        self.assertEqual(c.output.strip(), "k=1")
+
+
 if __name__ == "__main__":
     unittest.main()

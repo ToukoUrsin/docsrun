@@ -15,13 +15,14 @@ PY_LANGS = {"python", "py", "python3"}
 RUN_PREFIXES = ("openminion", "python examples/", "python3 examples/", "python -m openminion", "python3 -m openminion")
 STATE_PREFIXES = ("export ", "cd ")
 ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+SETUP_COMMANDS = ("cp", "mkdir", "touch", "mv", "ln", "chmod", "echo", "printf", "tee")
 ENV_PREFIX = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_]*=(?:\S+|\"[^\"]*\"|'[^']*')\s+)+")
 SUBST_ASSIGNMENT = re.compile(r'^(export\s+)?[A-Za-z_][A-Za-z0-9_]*=("\$\(.*\)"|\$\(.*\))$')
 
 
 def _is_state(cmd: str) -> bool:
-    """A line that only sets state for later lines: `cd DIR`, `export A=1 B=2`, `A=1 B=2` or `A="$(cmd ...)"`
-    with no command after. `PYTHONPATH=src python x.py` runs something, so it is not state."""
+    """A line that sets state for later lines: `cd DIR`, `export A=1 B=2`, `A=1 B=2`, `A="$(cmd ...)"` with no
+    command after, or a file-setup command (cp, mkdir, ...). `PYTHONPATH=src python x.py` runs something, so it is not state."""
     if SUBST_ASSIGNMENT.match(cmd):
         return True
     try:
@@ -32,6 +33,8 @@ def _is_state(cmd: str) -> bool:
         return False
     if words[0] == "cd":
         return len(words) <= 2
+    if words[0] in SETUP_COMMANDS and "<<" not in cmd:  # file setup a reader runs before the next command
+        return True
     if words[0] == "export":
         words = words[1:]
     return bool(words) and all(ASSIGNMENT.match(w) for w in words)
@@ -47,7 +50,7 @@ class Item:
     code: str
     heading: str = ""
     context: str = ""
-    preamble: list[str] = field(default_factory=list)  # export/cd lines seen earlier on the page
+    preamble: list[str] = field(default_factory=list)  # setup lines seen earlier on the page (vars, export, cd, cp, ...)
 
     def to_dict(self) -> dict:
         return asdict(self)

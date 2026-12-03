@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import resource
 import shutil
 import signal
@@ -19,6 +20,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 TAIL = 4000
+NAME_ASSIGN = re.compile(r"(?:^|\bexport\s+|\s)([A-Za-z_][A-Za-z0-9_]*)=")
 
 
 @dataclass
@@ -70,6 +72,7 @@ class PageSandbox:
         self.home = self.root / "home"
         self.work = self.root / "work"
         self.home.mkdir()
+        (self.root / "tmp").mkdir()
         shutil.copytree(corpus, self.work, symlinks=True)
         if shutil.which("git") and not (self.work / ".git").exists():  # a reader works in a clone
             subprocess.run(["git", "init", "-q"], cwd=self.work, env={"HOME": str(self.home), "PATH": "/usr/bin:/bin"},
@@ -86,6 +89,7 @@ class PageSandbox:
             "NO_COLOR": "1",
             "DOCSRUN_SANDBOX": self.id,
             "VIRTUAL_ENV": str(self.venv_bin.parent),
+            "TMPDIR": str(self.root / "tmp"),
         }
         self.seeded = bool(seed and endpoint)
         self.seed_result: RunResult | None = None
@@ -93,6 +97,11 @@ class PageSandbox:
         if self.seeded:
             self.env["CORTENSOR_API_KEY"] = endpoint.api_key
             self._seed()
+        self._state = self.root / "state.sh"  # the page shell's variables and directory, outside HOME and the docs tree
+        self._state.write_text("")
+        self._setup_done: list[str] = []
+        self._names: set[str] = set()
+        self.setup_log: list[dict] = []
         self._baseline = self._snapshot()
 
     def _snapshot(self) -> dict[str, float]:
@@ -168,17 +177,45 @@ class PageSandbox:
         except (ProcessLookupError, PermissionError):
             pass
 
-    def run_shell(self, cmd: str, preamble: list[str] | None = None, timeout: float = 60) -> RunResult:
-        # `cd <repo>` after a clone is a no-op here: the working directory already is the checkout.
-        pre = [f"{p} 2>/dev/null || :" if p.startswith("cd ") else p for p in (preamble or [])]
-        script = "\n".join([*pre, cmd])
-        return self._exec(["bash", "-c", script], timeout)
+    def setup(self, preamble: list[str] | None) -> list[dict]:
+        """Run the page's setup lines (variables, exports, cd, file copies) once each, in page order, the way a
+        reader's shell would, and keep the resulting variables and directory for every later command. A line that
+        runs again for a later example is not repeated, so `d="$(mktemp -d)"` keeps one value for the whole page."""
+        if preamble is None:  # tool calls such as --help: leave the page state alone
+            return []
+        pre = list(preamble)
+        if pre[: len(self._setup_done)] != self._setup_done:  # a different page's lines: start over
+            self._setup_done, self._names = [], set()
+            self._state.write_text("")
+        new = pre[len(self._setup_done):]
+        if not new:
+            return []
+        names = sorted({m.group(1) for line in new for m in NAME_ASSIGN.finditer(line)} | self._names)
+        self._names = set(names)
+        ran = []
+        for line in new:
+            # `cd <repo>` after a clone is a no-op here: the working directory already is the checkout.
+            body = f"{line} 2>/dev/null || :" if line.startswith("cd ") else line
+            keep = f"declare -p {' '.join(names)} 2>/dev/null; " if names else ""  # bare `declare -p` would dump everything
+            script = (f"source {self._state} 2>/dev/null\n{body}\nrc=$?\n"
+                      f"{{ {keep}printf 'cd %q 2>/dev/null || :\\n' \"$PWD\"; }} > {self._state}.new\n"
+                      f"mv {self._state}.new {self._state}\nexit $rc")
+            r = self._exec(["bash", "-c", script], 60)
+            ran.append({"line": line, "exit_code": r.exit_code, "output": r.output[-600:]})
+            self._setup_done.append(line)
+        self.setup_log.extend(ran)
+        return ran
 
-    def run_python(self, code: str, timeout: float = 60) -> RunResult:
+    def run_shell(self, cmd: str, preamble: list[str] | None = None, timeout: float = 60) -> RunResult:
+        self.setup(preamble)
+        return self._exec(["bash", "-c", f"source {self._state} 2>/dev/null\n{cmd}"], timeout)
+
+    def run_python(self, code: str, timeout: float = 60, preamble: list[str] | None = None) -> RunResult:
+        self.setup(preamble)
         f = self.work / f"_docsrun_{uuid.uuid4().hex[:8]}.py"
         f.write_text(code)
-        try:
-            return self._exec([str(self.venv_bin / "python"), f.name], timeout)
+        try:  # the page's exported variables apply to Python too; it runs in the docs tree, like a reader's `python x.py`
+            return self._exec(["bash", "-c", f"source {self._state} 2>/dev/null; cd {self.work}; exec {self.venv_bin / 'python'} {f.name}"], timeout)
         finally:
             f.unlink(missing_ok=True)
 

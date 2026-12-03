@@ -25,11 +25,12 @@ def page_needs_seed(items: list[Item]) -> bool:
 
 
 def run_item(sb: PageSandbox, item: Item) -> dict:
+    setup = sb.setup(item.preamble)  # earlier setup lines on the page not run yet (variables, cd, file copies)
     if item.kind == "python":
-        r = sb.run_python(item.code, timeout=TIMEOUTS["python"])
+        r = sb.run_python(item.code, timeout=TIMEOUTS["python"], preamble=item.preamble)
     else:
         r = sb.run_shell(item.code, preamble=item.preamble, timeout=TIMEOUTS[item.kind])
-    return {"id": item.id, **r.to_dict()}
+    return {"id": item.id, **r.to_dict(), **({"setup": setup} if setup else {})}
 
 
 def run_page(corpus: Path, venv_bin: Path, page_items: list[Item], endpoint: ModelEndpoint | None,
