@@ -63,6 +63,11 @@ Decide one category:
 - model_output: code and docs are fine; the configured model's answer did not fit what the example expects.
 - unclear: you could not tell.
 
+Before you choose doc_bug or runtime_bug, ask: would a reader following this page in an interactive terminal, with
+their own provider set up and any service the page mentions running, hit the same failure? If not, the cause is the
+sandbox, so pick needs_terminal, needs_service, depends_on_earlier, fragment or placeholder. If the docs themselves
+say a command needs a terminal, a daemon or an extra, it is not a doc_bug.
+
 For doc_bug, put the smallest corrected example in fixed_code: runnable code or a command, never prose. Check it
 with run_candidate before you answer. Leave fixed_code empty for every other category.
 explanation: two sentences a docs maintainer can act on. evidence: the decisive error or help line, quoted.
