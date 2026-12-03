@@ -71,6 +71,9 @@ class PageSandbox:
         self.work = self.root / "work"
         self.home.mkdir()
         shutil.copytree(corpus, self.work, symlinks=True)
+        if shutil.which("git") and not (self.work / ".git").exists():  # a reader works in a clone
+            subprocess.run(["git", "init", "-q"], cwd=self.work, env={"HOME": str(self.home), "PATH": "/usr/bin:/bin"},
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
         self.venv_bin = Path(venv_bin)
         self.endpoint = endpoint
         self.keep = keep

@@ -14,7 +14,7 @@
 <tr><td>Models and providers</td><td><code>openminion setup --provider cortensor-portal</code> in every sandbox; OpenAI-compatible relay for the agent</td><td>Bug 1; Portal: finding 5</td></tr>
 <tr><td>Config and budgets</td><td><code>agents.json</code> brain settings: memory, reflection and fact extraction off; token and tool budgets</td><td>Rough edge 3</td></tr>
 <tr><td>Diagnostics</td><td><code>run_id</code> and stats on each result; request ids from the provider</td><td>Worked</td></tr>
-<tr><td>CLI</td><td><code>openminion --help</code> trees as evidence for the agent</td><td>Worked</td></tr>
+<tr><td>CLI</td><td><code>openminion --help</code> trees as evidence for the agent; every shell example in the docs</td><td>Worked; bug 6</td></tr>
 </tbody>
 </table>
 
@@ -32,14 +32,19 @@
 <h2>4. Long user messages and structured output are fragile</h2>
 <p>The entry call asks the model to quote the user's request verbatim in a <code>task_update</code>. Multi-line requests came back misquoted and the turn ended with <code>I could not safely update the task conditions</code>; a one-line user message fixed it. The final-answer pass also sometimes returned the verdict under other field names, which fails <code>output_type</code> validation; docsrun reads <code>AgentOutputValidationError.raw_text</code> and accepts the known renames. <b>Suggestion:</b> normalise whitespace before comparing the quote, and pass the output schema to the final pass.</p>
 
-<h2>5. Cortensor Portal: default turns time out today</h2>
+<h2>5. Cortensor Portal: default turns timed out on 2026-12-03</h2>
 <p>Same one-tool agent, <code>openminion setup --provider cortensor-portal</code>, measured 2026-12-03 UTC:</p>
 <ul>
 <li><b>oss-20b:</b> entry call 258.3 s (<code>gw-6439b676-be73-44a0-9d70-8e44a93dcbf0</code>); freshness classifier 502 after 58 s (<code>gw-e7c20a99-98b2-42bb-bb60-980b4330f539</code>); finalisation 40.8 s (<code>gw-a1d89506-bcae-41c1-b195-805855a807d4</code>); closure judge 502 after 69 s (<code>gw-07ff2821-57d3-4052-ac1a-4570156dbeec</code>), so the turn ended with "closure judgment unavailable" after 430 s.</li>
 <li><b>gemma4:</b> entry 91.8 s (<code>gw-1f49827d-b3ff-4264-a8a5-68e09593e56d</code>); freshness 502 after 95 s (<code>gw-4c13fd97-04c6-4302-9c7a-739f3191f2a7</code>); finalisation 504 "Router pool timed out" after 437 s (<code>gw-01622673-2a79-415c-98fd-48a9c36daa97</code>); <code>ProviderError TIMEOUT</code> at 628 s.</li>
+<li><b>docsrun's own investigator, gemma4</b> (README.md:150, same tools and budgets as the recorded review): entry 109.7 s (<code>gw-f117717f-9725-4281-a73e-f5c8770f50c7</code>); freshness classifier 502 after 72.2 s (<code>gw-2c339fd2-21d2-445c-a2a4-80a5f5ff8729</code>); the turn hit our 240 s timeout before any tool ran, and closing it logged <code>brain.tool_transcript.recovery_failed ... error_type=ProgrammingError</code>.</li>
 <li><b>Raw single calls, gemma4, one tool:</b> <code>tool_choice</code> auto 223 s (<code>gw-475bb9b8-254d-4cce-a13c-c4571b101a3d</code>), named 230 s (<code>gw-8f250f2d-4acc-4975-96c4-bb9f74ba5c78</code>), required 43 s (<code>gw-3e08e8a5-780a-4de1-add6-217652202509</code>). All 200, so named tool choice works; the failures are load, not protocol.</li>
 </ul>
-<p>The same turn through an OpenAI-compatible relay took 5 calls and 9.1 s. With 4 to 8 sequential calls per turn and 40 to 260 s per call, a default OpenMinion turn on Portal failed in both attempts. That is why the recorded review runs on the relay. <b>Suggestion:</b> fewer sequential passes per turn on slow providers (skip the freshness classifier and closure judge for SDK agents), and per-call timeouts and retries for Portal in the preset.</p>
+<p>The same turn through an OpenAI-compatible relay took 5 calls and 9.1 s. With 4 to 8 sequential calls per turn and 40 to 260 s per call, a default OpenMinion turn on Portal failed in all three attempts. That is why the recorded review runs on the relay. <b>Suggestion:</b> fewer sequential passes per turn on slow providers (skip the freshness classifier and closure judge for SDK agents), and per-call timeouts and retries for Portal in the preset.</p>
 
-<h2>6. What the docs run found</h2>
+<h2>6. <code>openminion --dir</code> without a terminal prints usage and no error</h2>
+<p>With a working config and no TTY (a script, CI, an agent's shell), <code>openminion --dir "$PWD"</code> prints the 137-line usage text and exits 1. No line says what went wrong. The sibling flag does it right: <code>openminion --add-dir "$PWD"</code> ends with <code>openminion: error: --add-dir requires a TTY bare interactive launch</code>.</p>
+<p><b>Steps:</b> <code>bash repro/dir_no_tty.sh</code>. <b>Expected:</b> an error line naming the missing terminal, as <code>--add-dir</code> gives. <b>Actual:</b> usage only, exit 1. <b>Suggestion:</b> reuse the <code>--add-dir</code> check for <code>--dir</code>.</p>
+
+<h2>7. What the docs run found</h2>
 <p><span data-n="ran_as_written"></span> of <span data-n="examples"></span> examples ran as written. The agent called <span data-n="by_category.doc_bug"></span> of the failures doc bugs and proved <span data-n="agent.fixes_verified"></span> fixes by running them. <a href="#/c/doc_bug">The list, with every fix and its re-run</a>.</p>

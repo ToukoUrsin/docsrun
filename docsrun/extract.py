@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import hashlib
 import re
+import shlex
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -13,7 +14,27 @@ PY_LANGS = {"python", "py", "python3"}
 # environment the sandbox already provides, so it is recorded as context, not run.
 RUN_PREFIXES = ("openminion", "python examples/", "python3 examples/", "python -m openminion", "python3 -m openminion")
 STATE_PREFIXES = ("export ", "cd ")
-ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=\S*")
+ASSIGNMENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*=")
+ENV_PREFIX = re.compile(r"^(?:[A-Za-z_][A-Za-z0-9_]*=(?:\S+|\"[^\"]*\"|'[^']*')\s+)+")
+SUBST_ASSIGNMENT = re.compile(r'^(export\s+)?[A-Za-z_][A-Za-z0-9_]*=("\$\(.*\)"|\$\(.*\))$')
+
+
+def _is_state(cmd: str) -> bool:
+    """A line that only sets state for later lines: `cd DIR`, `export A=1 B=2`, `A=1 B=2` or `A="$(cmd ...)"`
+    with no command after. `PYTHONPATH=src python x.py` runs something, so it is not state."""
+    if SUBST_ASSIGNMENT.match(cmd):
+        return True
+    try:
+        words = shlex.split(cmd)
+    except ValueError:
+        return False
+    if not words:
+        return False
+    if words[0] == "cd":
+        return len(words) <= 2
+    if words[0] == "export":
+        words = words[1:]
+    return bool(words) and all(ASSIGNMENT.match(w) for w in words)
 SKIP_DIRS = ("src/", "tests/", ".github/", "node_modules/")
 
 
@@ -101,9 +122,9 @@ def extract_page(root: Path, rel: str) -> list[Item]:
         elif lang in SHELL_LANGS:
             for ln, cmd in _shell_commands(body, i + 2):
                 cmd = _strip_comment(cmd)
-                if cmd.startswith(STATE_PREFIXES) or (ASSIGNMENT.match(cmd) and " " not in cmd.split("=", 1)[0]):
+                if _is_state(cmd):
                     preamble.append(cmd)
-                elif cmd.startswith(RUN_PREFIXES):
+                elif ENV_PREFIX.sub("", cmd).startswith(RUN_PREFIXES):  # also `A=1 openminion ...`
                     items.append(Item(_id(rel, ln, cmd), rel, ln, "shell", cmd, heading, ctx, list(preamble)))
         i = j + 1
         para = []

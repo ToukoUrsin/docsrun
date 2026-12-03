@@ -145,5 +145,21 @@ class Publish(unittest.TestCase):
         self.assertEqual(n["agent"]["approvals_granted"], 1)
 
 
+class PreambleTest(unittest.TestCase):
+    def test_state_lines(self):
+        from docsrun.extract import _is_state
+        for line in ("cd openminion", "export A=1 B=2", 'ROOT="$(git rev-parse --show-toplevel)"', 'X="a b"'):
+            self.assertTrue(_is_state(line), line)
+        for line in ("PYTHONPATH=src \"$PY\" - <<'PY'", "A=1 openminion tasks list", "openminion setup"):
+            self.assertFalse(_is_state(line), line)
+
+    def test_env_prefixed_command_is_an_item(self):
+        from docsrun.extract import extract_page
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "p.md").write_text("```bash\nexport K=1\nOPENMINION_AGENT_ID=a openminion tasks list\n```\n")
+            items = extract_page(Path(d), "p.md")
+        self.assertEqual([(i.code, i.preamble) for i in items], [("OPENMINION_AGENT_ID=a openminion tasks list", ["export K=1"])])
+
+
 if __name__ == "__main__":
     unittest.main()
