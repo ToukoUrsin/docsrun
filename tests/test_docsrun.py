@@ -1,0 +1,149 @@
+"""Unit tests that need no network and no model: python -m unittest discover -s tests"""
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import threading
+import unittest
+import urllib.request
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from docsrun.extract import Item, extract_page  # noqa: E402
+from docsrun.investigate import item_prompt, parse_verdict  # noqa: E402
+from docsrun.pacer import Pacer, _purpose  # noqa: E402
+from docsrun.publish import publish  # noqa: E402
+from docsrun.triage import triage  # noqa: E402
+
+PAGE = """# Guide
+
+Set it up:
+
+```bash
+export OPENMINION_HOME=/tmp/x
+pip install openminion
+$ openminion setup --provider openai \\
+    --model gpt-4.1-mini   # pick any model
+openminion run TASK_ID
+```
+
+```python
+from openminion import Agent
+print(Agent)
+```
+"""
+
+
+def item(code: str, kind: str = "python") -> Item:
+    return Item(id="x", page="p.md", line=1, kind=kind, code=code)
+
+
+class Extract(unittest.TestCase):
+    def test_page(self):
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "g.md").write_text(PAGE)
+            items = extract_page(Path(d), "g.md")
+        self.assertEqual([i.kind for i in items], ["shell", "shell", "python"])
+        setup = items[0]
+        self.assertEqual(setup.code, "openminion setup --provider openai --model gpt-4.1-mini")
+        self.assertEqual(setup.preamble, ["export OPENMINION_HOME=/tmp/x"])
+        self.assertEqual(setup.heading, "Guide")
+        self.assertNotIn("pip install", " ".join(i.code for i in items))
+
+
+class Triage(unittest.TestCase):
+    def test_fragment_needs_unbound_name(self):
+        out = "NameError: name 'agent' is not defined"
+        self.assertEqual(triage(item("result = agent.run('x')"), {"output": out})["category"], "fragment")
+        self.assertIsNone(triage(item("agent = make()\nprint(foo)"), {"output": out}))
+
+    def test_placeholder_and_service(self):
+        self.assertEqual(triage(item("openminion run TASK_ID", "shell"), {"output": "error"})["category"], "placeholder")
+        self.assertEqual(triage(item("openminion x", "shell"), {"output": "Missing credential OPENAI_API_KEY"})["category"],
+                         "needs_service")
+
+    def test_server_timeout(self):
+        v = triage(item("openminion graph serve", "shell"), {"output": "Serving graph at http://127.0.0.1:8000", "timed_out": True})
+        self.assertEqual(v["by"], "rule:server")
+
+    def test_unknown_goes_to_agent(self):
+        self.assertIsNone(triage(item("openminion foo", "shell"), {"output": "No such command 'foo'."}))
+
+
+class Verdicts(unittest.TestCase):
+    def test_lenient_parse(self):
+        v = parse_verdict('Final answer: {"category": "doc_bug", "reason": "flag renamed", "fix": "openminion x --y"}')
+        self.assertEqual((v.category, v.explanation, v.fixed_code), ("doc_bug", "flag renamed", "openminion x --y"))
+        self.assertIsNone(parse_verdict('{"category": "made_up"}'))
+        self.assertIsNone(parse_verdict("no json here"))
+
+    def test_prompt_has_history_and_files(self):
+        p = item_prompt(item("openminion", "shell"), {"exit_code": 2, "seconds": 0.4, "output": "not found"},
+                        history=[(item("openminion config init", "shell"), {"ok": True})], changed=["./.openminion/agents.json (new)"])
+        self.assertIn("openminion config init -> ok", p)
+        self.assertIn("./.openminion/agents.json (new)", p)
+
+
+class PacerKey(unittest.TestCase):
+    def test_injects_real_key_and_logs(self):
+        seen = {}
+
+        class Up(BaseHTTPRequestHandler):
+            def do_POST(self):  # noqa: N802
+                seen["auth"] = self.headers.get("authorization")
+                self.rfile.read(int(self.headers.get("content-length", 0)))
+                out = json.dumps({"usage": {"prompt_tokens": 3, "completion_tokens": 1}}).encode()
+                self.send_response(200)
+                self.send_header("x-request-id", "req_test")
+                self.send_header("content-length", str(len(out)))
+                self.end_headers()
+                self.wfile.write(out)
+
+            def log_message(self, *a):
+                pass
+
+        up = HTTPServer(("127.0.0.1", 0), Up)
+        threading.Thread(target=up.serve_forever, daemon=True).start()
+        p = Pacer(f"http://127.0.0.1:{up.server_address[1]}/v1", api_key="real-key")
+        base = p.start()
+        try:
+            req = urllib.request.Request(base + "/chat/completions", data=b'{"model":"m","messages":[]}',
+                                         headers={"Authorization": "Bearer dummy", "content-type": "application/json"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                self.assertEqual(r.headers.get("x-request-id"), "req_test")
+        finally:
+            p.stop()
+            up.shutdown()
+            up.server_close()
+        self.assertEqual(seen["auth"], "Bearer real-key")
+        self.assertEqual(p.calls[0]["tokens"], [3, 1])
+
+    def test_purpose(self):
+        self.assertEqual(_purpose({"messages": [{"role": "system", "content": "... include exactly one task_update ..."}]}), "entry")
+
+
+class Publish(unittest.TestCase):
+    def test_numbers_come_from_records(self):
+        recs = [
+            {"type": "item", "id": "a", "page": "p", "line": 1, "kind": "shell", "code": "openminion ok", "run": {"ok": True}},
+            {"type": "item", "id": "b", "page": "p", "line": 2, "kind": "shell", "code": "openminion bad", "run": {"ok": False},
+             "verdict": {"category": "doc_bug", "by": "agent"},
+             "agent": {"verdict": {"category": "doc_bug", "fixed_code": "openminion good"}, "fix_check": {"ok": True},
+                       "trace": [{"event": "approval", "approved": True}], "model_calls": [{"purpose": "entry"}], "seconds": 5},
+             "oneshot": {"verdict": {"category": "doc_bug", "fixed_code": "openminion nope"}, "fix_check": {"ok": False}}},
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            rv = Path(d) / "r.json"
+            rv.write_text(json.dumps({"records": recs, "model_calls": [], "agent_model": "m"}))
+            n = publish(rv, None, Path(d) / "out")
+            self.assertTrue((Path(d) / "out" / "items" / "b.json").exists())
+        self.assertEqual((n["examples"], n["ran_as_written"], n["by_category"]), (2, 1, {"doc_bug": 1}))
+        self.assertEqual((n["agent"]["fixes_verified"], n["oneshot"]["fixes_verified"]), (1, 0))
+        self.assertEqual(n["agent"]["approvals_granted"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

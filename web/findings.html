@@ -1,1 +1,45 @@
-<h1>Findings</h1><p class="lead">Being written from the recorded run: <span data-n="agent.investigated"></span> investigations.</p>
+<h1>Findings</h1>
+<p class="lead">What we used in OpenMinion 0.1.25, what worked, what broke, and what we would change. Every bug below has a repro in the <a href="https://github.com/ToukoUrsin/docsrun/tree/main/repro">repro folder</a> or a request id.</p>
+
+<h2>Building blocks tested</h2>
+<table>
+<thead><tr><th>Block</th><th>How docsrun uses it</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>Agent execution</td><td><code>Agent(...).run()</code>, one agent per failing example, <span data-n="agent.investigated"></span> runs</td><td>Worked; <span data-n="agent.with_verdict"></span> of <span data-n="agent.investigated"></span> ended with a verdict</td></tr>
+<tr><td>Tools</td><td><code>@tool</code> functions with typed arguments; read-only tools marked <code>min_scope="READ_ONLY"</code></td><td>Worked</td></tr>
+<tr><td>Permissions</td><td><code>approval_callback</code> gates <code>run_candidate</code>; <span data-n="agent.approvals_asked"></span> approvals asked</td><td>Worked; read-only tools never asked</td></tr>
+<tr><td>Structured output</td><td><code>output_type=Verdict</code> (Pydantic)</td><td>Rough edge 4</td></tr>
+<tr><td>Forced tools</td><td><code>forced_tools=["get_case"]</code></td><td>Worked; the fix for rough edge 2</td></tr>
+<tr><td>Sessions</td><td><code>session_id</code> per example</td><td>Worked</td></tr>
+<tr><td>Models and providers</td><td><code>openminion setup --provider cortensor-portal</code> in every sandbox; OpenAI-compatible relay for the agent</td><td>Bug 1; Portal: finding 5</td></tr>
+<tr><td>Config and budgets</td><td><code>agents.json</code> brain settings: memory, reflection and fact extraction off; token and tool budgets</td><td>Rough edge 3</td></tr>
+<tr><td>Diagnostics</td><td><code>run_id</code> and stats on each result; request ids from the provider</td><td>Worked</td></tr>
+<tr><td>CLI</td><td><code>openminion --help</code> trees as evidence for the agent</td><td>Worked</td></tr>
+</tbody>
+</table>
+
+<h2>1. <code>setup</code> writes a config the bare command never reads</h2>
+<p><code>openminion config init</code> and <code>openminion setup</code> write <code>./.openminion/agents.json</code> in the current directory. A bare <code>openminion</code> reads <code>~/.openminion/agents.json</code>. Follow the README from any directory other than HOME and the bare launch fails; its hint (<code>run: openminion setup</code>) writes to the same wrong place again.</p>
+<p><b>Steps:</b> <code>bash repro/setup_cwd.sh</code>. <b>Expected:</b> the bare launch finds the config setup just wrote. <b>Actual:</b> <code>Default config file not found at ~/.openminion/agents.json</code>, exit 2, after setup and after following the hint. <b>Suggestion:</b> write to the path the bare launch reads, or have the bare launch also look in <code>./.openminion</code>, and print the written path.</p>
+
+<h2>2. Agent instructions are cut to about 600 characters, silently</h2>
+<p>The context packer gives the identity section about 160 tokens and cuts the rest with <code>...[truncated]</code> inside the prompt. The caller gets no warning. Our first investigator had its whole case in the instructions and answered about examples it had never seen.</p>
+<p><b>Steps:</b> <code>python repro/instructions_cut.py</code> (offline, local mock model). <b>Expected:</b> the 2,394-character instructions reach the model, or the SDK warns. <b>Actual:</b> the prompt stops after 640 characters; the end marker never arrives. <b>Workaround:</b> short instructions plus a <code>get_case</code> tool in <code>forced_tools</code>. <b>Suggestion:</b> raise the identity budget for SDK instructions or log a warning when they are cut.</p>
+
+<h2>3. Each turn costs many model calls</h2>
+<p>Every <code>run()</code> adds an entry call, a freshness classifier, continue checks and a closure judge around the tool calls. A one-tool turn took 7 to 8 calls and 15,800 to 17,600 input tokens against a local mock. Across the recorded review the agent made <span data-n="agent.model_calls"></span> calls for <span data-n="agent.investigated"></span> investigations. Under the default 100,000-token budget, investigations with several tool calls ended with <code>The task, messages and tool schemas exceed the remaining token budget</code>; we raised <code>max_total_llm_tokens</code> and capped tool calls ourselves. <b>Suggestion:</b> a documented lean mode for SDK agents, and budget errors that say which budget to raise.</p>
+
+<h2>4. Long user messages and structured output are fragile</h2>
+<p>The entry call asks the model to quote the user's request verbatim in a <code>task_update</code>. Multi-line requests came back misquoted and the turn ended with <code>I could not safely update the task conditions</code>; a one-line user message fixed it. The final-answer pass also sometimes returned the verdict under other field names, which fails <code>output_type</code> validation; docsrun reads <code>AgentOutputValidationError.raw_text</code> and accepts the known renames. <b>Suggestion:</b> normalise whitespace before comparing the quote, and pass the output schema to the final pass.</p>
+
+<h2>5. Cortensor Portal: default turns time out today</h2>
+<p>Same one-tool agent, <code>openminion setup --provider cortensor-portal</code>, measured 2026-12-03 UTC:</p>
+<ul>
+<li><b>oss-20b:</b> entry call 258.3 s (<code>gw-6439b676-be73-44a0-9d70-8e44a93dcbf0</code>); freshness classifier 502 after 58 s (<code>gw-e7c20a99-98b2-42bb-bb60-980b4330f539</code>); finalisation 40.8 s (<code>gw-a1d89506-bcae-41c1-b195-805855a807d4</code>); closure judge 502 after 69 s (<code>gw-07ff2821-57d3-4052-ac1a-4570156dbeec</code>), so the turn ended with "closure judgment unavailable" after 430 s.</li>
+<li><b>gemma4:</b> entry 91.8 s (<code>gw-1f49827d-b3ff-4264-a8a5-68e09593e56d</code>); freshness 502 after 95 s (<code>gw-4c13fd97-04c6-4302-9c7a-739f3191f2a7</code>); finalisation 504 "Router pool timed out" after 437 s (<code>gw-01622673-2a79-415c-98fd-48a9c36daa97</code>); <code>ProviderError TIMEOUT</code> at 628 s.</li>
+<li><b>Raw single calls, gemma4, one tool:</b> <code>tool_choice</code> auto 223 s (<code>gw-475bb9b8-254d-4cce-a13c-c4571b101a3d</code>), named 230 s (<code>gw-8f250f2d-4acc-4975-96c4-bb9f74ba5c78</code>), required 43 s (<code>gw-3e08e8a5-780a-4de1-add6-217652202509</code>). All 200, so named tool choice works; the failures are load, not protocol.</li>
+</ul>
+<p>The same turn through an OpenAI-compatible relay took 5 calls and 9.1 s. With 4 to 8 sequential calls per turn and 40 to 260 s per call, a default OpenMinion turn on Portal failed in both attempts. That is why the recorded review runs on the relay. <b>Suggestion:</b> fewer sequential passes per turn on slow providers (skip the freshness classifier and closure judge for SDK agents), and per-call timeouts and retries for Portal in the preset.</p>
+
+<h2>6. What the docs run found</h2>
+<p><span data-n="ran_as_written"></span> of <span data-n="examples"></span> examples ran as written. The agent called <span data-n="by_category.doc_bug"></span> of the failures doc bugs and proved <span data-n="agent.fixes_verified"></span> fixes by running them. <a href="#/c/doc_bug">The list, with every fix and its re-run</a>.</p>

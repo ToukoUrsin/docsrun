@@ -153,7 +153,10 @@ class PageSandbox:
         text = out.decode("utf-8", "replace")
         if self.endpoint:
             text = text.replace(self.endpoint.api_key, "***")
-        return RunResult(None if timed_out else p.returncode, round(time.monotonic() - t, 2), timed_out, text[-TAIL:])
+        if len(text) > TAIL:  # keep the start too: CLI errors often come first, followed by a long usage text
+            head = TAIL * 3 // 8
+            text = text[:head] + f"\n...[{len(text) - TAIL} characters cut]...\n" + text[-(TAIL - head):]
+        return RunResult(None if timed_out else p.returncode, round(time.monotonic() - t, 2), timed_out, text)
 
     @staticmethod
     def _killpg(pid: int) -> None:
@@ -163,7 +166,9 @@ class PageSandbox:
             pass
 
     def run_shell(self, cmd: str, preamble: list[str] | None = None, timeout: float = 60) -> RunResult:
-        script = "\n".join([*(preamble or []), cmd])
+        # `cd <repo>` after a clone is a no-op here: the working directory already is the checkout.
+        pre = [f"{p} 2>/dev/null || :" if p.startswith("cd ") else p for p in (preamble or [])]
+        script = "\n".join([*pre, cmd])
         return self._exec(["bash", "-c", script], timeout)
 
     def run_python(self, code: str, timeout: float = 60) -> RunResult:

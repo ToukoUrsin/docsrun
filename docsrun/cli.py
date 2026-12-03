@@ -79,8 +79,12 @@ def cmd_review(a) -> int:
 def cmd_publish(a) -> int:
     from .publish import publish
 
+    from .publish import render_readme
+
     n = publish(Path(a.review), Path(a.baseline) if a.baseline else None, Path(a.out),
                 Path(a.labels) if a.labels else None)
+    if a.readme:
+        render_readme(Path(a.readme), n)
     print(json.dumps(n, indent=1))
     return 0
 
@@ -115,6 +119,7 @@ def main(argv: list[str] | None = None) -> int:
     pb.add_argument("--baseline", default="")
     pb.add_argument("--labels", default="")
     pb.add_argument("--out", default="web/data")
+    pb.add_argument("--readme", default="", help="rewrite the numbers block in this README")
     pb.set_defaults(fn=cmd_publish)
     a = p.parse_args(argv)
     return a.fn(a)

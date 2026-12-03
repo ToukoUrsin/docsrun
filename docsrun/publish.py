@@ -33,6 +33,37 @@ def _git(*args: str, cwd: Path) -> str:
         return ""
 
 
+def readme_block(n: dict) -> str:
+    """The README's numbers, written from numbers.json so the two can never disagree."""
+    a, o = n["agent"], n["oneshot"]
+    cats = ", ".join(f"{CATEGORY_NAMES.get(k, k).lower()} {v}" for k, v in sorted(n["by_category"].items(), key=lambda x: -x[1]))
+    lines = [
+        f"- **{n['ran_as_written']} of {n['examples']}** examples in the OpenMinion {n['subject']['version']} docs ran as written "
+        f"({n['pages']} pages, tag {n['subject']['tag_commit']}).",
+        f"- The other {n['failed_as_written']}: {cats}.",
+        f"- Rules explained {n['explained_by'].get('rule', 0)}; the OpenMinion agent investigated {a['investigated']} "
+        f"and gave a verdict on {a['with_verdict']}.",
+        f"- Fixes proven by re-running them in the sandbox: agent **{a['fixes_verified']} of {a['fixes_proposed']}** proposed; "
+        f"one-call baseline (same facts, no tools) {o['fixes_verified']} of {o['fixes_proposed']}.",
+    ]
+    if "accuracy_vs_labels" in n:
+        acc = n["accuracy_vs_labels"]
+        lines.append(f"- Verdict category matches the author's hand label: agent {acc['agent']['correct']} of {acc['agent']['labelled']}, "
+                     f"one-call baseline {acc['oneshot']['correct']} of {acc['oneshot']['labelled']}.")
+    lines.append(f"- Model: {n['model']}; {a['model_calls']} agent model calls, median {a['median_seconds']} s per investigation, "
+                 f"review took {n['review_seconds']} s. Source: `web/data/numbers.json`.")
+    return "\n".join(lines)
+
+
+def render_readme(path: Path, n: dict) -> None:
+    text = path.read_text()
+    a, b = "<!-- numbers:start -->", "<!-- numbers:end -->"
+    if a in text and b in text:
+        head, rest = text.split(a, 1)
+        _, tail = rest.split(b, 1)
+        path.write_text(head + a + "\n" + readme_block(n) + "\n" + b + tail)
+
+
 def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels_path: Path | None = None) -> dict:
     rv = json.loads(review_path.read_text())
     recs = [r for r in rv["records"] if r.get("type") == "item"]
