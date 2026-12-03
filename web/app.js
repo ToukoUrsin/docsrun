@@ -65,7 +65,7 @@ async function report() {
     '<table><thead><tr><th>Verdict</th><th>Meaning</th><th class="barcell"></th><th style="text-align:right">Count</th></tr></thead><tbody>' + rows + "</tbody></table>" +
     '<p class="note" style="margin-top:14px">Plus <a href="#/c/ran">' + n.ran_as_written + " that ran</a>. Every row opens the examples behind it, and every example shows its run, its verdict and the agent's steps.</p>" +
     '<nav class="next" aria-label="Next">' +
-      '<a href="#/c/doc_bug"><span>The agent's docs-bug calls, with their fix re-runs</span><span>' + (n.by_category.doc_bug || 0) + "</span></a>" +
+      '<a href="#/c/doc_bug"><span>The agent’s docs-bug calls, with their fix re-runs</span><span>' + (n.by_category.doc_bug || 0) + "</span></a>" +
       '<a href="#/findings"><span>What we learned about OpenMinion</span><span>Findings</span></a>' +
       '<a href="#/method"><span>How it works, and how to reproduce it</span><span>Method</span></a>' +
     "</nav>", "OpenMinion 0.1.25 docs, run as written");
