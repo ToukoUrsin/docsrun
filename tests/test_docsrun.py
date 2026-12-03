@@ -198,5 +198,18 @@ class ErrorLineTest(unittest.TestCase):
         self.assertEqual(last_error_line("all good"), "")
 
 
+
+class RunsExampleTest(unittest.TestCase):
+    def test_shell_fix_must_run_the_command(self):
+        from docsrun.investigate import runs_example
+        self.assertTrue(runs_example("shell", "openminion --agent default chat", "openminion --agent openminion chat"))
+        self.assertFalse(runs_example("shell", "openminion run hello", "openminion config init"))
+
+    def test_python_fix_keeps_most_calls(self):
+        from docsrun.investigate import runs_example
+        code = "a = Agent(x)\nr = a.run('hi')\nprint(r.text)"
+        self.assertTrue(runs_example("python", code, "a = Agent(y)\nr = a.run('hi')"))
+        self.assertFalse(runs_example("python", code, "import os\nos.makedirs('x')"))
+
 if __name__ == "__main__":
     unittest.main()

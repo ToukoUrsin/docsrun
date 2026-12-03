@@ -1,0 +1,291 @@
+{
+ "type": "item",
+ "id": "d0936568c1",
+ "page": "docs/building-agentic-applications.md",
+ "line": 52,
+ "kind": "python",
+ "code": "from openminion.api import APIRuntime\n\nruntime = APIRuntime.from_config_path(\"agents.json\")\ntry:\n    handle = runtime.submit_turn(\n        payload={\n            \"message\": \"Prepare the release notes.\",\n            \"session_id\": \"app-session-42\",\n            \"agent_id\": \"default\",\n            \"idempotency_key\": \"request-42\",\n        }\n    )\n    for chunk in handle.stream():\n        if chunk.kind == \"status\":\n            render_status(chunk.data)\n        elif chunk.kind == \"approval\":\n            render_approval(chunk.data)\n        elif chunk.kind == \"final_text\":\n            render_text(str(chunk.data.get(\"text\", \"\")))\n        # Future event kinds are additive. Ignore kinds this app does not use.\n    response = handle.result()\nfinally:\n    runtime.close()",
+ "run": {
+  "id": "d0936568c1",
+  "exit_code": 1,
+  "seconds": 3.67,
+  "timed_out": false,
+  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-7be5aed9613d-w3p0ypw9/work/_docsrun_c4e56e7b.py\", line 3, in <module>\n    runtime = APIRuntime.from_config_path(\"agents.json\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/api/core/bootstrap.py\", line 210, in from_config_path\n    manager = ConfigManager.load(\n              ^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/base/config/manager.py\", line 63, in load\n    raise ConfigManagerError(f\"config file not found: {resolved_config_path}\")\nopenminion.base.config.manager.ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "d0936568c1",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The example fails before submitting a turn because it loads `agents.json`, which must exist in the working directory. This docs section does not provide or create that configuration file. Set up the configuration earlier or point the example to an existing config before running it.",
+   "evidence": "ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The example fails before submitting a turn because it loads `agents.json`, which must exist in the working directory. This docs section does not provide or create that configuration file. Set up the configuration earlier or point the example to an existing config before running it.\",\"evidence\":\"ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 33537,
+   "output_tokens": 791,
+   "cache_read_tokens": 7240,
+   "llm_calls": 12,
+   "tool_calls": 5,
+   "tool_errors": 0,
+   "duration_ms": 21653
+  },
+  "run_id": "99dbdc79e20c4c0cbf57dc761991a8cf",
+  "seconds": 22.3,
+  "help_text": "",
+  "trace": [
+   {
+    "t": 1796281376.97,
+    "event": "get_case"
+   },
+   {
+    "t": 1796281381.64,
+    "event": "read_docs",
+    "path": "docs/building-agentic-applications.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796281382.89,
+    "event": "read_docs",
+    "path": "docs/building-agentic-applications.md",
+    "lines": "38-78"
+   },
+   {
+    "t": 1796281384.1,
+    "event": "search_source",
+    "pattern": "from_config_path|ConfigManager.load",
+    "hits": 15
+   },
+   {
+    "t": 1796281385.5,
+    "event": "cli_help",
+    "subcommand": "api",
+    "exit_code": 0
+   },
+   {
+    "t": 1796281387.12,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_LFE0Ym8Waw5tVWoTyfKPZ7Bb"
+   },
+   {
+    "t": 1796281391.43,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "python - <<'PY'\nfrom openminion.api import APIRuntime\ntry:\n    APIRuntime.from_config_path(\"agents.json\")\nexcept Exception as e:\n    print(type(e).__name__ + \": \" + str(e))\nPY",
+    "exit_code": 0,
+    "timed_out": false
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796281374.04,
+    "seconds": 1.16,
+    "status": 200,
+    "request_id": "req_f770f00417714f9eabc04decf5159fd6",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2326,
+     62
+    ]
+   },
+   {
+    "t": 1796281375.21,
+    "seconds": 1.41,
+    "status": 200,
+    "request_id": "req_c5ea373fb14b432d8dee6b172239dab0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     104
+    ]
+   },
+   {
+    "t": 1796281377.04,
+    "seconds": 0.87,
+    "status": 200,
+    "request_id": "req_ebd5daed87a7486d91dd67a5f986c507",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3133,
+     13
+    ]
+   },
+   {
+    "t": 1796281377.96,
+    "seconds": 0.92,
+    "status": 200,
+    "request_id": "req_5d6906026f554314930c0b71e36f917b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You have repeated an identical successfu",
+    "tokens": [
+     386,
+     31
+    ]
+   },
+   {
+    "t": 1796281378.99,
+    "seconds": 1.29,
+    "status": 200,
+    "request_id": "req_456ca5340c234bdc8c9fa7823b57e862",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2423,
+     69
+    ]
+   },
+   {
+    "t": 1796281380.46,
+    "seconds": 0.96,
+    "status": 200,
+    "request_id": "req_40a74bc6241e4a4e8592a64d4fa82a69",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3557,
+     34
+    ]
+   },
+   {
+    "t": 1796281381.69,
+    "seconds": 1.15,
+    "status": 200,
+    "request_id": "req_43d633c8f4724a578cf656fb5abdc710",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2938,
+     34
+    ]
+   },
+   {
+    "t": 1796281382.93,
+    "seconds": 1.0,
+    "status": 200,
+    "request_id": "req_7130a86e8c4c4d16bc0f1fe2cfd1f713",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3400,
+     23
+    ]
+   },
+   {
+    "t": 1796281384.14,
+    "seconds": 0.94,
+    "status": 200,
+    "request_id": "req_3406053ceed2459abb10704b5b495cd0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3839,
+     18
+    ]
+   },
+   {
+    "t": 1796281385.57,
+    "seconds": 1.52,
+    "status": 200,
+    "request_id": "req_c39e4b525ae04008a4080c5ef49aefcd",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3945,
+     77
+    ]
+   },
+   {
+    "t": 1796281391.48,
+    "seconds": 2.2,
+    "status": 200,
+    "request_id": "req_6968d81feddd417baac6490b23524783",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4099,
+     167
+    ]
+   },
+   {
+    "t": 1796281393.81,
+    "seconds": 1.63,
+    "status": 200,
+    "request_id": "req_ec24de6524734ee9a1dff2fe5972c338",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2942,
+     159
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The example fails before submitting a turn because it loads `agents.json`, which must exist in the working directory. This docs section does not provide or create that configuration file. Set up the configuration earlier or point the example to an existing config before running it.",
+  "evidence": "ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "d0936568c1",
+  "verdict": {
+   "category": "fragment",
+   "explanation": "This snippet assumes an `agents.json` configuration file exists in the working directory, but it does not create or define that file. Treat it as a pattern to use with the application\u2019s existing configuration rather than a standalone runnable example.",
+   "evidence": "`ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json`",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"fragment\",\"explanation\":\"This snippet assumes an `agents.json` configuration file exists in the working directory, but it does not create or define that file. Treat it as a pattern to use with the application\u2019s existing configuration rather than a standalone runnable example.\",\"evidence\":\"`ConfigManagerError: config file not found: /tmp/docsrun-7be5aed9613d-w3p0ypw9/work/agents.json`\",\"fixed_code\":\"\"}",
+  "request_id": "req_4a6bfc72c9104abab01dc56b8571e8a9",
+  "usage": {
+   "prompt_tokens": 875,
+   "completion_tokens": 100,
+   "total_tokens": 975,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.5,
+  "model_calls": [
+   {
+    "t": 1796281395.64,
+    "seconds": 1.51,
+    "status": 200,
+    "request_id": "req_4a6bfc72c9104abab01dc56b8571e8a9",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     875,
+     100
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "subject": {
+  "package": "openminion",
+  "version": "0.1.25",
+  "tag_commit": "19ec40cd"
+ },
+ "examples": 27,
+ "pages": 5,
+ "ran_as_written": 15,
+ "failed_as_written": 12,
+ "by_category": {
+  "doc_bug": 4,
+  "runtime_bug": 1,
+  "depends_on_earlier": 3,
+  "fragment": 1,
+  "needs_service": 2,
+  "needs_terminal": 1
+ },
+ "explained_by": {
+  "rule": 4,
+  "agent": 8
+ },
+ "agent": {
+  "investigated": 8,
+  "with_verdict": 8,
+  "fixes_proposed": 4,
+  "fixes_verified": 2,
+  "model_calls": 88,
+  "calls_by_pass": {
+   "entry": 8,
+   "freshness": 8,
+   "continue": 48,
+   "You have repeated an identical successfu": 8,
+   "closure": 16
+  },
+  "tool_calls": {
+   "get_case": 8,
+   "read_docs": 10,
+   "cli_help": 5,
+   "search_source": 6,
+   "run_candidate": 8
+  },
+  "approvals_asked": 8,
+  "approvals_granted": 8,
+  "median_seconds": 22.3
+ },
+ "oneshot": {
+  "asked": 8,
+  "with_verdict": 8,
+  "fixes_proposed": 2,
+  "fixes_verified": 1
+ },
+ "agent_oneshot_same_category": 3,
+ "tokens": {
+  "input": 0,
+  "output": 0
+ },
+ "model": "hk-llm-relay gpt-6-luna",
+ "sandbox_model": "hk-llm-relay gpt-6-luna",
+ "review_seconds": -1796281125,
+ "review_finished": null,
+ "docsrun_commit": "7420796",
+ "baseline_run": {
+  "examples": 171,
+  "ran": 70
+ }
+}

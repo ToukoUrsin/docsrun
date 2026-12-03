@@ -99,15 +99,17 @@ function traceLine(t) {
   }
 }
 
+const isProven = (fix) => !!(fix && fix.ok && fix.runs_example !== false);
+const SKIPS = "The fix ran, but it does not run the example itself, so it is not counted.";
 function verdictBlock(v, fix, label) {
   if (!v) return '<p class="muted">No verdict.</p>';
-  return '<div class="verdict">' + stamp(v.category, true) + (fix && fix.ok ? proven(true) : "") + "</div>" +
+  return '<div class="verdict">' + stamp(v.category, true) + (isProven(fix) ? proven(true) : "") + "</div>" +
     '<p style="margin-top:16px">' + fmt(v.explanation) + "</p>" + (v.evidence ? "<blockquote>" + esc(v.evidence) + "</blockquote>" : "") +
     (label ? '<p class="note" style="margin-top:10px">' + label + "</p>" : "");
 }
 function fixBlock(v, fix) {
   if (!v || !v.fixed_code) return "";
-  return "<h3>Proposed fix</h3><pre>" + esc(v.fixed_code) + "</pre>" + (fix ? '<p class="facts">Sandbox re-run: <b>' + (fix.ok ? "passed" : "failed") + "</b> exit " + fix.exit_code + (fix.timed_out ? ", timed out" : "") + " in " + fix.seconds + " s</p>" +
+  return "<h3>Proposed fix</h3><pre>" + esc(v.fixed_code) + "</pre>" + (fix ? '<p class="facts">Sandbox re-run: <b>' + (fix.ok ? "passed" : "failed") + "</b> exit " + fix.exit_code + (fix.timed_out ? ", timed out" : "") + " in " + fix.seconds + " s</p>" + (fix.ok && fix.runs_example === false ? '<p class="note">' + SKIPS + "</p>" : "") +
     (fix.ok ? "" : '<details><summary>Re-run output</summary><pre class="out">' + esc(fix.output) + "</pre></details>") : "");
 }
 function calls(list) {
@@ -167,7 +169,7 @@ async function live(it) {
       if (e.type === "run") add(e.t, "Ran as written: exit <b>" + (e.run.exit_code ?? "none") + "</b> in " + e.run.seconds + " s" + (e.run.ok ? " " + stamp("ran") : "") + '<details><summary>Output</summary><pre class="out">' + esc(e.run.output || "(no output)") + "</pre></details>");
       else if (e.type === "verdict") add(e.t, "Rule verdict " + stamp(e.verdict.category) + ": " + fmt(e.verdict.explanation));
       else if (e.type === "trace") add(e.t, traceLine(e.trace));
-      else if (e.type === "agent_result") { const a = e.agent; add(e.t, a.verdict ? "Agent verdict " + stamp(a.verdict.category) + (a.fix_check && a.fix_check.ok ? " " + proven() : "") + ": " + fmt(a.verdict.explanation) + (a.verdict.fixed_code ? "<pre>" + esc(a.verdict.fixed_code) + "</pre>" + (a.fix_check ? "Sandbox re-run: " + (a.fix_check.ok ? "passed" : "failed") : "") : "") + calls(a.model_calls) : "No verdict: " + esc(a.error || "the agent gave no usable answer")); }
+      else if (e.type === "agent_result") { const a = e.agent; add(e.t, a.verdict ? "Agent verdict " + stamp(a.verdict.category) + (isProven(a.fix_check) ? " " + proven() : "") + ": " + fmt(a.verdict.explanation) + (a.verdict.fixed_code ? "<pre>" + esc(a.verdict.fixed_code) + "</pre>" + (a.fix_check ? "Sandbox re-run: " + (a.fix_check.ok ? "passed" : "failed") + (a.fix_check.ok && a.fix_check.runs_example === false ? ". " + SKIPS : "") : "") : "") + calls(a.model_calls) : "No verdict: " + esc(a.error || "the agent gave no usable answer")); }
       else add(e.t, esc(e.text));
     }
     since = j.next; done = j.done;

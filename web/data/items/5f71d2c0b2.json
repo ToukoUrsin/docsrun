@@ -1,0 +1,16 @@
+{
+ "type": "item",
+ "id": "5f71d2c0b2",
+ "page": "docs/getting-started.md",
+ "line": 84,
+ "kind": "shell",
+ "code": "openminion --version",
+ "run": {
+  "id": "5f71d2c0b2",
+  "exit_code": 0,
+  "seconds": 0.32,
+  "timed_out": false,
+  "output": "0.1.25\n",
+  "ok": true
+ }
+}

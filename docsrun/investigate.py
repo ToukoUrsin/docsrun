@@ -68,8 +68,10 @@ their own provider set up and any service the page mentions running, hit the sam
 sandbox, so pick needs_terminal, needs_service, depends_on_earlier, fragment or placeholder. If the docs themselves
 say a command needs a terminal, a daemon or an extra, it is not a doc_bug.
 
-For doc_bug, put the smallest corrected example in fixed_code: runnable code or a command, never prose. Check it
-with run_candidate before you answer. Leave fixed_code empty for every other category.
+For doc_bug, put the smallest corrected example in fixed_code: runnable code or a command, never prose. It must
+contain the example's own command or code, corrected, not only the steps before it: docsrun runs fixed_code on its
+own and counts the fix only if it runs the example. Check it with run_candidate before you answer. Leave fixed_code
+empty for every other category.
 explanation: two sentences a docs maintainer can act on. evidence: the decisive error or help line, quoted.
 """
 
@@ -183,6 +185,36 @@ def cli_help_for(sb: PageSandbox, cmd: str) -> str:
         if r.exit_code == 0:
             return f"$ openminion {' '.join(path[:n] + ['--help'])}\n" + _clip(r.output, 1800)
     return ""
+
+
+def _calls(code: str) -> set[str]:
+    import ast
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return set()
+    out = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Call):
+            f = node.func
+            out.add(f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", ""))
+    return out - {"", "print"}
+
+
+def runs_example(kind: str, code: str, fixed: str) -> bool:
+    """A fix counts only if it runs the example itself, not just the setup before it: a shell fix must contain the
+    example's command words (up to the first option), a Python fix at least half of the example's calls."""
+    if kind == "python":
+        want = _calls(code)
+        return bool(fixed.strip()) and (not want or len(want & _calls(fixed)) * 2 >= len(want))
+    words = []
+    for w in re.sub(r"^(?:[A-Za-z_][A-Za-z0-9_]*=\S+\s+)+", "", code.strip()).split():
+        if w.startswith("-") or any(c in w for c in "<\"'$|>&;"):
+            break
+        words.append(w)
+        if len(words) == 3:
+            break
+    return bool(words) and re.search(r"\s+".join(map(re.escape, words)), fixed) is not None
 
 
 def last_error_line(output: str) -> str:
@@ -307,5 +339,5 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     if v and v.get("fixed_code"):
         kind = "python" if item.kind == "python" else "shell"
         r: RunResult = sb.run_python(v["fixed_code"], preamble=item.preamble) if kind == "python" else sb.run_shell(v["fixed_code"], preamble=item.preamble)
-        out["fix_check"] = r.to_dict()
+        out["fix_check"] = {**r.to_dict(), "runs_example": runs_example(item.kind, item.code, v["fixed_code"])}
     return out

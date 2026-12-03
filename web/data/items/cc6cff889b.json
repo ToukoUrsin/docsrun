@@ -1,0 +1,16 @@
+{
+ "type": "item",
+ "id": "cc6cff889b",
+ "page": "README.md",
+ "line": 221,
+ "kind": "shell",
+ "code": "openminion run \"hello\"",
+ "run": {
+  "id": "cc6cff889b",
+  "exit_code": 0,
+  "seconds": 5.41,
+  "timed_out": false,
+  "output": "bash: line 1: cd: openminion: No such file or directory\nopenminion: hello\n",
+  "ok": true
+ }
+}

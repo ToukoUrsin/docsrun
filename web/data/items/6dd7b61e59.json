@@ -1,0 +1,16 @@
+{
+ "type": "item",
+ "id": "6dd7b61e59",
+ "page": "README.md",
+ "line": 92,
+ "kind": "shell",
+ "code": "openminion agent ls",
+ "run": {
+  "id": "6dd7b61e59",
+  "exit_code": 0,
+  "seconds": 3.2,
+  "timed_out": false,
+  "output": "AGENT ID             | DISPLAY NAME         | STATUS          | PID        | ADDRESS\n--------------------------------------------------------------------------------\n",
+  "ok": true
+ }
+}

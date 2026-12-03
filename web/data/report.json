@@ -1,0 +1,313 @@
+{
+ "categories": {
+  "doc_bug": "Docs are wrong for 0.1.25",
+  "runtime_bug": "OpenMinion itself misbehaves",
+  "model_output": "Model answer did not fit",
+  "depends_on_earlier": "Needs an earlier step",
+  "fragment": "Partial snippet, not meant to run alone",
+  "placeholder": "Has a value to fill in",
+  "needs_service": "Needs a key, service or extra",
+  "needs_terminal": "Interactive or long-running",
+  "unclear": "Cause unclear",
+  "unexplained": "No verdict"
+ },
+ "items": [
+  {
+   "id": "cb3b8ae0be",
+   "page": "API_COMPATIBILITY.md",
+   "line": 125,
+   "kind": "python",
+   "head": "from openminion import ProviderError",
+   "ok": false,
+   "category": "fragment",
+   "by": "rule:fragment",
+   "fix_verified": false
+  },
+  {
+   "id": "dce6c5fd33",
+   "page": "README.md",
+   "line": 78,
+   "kind": "shell",
+   "head": "openminion config init",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "1f3f392fce",
+   "page": "README.md",
+   "line": 79,
+   "kind": "shell",
+   "head": "openminion setup --list-providers",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "5665284dec",
+   "page": "README.md",
+   "line": 80,
+   "kind": "shell",
+   "head": "openminion setup --list-providers --json",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "1fecdb4968",
+   "page": "README.md",
+   "line": 81,
+   "kind": "shell",
+   "head": "openminion run \"hello\"",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "357afd04a6",
+   "page": "README.md",
+   "line": 82,
+   "kind": "shell",
+   "head": "openminion",
+   "ok": false,
+   "category": "depends_on_earlier",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "8cd5308961",
+   "page": "README.md",
+   "line": 83,
+   "kind": "shell",
+   "head": "openminion tools list",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "271bc72e9d",
+   "page": "README.md",
+   "line": 84,
+   "kind": "shell",
+   "head": "openminion doctor --check-turn --json",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "40019f1cb6",
+   "page": "README.md",
+   "line": 86,
+   "kind": "shell",
+   "head": "openminion acp",
+   "ok": false,
+   "category": "needs_service",
+   "by": "rule:needs_service",
+   "fix_verified": false
+  },
+  {
+   "id": "6dd7b61e59",
+   "page": "README.md",
+   "line": 92,
+   "kind": "shell",
+   "head": "openminion agent ls",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "71fc5de850",
+   "page": "README.md",
+   "line": 93,
+   "kind": "shell",
+   "head": "openminion agent status --agent-id default",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "557b3e0d17",
+   "page": "README.md",
+   "line": 94,
+   "kind": "shell",
+   "head": "openminion agent logs",
+   "ok": false,
+   "category": "runtime_bug",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "60f566b9f5",
+   "page": "README.md",
+   "line": 95,
+   "kind": "shell",
+   "head": "openminion agent inspect --agent-id default --json",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "dab809747b",
+   "page": "README.md",
+   "line": 149,
+   "kind": "shell",
+   "head": "openminion --version",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "13675e9c9b",
+   "page": "README.md",
+   "line": 150,
+   "kind": "shell",
+   "head": "openminion --dir \"$PWD\"",
+   "ok": false,
+   "category": "doc_bug",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "8dd4bcb5d3",
+   "page": "README.md",
+   "line": 167,
+   "kind": "shell",
+   "head": "openminion --dir \"$PWD\" --add-dir ../shared",
+   "ok": false,
+   "category": "needs_terminal",
+   "by": "rule:needs_terminal",
+   "fix_verified": false
+  },
+  {
+   "id": "9d20a30f31",
+   "page": "README.md",
+   "line": 220,
+   "kind": "shell",
+   "head": "openminion config init --provider echo",
+   "ok": false,
+   "category": "depends_on_earlier",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "cc6cff889b",
+   "page": "README.md",
+   "line": 221,
+   "kind": "shell",
+   "head": "openminion run \"hello\"",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "81364573f1",
+   "page": "README.md",
+   "line": 222,
+   "kind": "shell",
+   "head": "openminion status readiness",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "34d426a585",
+   "page": "README.md",
+   "line": 232,
+   "kind": "shell",
+   "head": "openminion --dir \"$PWD\"",
+   "ok": false,
+   "category": "doc_bug",
+   "by": "agent",
+   "fix_verified": true
+  },
+  {
+   "id": "3417a7f7ee",
+   "page": "README.md",
+   "line": 253,
+   "kind": "shell",
+   "head": "openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" --agent w",
+   "ok": false,
+   "category": "doc_bug",
+   "by": "agent",
+   "fix_verified": true
+  },
+  {
+   "id": "b2ef3c10cf",
+   "page": "README.md",
+   "line": 270,
+   "kind": "python",
+   "head": "from openminion import Agent, ProviderError, tool",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "c3a6c6f942",
+   "page": "docs/a2a-remote.md",
+   "line": 71,
+   "kind": "python",
+   "head": "from openminion.modules.a2a.models import Envelope",
+   "ok": false,
+   "category": "needs_service",
+   "by": "rule:needs_service",
+   "fix_verified": false
+  },
+  {
+   "id": "ad2366c5ec",
+   "page": "docs/building-agentic-applications.md",
+   "line": 33,
+   "kind": "python",
+   "head": "from openminion import Agent, ProviderError, TurnTimeoutError",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  },
+  {
+   "id": "d0936568c1",
+   "page": "docs/building-agentic-applications.md",
+   "line": 52,
+   "kind": "python",
+   "head": "from openminion.api import APIRuntime",
+   "ok": false,
+   "category": "depends_on_earlier",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "262cf65fd8",
+   "page": "docs/getting-started.md",
+   "line": 17,
+   "kind": "shell",
+   "head": "openminion",
+   "ok": false,
+   "category": "doc_bug",
+   "by": "agent",
+   "fix_verified": false
+  },
+  {
+   "id": "5f71d2c0b2",
+   "page": "docs/getting-started.md",
+   "line": 84,
+   "kind": "shell",
+   "head": "openminion --version",
+   "ok": true,
+   "category": null,
+   "by": null,
+   "fix_verified": false
+  }
+ ]
+}

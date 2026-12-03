@@ -23,7 +23,8 @@ ORDER = list(CATEGORY_NAMES)
 
 
 def _fix_ok(block: dict | None) -> bool:
-    return bool(block and (block.get("fix_check") or {}).get("ok"))
+    fc = (block or {}).get("fix_check") or {}
+    return bool(fc.get("ok") and fc.get("runs_example", True))  # a fix that skips the example's own command is not proof
 
 
 def _git(*args: str, cwd: Path) -> str:

@@ -8,13 +8,13 @@
 <tr><td>Agent execution</td><td><code>Agent(...).run()</code>, one agent per failing example, <span data-n="agent.investigated"></span> runs</td><td>Worked; <span data-n="agent.with_verdict"></span> of <span data-n="agent.investigated"></span> ended with a verdict</td></tr>
 <tr><td>Tools</td><td><code>@tool</code> functions with typed arguments; read-only tools marked <code>min_scope="READ_ONLY"</code></td><td>Worked</td></tr>
 <tr><td>Permissions</td><td><code>approval_callback</code> gates <code>run_candidate</code>; <span data-n="agent.approvals_asked"></span> approvals asked</td><td>Worked; read-only tools never asked</td></tr>
-<tr><td>Structured output</td><td><code>output_type=Verdict</code> (Pydantic)</td><td>Bug 4</td></tr>
-<tr><td>Forced tools</td><td><code>forced_tools=["get_case"]</code></td><td>Worked; the fix for rough edge 2</td></tr>
-<tr><td>Sessions</td><td><code>session_id</code> per example; the docs' own <code>examples/sdk/sessions.py</code> run as written</td><td>Worked for docsrun; the example hit bug 7</td></tr>
-<tr><td>Models and providers</td><td><code>openminion setup --provider cortensor-portal</code> in every sandbox; OpenAI-compatible relay for the agent</td><td>Bug 1; Portal: finding 5</td></tr>
-<tr><td>Config and budgets</td><td><code>agents.json</code> brain settings: memory, reflection and fact extraction off; token and tool budgets</td><td>Rough edge 3</td></tr>
+<tr><td>Structured output</td><td><code>output_type=Verdict</code> (Pydantic)</td><td>Finding 4</td></tr>
+<tr><td>Forced tools</td><td><code>forced_tools=["get_case"]</code></td><td>Worked; the workaround for finding 2</td></tr>
+<tr><td>Sessions</td><td><code>session_id</code> per example; the docs' own <code>examples/sdk/sessions.py</code> run as written</td><td>Worked for docsrun; the example hit finding 7</td></tr>
+<tr><td>Models and providers</td><td><code>openminion setup --provider cortensor-portal</code> in every sandbox; OpenAI-compatible relay for the agent</td><td>Findings 1 and 5</td></tr>
+<tr><td>Config and budgets</td><td><code>agents.json</code> brain settings: memory, reflection and fact extraction off; token and tool budgets</td><td>Finding 3</td></tr>
 <tr><td>Diagnostics</td><td><code>run_id</code> and stats on each result; request ids from the provider</td><td>Worked</td></tr>
-<tr><td>CLI</td><td><code>openminion --help</code> trees as evidence for the agent; every shell example in the docs</td><td>Worked; bug 6</td></tr>
+<tr><td>CLI</td><td><code>openminion --help</code> trees as evidence for the agent; every shell example in the docs</td><td>Worked; finding 6</td></tr>
 </tbody>
 </table>
 

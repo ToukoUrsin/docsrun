@@ -6,7 +6,7 @@ import time
 import urllib.request
 
 from .extract import Item
-from .investigate import RULES, item_prompt, parse_verdict
+from .investigate import RULES, item_prompt, parse_verdict, runs_example
 from .sandbox import ModelEndpoint, PageSandbox
 
 ONESHOT_RULES = ("You diagnose one failing example from the OpenMinion 0.1.25 docs. You have no tools: decide from the "
@@ -40,4 +40,4 @@ def ask(endpoint: ModelEndpoint, item: Item, run: dict, help_text: str = "", tim
 
 def check_fix(sb: PageSandbox, item: Item, fixed_code: str) -> dict:
     r = sb.run_python(fixed_code, preamble=item.preamble) if item.kind == "python" else sb.run_shell(fixed_code, preamble=item.preamble)
-    return r.to_dict()
+    return {**r.to_dict(), "runs_example": runs_example(item.kind, item.code, fixed_code)}
