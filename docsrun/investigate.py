@@ -58,7 +58,9 @@ Decide one category:
 - placeholder: the example contains values the reader must replace (<id>, YOUR_KEY, ...).
 - needs_service: needs a credential, network service, binary or hardware the sandbox does not have.
 - needs_terminal: interactive or long-running by design (needs a TTY, runs a server or watcher).
-- depends_on_earlier: fails only because an earlier step on the same page did not happen.
+- depends_on_earlier: fails only because an earlier step on the same page did not happen (it failed in the sandbox,
+  or it is a manual step). If the earlier steps ran and the example asks for something they never create (another
+  name, id or path), that is a doc_bug.
 - fragment: a partial snippet that uses names or files defined elsewhere; it shows a pattern, it is not meant to run alone.
 - model_output: code and docs are fine; the configured model's answer did not fit what the example expects.
 - unclear: you could not tell.
@@ -66,7 +68,8 @@ Decide one category:
 Before you choose doc_bug or runtime_bug, ask: would a reader following this page in an interactive terminal, with
 their own provider set up and any service the page mentions running, hit the same failure? If not, the cause is the
 sandbox, so pick needs_terminal, needs_service, depends_on_earlier, fragment or placeholder. If the docs themselves
-say a command needs a terminal, a daemon or an extra, it is not a doc_bug.
+say a command needs a terminal, a daemon or an extra, it is not a doc_bug. When the case has a pseudo-terminal run,
+that is what a reader's terminal shows: if it fails there too, the missing terminal is not the cause.
 
 For doc_bug, put the smallest corrected example in fixed_code: runnable code or a command, never prose. It must
 contain the example's own command or code, corrected, not only the steps before it: docsrun runs fixed_code on its

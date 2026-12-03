@@ -47,6 +47,8 @@ def triage(item: Item, run: dict) -> dict | None:
     """Return a verdict for failures with an unambiguous cause, else None."""
     out = run.get("output", "")
     tty = run.get("tty_run")
+    if tty and not (tty.get("timed_out") or tty.get("exit_code") == 0):
+        out = tty.get("output", "")  # it failed in a terminal too: that output is what a reader sees, so the rules read it
     if tty and (tty.get("timed_out") or tty.get("exit_code") == 0):
         how = f"kept running for {TTY_SECONDS} s, waiting for input" if tty.get("timed_out") else "ran and exited 0"
         first = next((ln.strip() for ln in tty.get("output", "").splitlines() if ln.strip()), "")
@@ -69,7 +71,7 @@ def triage(item: Item, run: dict) -> dict | None:
     if own:
         return {"category": "placeholder", "by": "rule:own_file",
                 "explanation": f"It points at {own}, a file of the reader's own that the docs do not provide, and fails because it is not there.",
-                "evidence": _line(out, re.escape(own[2:].rstrip("/"))), }
+                "evidence": _line(out, re.escape(own.split("/", 1)[1].rstrip("/")))}
     m = PLACEHOLDER.search(item.code)
     if m:
         return {"category": "placeholder", "explanation": f"Contains the placeholder {m.group(0)!r}, which the reader replaces.",
@@ -81,8 +83,8 @@ def _own_file(item: Item, out: str) -> str | None:
     """A one-segment ./path in a shell example that the error reports missing: the reader's own file, not the docs'."""
     if item.kind != "shell":
         return None
-    for tok in re.findall(r"(?<![\w/.])\./[\w.-]+/?(?=\s|$|[\"'])", item.code):
-        name = re.escape(tok[2:].rstrip("/"))
+    for tok in re.findall(r"(?<![\w/.])\.\.?/[\w.-]+/?(?=\s|$|[\"'])", item.code):
+        name = re.escape(tok.split("/", 1)[1].rstrip("/"))
         if re.search(rf"(No such file|not found|does not exist|Expected one)[^\n]*{name}|{name}[^\n]*(not found|does not exist)", out):
             return tok
     return None

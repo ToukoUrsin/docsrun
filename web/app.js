@@ -104,7 +104,7 @@ const isProven = (fix) => !!(fix && fix.ok && fix.runs_example !== false);
 const SKIPS = "The fix ran, but it does not run the example itself, so it is not counted.";
 function verdictBlock(v, fix, label) {
   if (!v) return '<p class="muted">No verdict.</p>';
-  return '<div class="verdict">' + stamp(v.category, true) + (isProven(fix) ? proven(true) : "") + "</div>" +
+  return '<div class="verdict">' + stamp(v.category, true) + (isProven(fix) ? proven(true) : (v.category === "doc_bug" ? ' <span class="muted">Unproven: no fix that runs.</span>' : "")) + "</div>" +
     '<p style="margin-top:16px">' + fmt(v.explanation) + "</p>" + (v.evidence ? "<blockquote>" + esc(v.evidence) + "</blockquote>" : "") +
     (label ? '<p class="note" style="margin-top:10px">' + label + "</p>" : "");
 }
