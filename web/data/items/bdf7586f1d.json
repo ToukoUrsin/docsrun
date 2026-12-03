@@ -1,0 +1,429 @@
+{
+ "type": "item",
+ "id": "bdf7586f1d",
+ "page": "examples/security-reviewer-readonly/README.md",
+ "line": 25,
+ "kind": "shell",
+ "code": "openminion --profile security-reviewer-readonly --no-context",
+ "preamble": [],
+ "run": {
+  "id": "bdf7586f1d",
+  "exit_code": 1,
+  "seconds": 0.58,
+  "timed_out": false,
+  "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}\n                  ...\n\nPython-first OpenMinion runtime. Bare `openminion` opens the interactive CLI\nwith its default terminal renderer; piped input and `openminion run` execute\none-shot requests.\n\npositional arguments:\n  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,check\n...[3950 characters cut]...\nume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "bdf7586f1d",
+  "verdict": {
+   "category": "needs_terminal",
+   "explanation": "This launches the interactive OpenMinion Focus interface, which requires a terminal; the non-interactive sandbox exits with usage output instead. The documented profile setup and command are valid for a reader running it in an interactive terminal.",
+   "evidence": "`openminion --profile security-reviewer-readonly --no-context` exits with code 1 and prints CLI usage; it is a Focus launch, not a one-shot shell operation.",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"needs_terminal\",\"explanation\":\"This launches the interactive OpenMinion Focus interface, which requires a terminal; the non-interactive sandbox exits with usage output instead. The documented profile setup and command are valid for a reader running it in an interactive terminal.\",\"evidence\":\"`openminion --profile security-reviewer-readonly --no-context` exits with code 1 and prints CLI usage; it is a Focus launch, not a one-shot shell operation.\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 73031,
+   "output_tokens": 1313,
+   "cache_read_tokens": 11652,
+   "llm_calls": 21,
+   "tool_calls": 1,
+   "tool_errors": 0,
+   "duration_ms": 37901
+  },
+  "run_id": "f87f8bd3b5b24bffb3ed5d80b49f0e44",
+  "seconds": 39.8,
+  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "changed_files": [
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/retrieve/blobs/artifacts/sha256/24/24a2620d824aff31f268c2913c45598749dd0cdb356348acaf1a2b26bdb6773e.meta.json (new)",
+   "./.openminion/retrieve/blobs/artifacts/sha256/24/24a2620d824aff31f268c2913c45598749dd0cdb356348acaf1a2b26bdb6773e.txt (new)",
+   "./.openminion/retrieve/blobs/artifacts/sha256/a0/a0519949df7097077a814c8853cd0bdc5e968b58324f2c9f1fab17b4f49a672a.meta.json (new)",
+   "./.openminion/retrieve/blobs/artifacts/sha256/a0/a0519949df7097077a814c8853cd0bdc5e968b58324f2c9f1fab17b4f49a672a.txt (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "./.openminion/skill/artifacts/sha256/ed/ed8eef4cf58f18aabd58a5d33d01eccf57bca1bab1520d4887f3e512cbd9aa15.md (new)",
+   "./.openminion/skill/artifacts/sha256/ed/ed8eef4cf58f18aabd58a5d33d01eccf57bca1bab1520d4887f3e512cbd9aa15.meta.json (new)",
+   "./.openminion/skill/skills.db (new)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288564.94,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288570.24,
+    "event": "search_source",
+    "pattern": "--profile|no-context",
+    "hits": 0
+   },
+   {
+    "t": 1796288571.66,
+    "event": "read_docs",
+    "path": "examples/security-reviewer-readonly/README.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796288572.5,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288578.01,
+    "event": "read_docs",
+    "path": "examples/security-reviewer-readonly/profile.json",
+    "lines": "1-18"
+   },
+   {
+    "t": 1796288579.53,
+    "event": "cli_help",
+    "subcommand": "",
+    "exit_code": 0
+   },
+   {
+    "t": 1796288584.7,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288593.64,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_BfrXaHXGH981UQv4BFAVmdzp"
+   },
+   {
+    "t": 1796288594.3,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "openminion --profile security-reviewer-readonly --no-context",
+    "exit_code": 1,
+    "timed_out": false
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796288561.89,
+    "seconds": 1.23,
+    "status": 200,
+    "request_id": "req_a0978d5d198d4bf3918c9e65b3996cd2",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2339,
+     66
+    ]
+   },
+   {
+    "t": 1796288563.14,
+    "seconds": 1.59,
+    "status": 200,
+    "request_id": "req_dba3a36187f947a48fcff1564ea5ac5c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     116
+    ]
+   },
+   {
+    "t": 1796288564.97,
+    "seconds": 0.79,
+    "status": 200,
+    "request_id": "req_68c11ee1b1c44c6ba9b6211cea93a2cb",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3160,
+     13
+    ]
+   },
+   {
+    "t": 1796288565.79,
+    "seconds": 1.25,
+    "status": 200,
+    "request_id": "req_dde7e926882a414eb53d99eb810a84a1",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     393,
+     54
+    ]
+   },
+   {
+    "t": 1796288567.17,
+    "seconds": 1.58,
+    "status": 200,
+    "request_id": "req_158b8a5cfb5449e78940042c8ff65bab",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2479,
+     74
+    ]
+   },
+   {
+    "t": 1796288568.87,
+    "seconds": 1.18,
+    "status": 200,
+    "request_id": "req_74d68cfe07c749d28eed14acbf265061",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3820,
+     21
+    ]
+   },
+   {
+    "t": 1796288570.27,
+    "seconds": 1.34,
+    "status": 200,
+    "request_id": "req_f98b5e2c43df436593a69f2f0f0d34db",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2765,
+     35
+    ]
+   },
+   {
+    "t": 1796288571.7,
+    "seconds": 0.76,
+    "status": 200,
+    "request_id": "req_9dd8011c7384489dabd5591d87b4c981",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3186,
+     13
+    ]
+   },
+   {
+    "t": 1796288572.54,
+    "seconds": 0.76,
+    "status": 200,
+    "request_id": "req_4e9a194e36294dbd94a2eb806b5c0a86",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3574,
+     13
+    ]
+   },
+   {
+    "t": 1796288573.33,
+    "seconds": 1.04,
+    "status": 200,
+    "request_id": "req_acc21547e84940f7a912b503ca34812a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     621,
+     35
+    ]
+   },
+   {
+    "t": 1796288574.53,
+    "seconds": 1.75,
+    "status": 200,
+    "request_id": "req_3e38910bf8b045b3af004811f78254fd",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2609,
+     160
+    ]
+   },
+   {
+    "t": 1796288576.43,
+    "seconds": 1.44,
+    "status": 200,
+    "request_id": "req_bfbf1cc99a4c45ba8d464d9b287e55b9",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5564,
+     34
+    ]
+   },
+   {
+    "t": 1796288578.07,
+    "seconds": 1.06,
+    "status": 200,
+    "request_id": "req_888a6f1b9f9a45d782b244c7e9f8ca58",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4677,
+     18
+    ]
+   },
+   {
+    "t": 1796288583.73,
+    "seconds": 0.92,
+    "status": 200,
+    "request_id": "req_15b40c8a008747e9aac47b90abec308d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5053,
+     13
+    ]
+   },
+   {
+    "t": 1796288585.04,
+    "seconds": 0.76,
+    "status": 200,
+    "request_id": "req_f9a47a76536f42ef8de5b875aa933b09",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5441,
+     13
+    ]
+   },
+   {
+    "t": 1796288588.77,
+    "seconds": 1.22,
+    "status": 200,
+    "request_id": "req_c9cf564d533e46e59440ede899547e33",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     801,
+     55
+    ]
+   },
+   {
+    "t": 1796288590.13,
+    "seconds": 1.71,
+    "status": 200,
+    "request_id": "req_4366870f2acf4a9fa3cd9de1fb0a1172",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2755,
+     114
+    ]
+   },
+   {
+    "t": 1796288592.04,
+    "seconds": 1.26,
+    "status": 200,
+    "request_id": "req_a2e0c070123640f892a9b493bbd9a267",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     7337,
+     33
+    ]
+   },
+   {
+    "t": 1796288594.34,
+    "seconds": 1.67,
+    "status": 200,
+    "request_id": "req_eff9987cee6640c3b7b03988251fe412",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6616,
+     103
+    ]
+   },
+   {
+    "t": 1796288596.03,
+    "seconds": 1.85,
+    "status": 200,
+    "request_id": "req_200cbc5853e14678a31c4173c52f87c7",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6684,
+     156
+    ]
+   },
+   {
+    "t": 1796288598.06,
+    "seconds": 1.52,
+    "status": 200,
+    "request_id": "req_fe979cccdd5f406ab9680438df81012a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2608,
+     174
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "needs_terminal",
+  "explanation": "This launches the interactive OpenMinion Focus interface, which requires a terminal; the non-interactive sandbox exits with usage output instead. The documented profile setup and command are valid for a reader running it in an interactive terminal.",
+  "evidence": "`openminion --profile security-reviewer-readonly --no-context` exits with code 1 and prints CLI usage; it is a Focus launch, not a one-shot shell operation.",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "bdf7586f1d",
+  "verdict": {
+   "category": "placeholder",
+   "explanation": "The page explicitly asks readers to replace the example provider and use their own provider configuration before running the reviewer profile. The failure is consistent with an unconfigured or unreplaced provider, not evidence that the command or flag is invalid.",
+   "evidence": "The setup text says \u201creplacing the example echo provider with your configured provider\u201d; the CLI help lists both `--profile AGENT` and `--no-context` as supported options.",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"placeholder\",\"explanation\":\"The page explicitly asks readers to replace the example provider and use their own provider configuration before running the reviewer profile. The failure is consistent with an unconfigured or unreplaced provider, not evidence that the command or flag is invalid.\",\"evidence\":\"The setup text says \u201creplacing the example echo provider with your configured provider\u201d; the CLI help lists both `--profile AGENT` and `--no-context` as supported options.\",\"fixed_code\":\"\"}",
+  "request_id": "req_1395d727c5d1410393727b015b451784",
+  "usage": {
+   "prompt_tokens": 1944,
+   "completion_tokens": 101,
+   "total_tokens": 2045,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 1941,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.9,
+  "model_calls": [
+   {
+    "t": 1796288599.76,
+    "seconds": 1.91,
+    "status": 200,
+    "request_id": "req_1395d727c5d1410393727b015b451784",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     1944,
+     101
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,324 @@
+{
+ "type": "item",
+ "id": "5476cd6bb8",
+ "page": "docs/guides/skill-bundle-export.md",
+ "line": 43,
+ "kind": "shell",
+ "code": "openminion skill test ./shared-skill --require-portable",
+ "preamble": [],
+ "run": {
+  "id": "5476cd6bb8",
+  "exit_code": 1,
+  "seconds": 1.77,
+  "timed_out": false,
+  "output": "{\n  \"ok\": false,\n  \"report\": {\n    \"skill_id\": \"./shared-skill\",\n    \"scenarios\": [],\n    \"harness_report_ref\": \"harness:./shared-skill:0/0\",\n    \"harness_summary\": {\n      \"ok\": false,\n      \"total_skills\": 0,\n      \"passed_skills\": 0,\n      \"warning_count\": 0,\n      \"error_count\": 1\n    },\n    \"bundle_results\": [],\n    \"regression_refs\": [],\n    \"outcome\": \"skipped\",\n    \"generated_at\": \"2026-12-03T08:46:11Z\"\n  }\n}\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "5476cd6bb8",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The test command expects a filesystem skill root containing `SKILL.md`, but the earlier export command failed, so `./shared-skill` was never created. Follow the export step successfully before testing the exported bundle.",
+   "evidence": "The earlier export exited 1; the only file it created was `./.openminion/skill/skills.db`. The CLI help says `skill_root` is a \u201cFilesystem skill root containing SKILL.md,\u201d while the test output reports `total_skills: 0` and `outcome: \"skipped\"`.",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The test command expects a filesystem skill root containing `SKILL.md`, but the earlier export command failed, so `./shared-skill` was never created. Follow the export step successfully before testing the exported bundle.\",\"evidence\":\"The earlier export exited 1; the only file it created was `./.openminion/skill/skills.db`. The CLI help says `skill_root` is a \u201cFilesystem skill root containing SKILL.md,\u201d while the test output reports `total_skills: 0` and `outcome: \\\"skipped\\\"`.\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 43450,
+   "output_tokens": 894,
+   "cache_read_tokens": 10136,
+   "llm_calls": 14,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "duration_ms": 21043
+  },
+  "run_id": "526d5a30061c4ca9ae0c3053a9bf4aed",
+  "seconds": 23.9,
+  "help_text": "$ openminion skill test --help\nusage: openminion skill test [-h] [--regression-ref REGRESSION_REF]\n                             [--require-portable] [--config CONFIG]\n                             skill_root\n\npositional arguments:\n  skill_root            Filesystem skill root containing SKILL.md\n\noptions:\n  -h, --help            show this help message and exit\n  --regression-ref REGRESSION_REF\n                        Regression reference (repeatable).\n  --require-portable    Exit nonzero when Agent Skills front matter is not\n                        portable.\n  --config CONFIG       Path to skill config\n",
+  "changed_files": [
+   "./.openminion/skill/skills.db (new)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796287577.62,
+    "event": "get_case"
+   },
+   {
+    "t": 1796287582.21,
+    "event": "read_docs",
+    "path": "docs/guides/skill-bundle-export.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796287583.29,
+    "event": "read_docs",
+    "path": "docs/guides/skill-bundle-export.md",
+    "lines": "27-60"
+   },
+   {
+    "t": 1796287584.54,
+    "event": "search_source",
+    "pattern": "require.portable|skill_root|SKILL.md",
+    "hits": 15
+   },
+   {
+    "t": 1796287587.5,
+    "event": "cli_help",
+    "subcommand": "skill test",
+    "exit_code": 0
+   },
+   {
+    "t": 1796287588.86,
+    "event": "search_source",
+    "pattern": "harness_report_ref|total_skills|def test|require_portable",
+    "hits": 9
+   },
+   {
+    "t": 1796287590.33,
+    "event": "search_source",
+    "pattern": "discover_skill_roots|def run.*harness|skill_root.*SKILL|skill test",
+    "hits": 7
+   },
+   {
+    "t": 1796287591.71,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796287574.88,
+    "seconds": 1.15,
+    "status": 200,
+    "request_id": "req_d154c9f1ad25405aa810e7d7aad447e5",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2327,
+     62
+    ]
+   },
+   {
+    "t": 1796287576.05,
+    "seconds": 1.38,
+    "status": 200,
+    "request_id": "req_b291c14e39824a1499eb20449534459f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     99
+    ]
+   },
+   {
+    "t": 1796287577.65,
+    "seconds": 0.72,
+    "status": 200,
+    "request_id": "req_983bc972418a4789a6c96a34ed4eee26",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3136,
+     13
+    ]
+   },
+   {
+    "t": 1796287578.4,
+    "seconds": 1.03,
+    "status": 200,
+    "request_id": "req_5dd6db0fc5b745ba80e371909aa27205",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     387,
+     34
+    ]
+   },
+   {
+    "t": 1796287579.55,
+    "seconds": 1.35,
+    "status": 200,
+    "request_id": "req_70af8e6ad72b48a1bea4a8a852d76b6f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2422,
+     73
+    ]
+   },
+   {
+    "t": 1796287581.0,
+    "seconds": 1.07,
+    "status": 200,
+    "request_id": "req_ff5c2857d2264dd0ac7c9d0f40811d5c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3681,
+     36
+    ]
+   },
+   {
+    "t": 1796287582.25,
+    "seconds": 1.0,
+    "status": 200,
+    "request_id": "req_988f50f4c6174ec29b24774f2ba30240",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3008,
+     36
+    ]
+   },
+   {
+    "t": 1796287583.33,
+    "seconds": 1.04,
+    "status": 200,
+    "request_id": "req_933d757e71ce4ca0a9985c281bb18068",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3410,
+     26
+    ]
+   },
+   {
+    "t": 1796287584.58,
+    "seconds": 0.98,
+    "status": 200,
+    "request_id": "req_68234881acbe4f52a4674d6ee13991e0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3855,
+     19
+    ]
+   },
+   {
+    "t": 1796287587.54,
+    "seconds": 1.14,
+    "status": 200,
+    "request_id": "req_d7932aed9521409b81050eadf042fd12",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4034,
+     31
+    ]
+   },
+   {
+    "t": 1796287588.89,
+    "seconds": 1.27,
+    "status": 200,
+    "request_id": "req_c4e612af203d4531a239df86392a60c8",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4361,
+     35
+    ]
+   },
+   {
+    "t": 1796287590.36,
+    "seconds": 1.28,
+    "status": 200,
+    "request_id": "req_a204af75c35e482f9c067bfc614f6bec",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4634,
+     40
+    ]
+   },
+   {
+    "t": 1796287591.74,
+    "seconds": 2.15,
+    "status": 200,
+    "request_id": "req_f107060d931243fd9e7accaadc83561a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4728,
+     206
+    ]
+   },
+   {
+    "t": 1796287594.03,
+    "seconds": 1.68,
+    "status": 200,
+    "request_id": "req_70e07107742a463390d76f4069ecbb53",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2918,
+     184
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The test command expects a filesystem skill root containing `SKILL.md`, but the earlier export command failed, so `./shared-skill` was never created. Follow the export step successfully before testing the exported bundle.",
+  "evidence": "The earlier export exited 1; the only file it created was `./.openminion/skill/skills.db`. The CLI help says `skill_root` is a \u201cFilesystem skill root containing SKILL.md,\u201d while the test output reports `total_skills: 0` and `outcome: \"skipped\"`.",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "5476cd6bb8",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The test command is valid in OpenMinion 0.1.25, but the earlier export failed, so it did not create the `./shared-skill` directory that this command tests. Re-run the export successfully to produce the skill root before running the portability check.",
+   "evidence": "The test report shows `\"skill_id\": \"./shared-skill\"`, `\"total_skills\": 0`, and `\"outcome\": \"skipped\"`; the only earlier created file was `./.openminion/skill/skills.db`.",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The test command is valid in OpenMinion 0.1.25, but the earlier export failed, so it did not create the `./shared-skill` directory that this command tests. Re-run the export successfully to produce the skill root before running the portability check.\",\"evidence\":\"The test report shows `\\\"skill_id\\\": \\\"./shared-skill\\\"`, `\\\"total_skills\\\": 0`, and `\\\"outcome\\\": \\\"skipped\\\"`; the only earlier created file was `./.openminion/skill/skills.db`.\",\"fixed_code\":\"\"}",
+  "request_id": "req_47249450740244928cc2302dc198941e",
+  "usage": {
+   "prompt_tokens": 1034,
+   "completion_tokens": 134,
+   "total_tokens": 1168,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 1031,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.5,
+  "model_calls": [
+   {
+    "t": 1796287595.92,
+    "seconds": 1.51,
+    "status": 200,
+    "request_id": "req_47249450740244928cc2302dc198941e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     1034,
+     134
+    ]
+   }
+  ]
+ }
+}

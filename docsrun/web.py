@@ -98,7 +98,7 @@ class Live:
         from .investigate import investigate
         from .review import site_packages
         from .sandbox import PageSandbox
-        from .triage import triage
+        from .triage import needs_tty_check, triage, tty_check
 
         try:
             agent_p, agent_ep, sb_p, sb_ep = self._endpoints()
@@ -112,6 +112,11 @@ class Live:
                 if run["ok"]:
                     self._emit(rid, {"type": "done", "text": "Ran as written."})
                     return
+                if needs_tty_check(item, run):
+                    self._emit(rid, {"type": "sandbox", "text": "It printed only its usage text: running it again in a pseudo-terminal."})
+                    run["tty_run"] = tty_check(sb, item)
+                    t = run["tty_run"]
+                    self._emit(rid, {"type": "sandbox", "text": "Pseudo-terminal run: " + ("still waiting for input when stopped." if t.get("timed_out") else f"exit {t.get('exit_code')}.")})
                 rule = triage(item, run)
                 if rule:
                     self._emit(rid, {"type": "verdict", "verdict": rule})

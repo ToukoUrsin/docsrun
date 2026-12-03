@@ -67,7 +67,7 @@ def cmd_review(a) -> int:
             v = ev.get("verdict") or {}
             fix = (ev.get("agent") or {}).get("fix_check") or {}
             print(f"{'ok ' if ev['run']['ok'] else 'ERR'} {ev['page']}:{ev['line']} {ev['code'][:60]!r} "
-                  f"-> {v.get('category', '')} {v.get('by', '')} {'FIX-OK' if fix.get('ok') else ''}", flush=True)
+                  f"-> {v.get('category', '')} {v.get('by', '')} {'FIX-OK' if fix.get('ok') and fix.get('runs_example') else ''}{' revised' if (ev.get('agent') or {}).get('first_verdict') else ''}", flush=True)
             out.write_text(json.dumps({"sandbox_model": sandbox_ep.label if sandbox_ep else None,
                                        "agent_model": agent_ep.label, "docsrun_commit": commit, "started": t0, "records": records}, indent=1))
 

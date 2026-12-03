@@ -1,0 +1,322 @@
+{
+ "type": "item",
+ "id": "ecc9a84548",
+ "page": "docs/terminal-surfaces.md",
+ "line": 123,
+ "kind": "shell",
+ "code": "openminion plugins preview ./my-plugin",
+ "preamble": [],
+ "run": {
+  "id": "ecc9a84548",
+  "exit_code": 2,
+  "seconds": 3.2,
+  "timed_out": false,
+  "output": "openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "ecc9a84548",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The command requires a plugin manifest inside the supplied source directory, but the earlier examples on this page created no files, so `./my-plugin` is absent or empty in this clean run. Follow the plugin packaging instructions to create a manifest and module in `./my-plugin` before running preview; the command and its documented usage are otherwise consistent with the CLI help.",
+   "evidence": "`openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.`",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The command requires a plugin manifest inside the supplied source directory, but the earlier examples on this page created no files, so `./my-plugin` is absent or empty in this clean run. Follow the plugin packaging instructions to create a manifest and module in `./my-plugin` before running preview; the command and its documented usage are otherwise consistent with the CLI help.\",\"evidence\":\"`openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.`\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 45790,
+   "output_tokens": 897,
+   "cache_read_tokens": 11250,
+   "llm_calls": 14,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "duration_ms": 35149
+  },
+  "run_id": "9e763832f40848e3855204085af3d478",
+  "seconds": 39.3,
+  "help_text": "$ openminion plugins preview --help\nusage: openminion plugins preview [-h] source\n\npositional arguments:\n  source\n\noptions:\n  -h, --help  show this help message and exit\n",
+  "changed_files": [],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288052.4,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288053.57,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796288060.48,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "90-130"
+   },
+   {
+    "t": 1796288062.64,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "113-150"
+   },
+   {
+    "t": 1796288064.34,
+    "event": "search_source",
+    "pattern": "Expected one plugin manifest under",
+    "hits": 1
+   },
+   {
+    "t": 1796288068.66,
+    "event": "search_source",
+    "pattern": "plugin\\.toml|manifest.*plugin|plugins preview|def preview",
+    "hits": 15
+   },
+   {
+    "t": 1796288069.97,
+    "event": "search_source",
+    "pattern": "manifest.toml|plugin.yaml|openminion\\.plugin|module_id",
+    "hits": 15
+   },
+   {
+    "t": 1796288071.57,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796288041.14,
+    "seconds": 1.23,
+    "status": 200,
+    "request_id": "req_eee71e9ae425471c9d152004453e7e02",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2325,
+     81
+    ]
+   },
+   {
+    "t": 1796288050.35,
+    "seconds": 1.85,
+    "status": 200,
+    "request_id": "req_0112b45d146c468ca56efea7f8f0555a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     123
+    ]
+   },
+   {
+    "t": 1796288052.42,
+    "seconds": 1.11,
+    "status": 200,
+    "request_id": "req_4aadeaa7443c40689fdeecc7480e8b44",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3148,
+     28
+    ]
+   },
+   {
+    "t": 1796288054.71,
+    "seconds": 0.72,
+    "status": 200,
+    "request_id": "req_dddd2cedceff4551a5fcf46d70ba327f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3713,
+     13
+    ]
+   },
+   {
+    "t": 1796288055.82,
+    "seconds": 1.09,
+    "status": 200,
+    "request_id": "req_b473a701958c41cab45813fb599e1611",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     673,
+     43
+    ]
+   },
+   {
+    "t": 1796288057.62,
+    "seconds": 1.45,
+    "status": 200,
+    "request_id": "req_08f3064f203d4741b49e00a75fc4c517",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2616,
+     80
+    ]
+   },
+   {
+    "t": 1796288059.21,
+    "seconds": 1.16,
+    "status": 200,
+    "request_id": "req_1301de4adbcd4c879fcb88e3075aa25c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4214,
+     32
+    ]
+   },
+   {
+    "t": 1796288061.3,
+    "seconds": 1.3,
+    "status": 200,
+    "request_id": "req_78d0f4ffb9de450a8bdeb815e68b9bac",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3512,
+     32
+    ]
+   },
+   {
+    "t": 1796288063.29,
+    "seconds": 0.94,
+    "status": 200,
+    "request_id": "req_38b27d9f2ba043bebf0be94b5c14ea41",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3919,
+     21
+    ]
+   },
+   {
+    "t": 1796288067.07,
+    "seconds": 1.44,
+    "status": 200,
+    "request_id": "req_8019ca5f98a74f139cb3c6e13125e25e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4004,
+     30
+    ]
+   },
+   {
+    "t": 1796288068.69,
+    "seconds": 1.12,
+    "status": 200,
+    "request_id": "req_3184e0a534ac44898c1660cffe377fc8",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4419,
+     31
+    ]
+   },
+   {
+    "t": 1796288070.05,
+    "seconds": 1.48,
+    "status": 200,
+    "request_id": "req_b7ae1c28f75e42bcbd6931e4c0764fca",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4838,
+     26
+    ]
+   },
+   {
+    "t": 1796288071.6,
+    "seconds": 2.49,
+    "status": 200,
+    "request_id": "req_1d548fb26e4640a39bb8f86bb1a44f49",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4918,
+     176
+    ]
+   },
+   {
+    "t": 1796288074.2,
+    "seconds": 1.89,
+    "status": 200,
+    "request_id": "req_ae84109691a14dc297272cf65c668642",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2942,
+     181
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The command requires a plugin manifest inside the supplied source directory, but the earlier examples on this page created no files, so `./my-plugin` is absent or empty in this clean run. Follow the plugin packaging instructions to create a manifest and module in `./my-plugin` before running preview; the command and its documented usage are otherwise consistent with the CLI help.",
+  "evidence": "`openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.`",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "ecc9a84548",
+  "verdict": {
+   "category": "placeholder",
+   "explanation": "The command expects `./my-plugin` to contain a local plugin manifest, but the docs do not create that directory or manifest. Replace the example path with the path to a plugin directory containing exactly one manifest before running the preview.",
+   "evidence": "`openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.`",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"placeholder\",\"explanation\":\"The command expects `./my-plugin` to contain a local plugin manifest, but the docs do not create that directory or manifest. Replace the example path with the path to a plugin directory containing exactly one manifest before running the preview.\",\"evidence\":\"`openminion: Expected one plugin manifest under /tmp/docsrun-23eb6f1fbe12-vigklbgq/work/my-plugin.`\",\"fixed_code\":\"\"}",
+  "request_id": "req_1e980ea9a52b477893ce2105fd5b1311",
+  "usage": {
+   "prompt_tokens": 801,
+   "completion_tokens": 98,
+   "total_tokens": 899,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.3,
+  "model_calls": [
+   {
+    "t": 1796288076.3,
+    "seconds": 1.26,
+    "status": 200,
+    "request_id": "req_1e980ea9a52b477893ce2105fd5b1311",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     801,
+     98
+    ]
+   }
+  ]
+ }
+}

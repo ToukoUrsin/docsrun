@@ -6,13 +6,14 @@ import time
 import urllib.request
 
 from .extract import Item
-from .investigate import RULES, item_prompt, parse_verdict, runs_example
+from .investigate import RULES, check_fix, item_prompt, keep_fix_for_doc_bug, parse_verdict
 from .sandbox import ModelEndpoint, PageSandbox
 
 ONESHOT_RULES = ("You diagnose one failing example from the OpenMinion 0.1.25 docs. You have no tools: decide from the "
                  "facts given. Answer with JSON only: "
                  '{"category": ..., "explanation": ..., "evidence": ..., "fixed_code": ...}\n\n'
                  + RULES.replace("Find out why with the tools; do not guess.", "")
+                 .replace(" Check it with run_candidate before you answer.", "")
                  .replace(" Check it\nwith run_candidate before you answer.", ""))
 
 
@@ -32,12 +33,8 @@ def ask(endpoint: ModelEndpoint, item: Item, run: dict, help_text: str = "", tim
             data = json.loads(r.read())
         text = data["choices"][0]["message"].get("content") or ""
         v = parse_verdict(text)
-        return {"id": item.id, "verdict": v.model_dump() if v else None, "raw_text": text[-1500:], "request_id": rid,
+        return {"id": item.id, "verdict": keep_fix_for_doc_bug(v.model_dump() if v else None), "raw_text": text[-1500:], "request_id": rid,
                 "usage": data.get("usage", {}), "seconds": round(time.time() - t, 1)}
     except Exception as exc:  # noqa: BLE001
         return {"id": item.id, "verdict": None, "error": f"{type(exc).__name__}: {str(exc)[:300]}", "seconds": round(time.time() - t, 1)}
 
-
-def check_fix(sb: PageSandbox, item: Item, fixed_code: str) -> dict:
-    r = sb.run_python(fixed_code, preamble=item.preamble) if item.kind == "python" else sb.run_shell(fixed_code, preamble=item.preamble)
-    return {**r.to_dict(), "runs_example": runs_example(item.kind, item.code, fixed_code)}

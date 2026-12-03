@@ -1,0 +1,17 @@
+{
+ "type": "item",
+ "id": "acb9aa7a56",
+ "page": "examples/identity/README.md",
+ "line": 11,
+ "kind": "shell",
+ "code": "openminion config init --provider echo",
+ "preamble": [],
+ "run": {
+  "id": "acb9aa7a56",
+  "exit_code": 0,
+  "seconds": 0.33,
+  "timed_out": false,
+  "output": "Initialized config at /tmp/docsrun-4164f8e2a2da-cv80cdex/work/.openminion/agents.json (storage: /tmp/docsrun-4164f8e2a2da-cv80cdex/work/.openminion/state/openminion.db)\n",
+  "ok": true
+ }
+}

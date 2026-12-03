@@ -1,0 +1,50 @@
+{
+ "type": "item",
+ "id": "6e9265a44d",
+ "page": "docs/security-scanning.md",
+ "line": 125,
+ "kind": "shell",
+ "code": "openminion tasks pause TASK_ID --agent-id SCANNER_AGENT",
+ "preamble": [
+  "export OPENMINION_SECURITY_SEMGREP_CONFIG=/absolute/path/to/semgrep-rules.yml",
+  "export OPENMINION_SECURITY_SEMGREP_EXECUTABLE=semgrep",
+  "export OPENMINION_SECURITY_TRIVY_EXECUTABLE=trivy",
+  "export OPENMINION_SECURITY_ALLOWED_ROOTS=/approved/root"
+ ],
+ "run": {
+  "id": "6e9265a44d",
+  "exit_code": 1,
+  "seconds": 5.51,
+  "timed_out": false,
+  "output": "2026-12-03 08:49:03,248 INFO openminion.modules.tool.bootstrap: File: registered via REGISTRAR (openminion.tools.file)\n2026-12-03 08:49:03,260 INFO openminion.modules.tool.bootstrap: Code: registered via REGISTRAR (openminion.tools.code)\n2026-12-03 08:49:03,266 INFO openminion.modules.tool.bootstrap: Exec: registered via REGISTRAR (openminion.tools.exec)\n2026-12-03 08:49:03,315 INFO openminion.modules.tool.bootstrap: Browser: registered via REGISTRAR (openminion.tools.browser)\n2026-12-03 08:49:03,318 INFO openminion.modules.tool.bootstrap: Browser Playwright: registered via REGISTRAR (openminion.tools.browser.providers.playwright)\n2026-12-03 08:49:03,318 INFO openminion.modules.tool.bootstrap: PinchTab: registered via REGISTRAR (openminion.tools.browser.providers.pinchtab)\n2026-12-03 08:49:03,335 INFO openminion.modules.tool.bootstrap: Search: registered via REGISTRAR (openminion.tools.search)\n2026-12-03 08:49:03,341 INFO openminion.modules.tool.bootstrap: Tavily: registered via REGISTRAR (openminion.tools.search.providers.tavily)\n2026-12-03 08:49:03,345 INFO openminion.modules.tool.bootstrap: Weather: registered via REGISTRAR (openminion.tools.weather)\n2026-12-03 08:49:03,354 INFO openminion.modules.tool.bootstrap: Weather OpenMeteo: registered via REGISTRAR (openminion.tools.weather.providers.openmeteo)\n2026-12-03 08:49:03,357 INFO openminion.modules.tool.bootstrap: Weather WeatherAPI: registered via REGISTRAR (openminion.tools.weather.providers.weatherapi)\n2026-12-03 08:49\n...[6290 characters cut]...\n INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 1: v1_baseline\n2026-12-03 08:49:04,179 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 2: v2_candidate_meta\n2026-12-03 08:49:04,180 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 3: v3_record_last_hit\n2026-12-03 08:49:04,180 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 4: v4_record_supersession_reason\n2026-12-03 08:49:04,180 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 5: v5_record_tiering\n2026-12-03 08:49:04,180 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 6: v6_record_delete_audit\n2026-12-03 08:49:04,181 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 7: v7_record_bitemporal\n2026-12-03 08:49:04,181 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 8: v8_record_goal_tag\n2026-12-03 08:49:04,181 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 9: v9_record_namespace\n2026-12-03 08:49:04,181 INFO openminion.modules.memory.storage.sqlite.migrations: Applying migration 10: v10_capture_bundle_receipts\n2026-12-03 08:49:04,205 INFO alembic.runtime.migration: Context impl SQLiteImpl.\n2026-12-03 08:49:04,205 INFO alembic.runtime.migration: Will assume non-transactional DDL.\n2026-12-03 08:49:04,216 INFO alembic.runtime.migration: Running upgrade  -> 0001_baseline\n2026-12-03 08:49:04,323 INFO openminion.modules.tool.selection: selection.mode_resolved\n2026-12-03 08:49:04,324 INFO openminion.agent: BrainBridgeService initialized with home_root=/tmp/docsrun-d47ade4af51a-2rz0r1rs/work path_mode=integrated_runtime path_source=explicit_workspace\n2026-12-03 08:49:04,326 INFO openminion.lifecycle: event=component.started component={\"capabilities\": [\"turn_dispatch\", \"heartbeat\"], \"component_id\": \"primary\", \"component_kind\": \"runtime_manager\", \"labels\": {\"runtime_mode\": \"hot\"}, \"owner_module\": \"openminion-runtime\", \"scope\": \"system\"}\n2026-12-03 08:49:04,340 INFO openminion.storage: storage_provider_selected module=session provider=sqlite\n2026-12-03 08:49:04,376 INFO openminion.agent: Retrieve adapter initialized with pre-built retrieve service\n2026-12-03 08:49:04,434 INFO openminion.storage: storage_provider_selected module=session provider=sqlite\n2026-12-03 08:49:04,484 INFO openminion.modules.tool.selection: selection.mode_resolved\nError: NOT_FOUND: Task not found\n",
+  "ok": false,
+  "setup": [
+   {
+    "line": "export OPENMINION_SECURITY_SEMGREP_CONFIG=/absolute/path/to/semgrep-rules.yml",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_SECURITY_SEMGREP_EXECUTABLE=semgrep",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_SECURITY_TRIVY_EXECUTABLE=trivy",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_SECURITY_ALLOWED_ROOTS=/approved/root",
+    "exit_code": 0,
+    "output": ""
+   }
+  ]
+ },
+ "verdict": {
+  "category": "placeholder",
+  "explanation": "Contains the placeholder 'TASK_ID', which the reader replaces.",
+  "evidence": "TASK_ID",
+  "by": "rule:placeholder"
+ }
+}

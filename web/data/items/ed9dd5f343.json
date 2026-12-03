@@ -1,0 +1,330 @@
+{
+ "type": "item",
+ "id": "ed9dd5f343",
+ "page": "examples/sdk/structured_output.py",
+ "line": 1,
+ "kind": "example",
+ "code": "python examples/sdk/structured_output.py",
+ "preamble": [],
+ "run": {
+  "id": "ed9dd5f343",
+  "exit_code": 2,
+  "seconds": 9.4,
+  "timed_out": false,
+  "output": "invalid model output: openminion: I can\u2019t approve the demo based on the information provided; no test results or demo details are available to verify that the tests passed.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "ed9dd5f343",
+  "verdict": {
+   "category": "model_output",
+   "explanation": "The example code and documented invocation are valid. The configured model returned prose rather than the required typed Review object, so Pydantic output validation failed and the example correctly handled the error. Provide a model response containing string fields named decision and reason, or change the prompt/provider behavior to ensure schema-conforming output.",
+   "evidence": "The run reported: invalid model output: openminion: I can\u2019t approve the demo based on the information provided; no test results or demo details are available to verify that the tests passed.",
+   "fixed_code": ""
+  },
+  "raw_text": "",
+  "stats": null,
+  "run_id": null,
+  "seconds": 21.1,
+  "help_text": "",
+  "changed_files": [
+   "./.openminion/artifact/index.db (new)",
+   "./.openminion/authored_tools/store.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T090655456978Z-0-none.sqlite (new)",
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/memory/memory.audit.db (new)",
+   "./.openminion/memory/memory.db (new)",
+   "./.openminion/ops/evidence.db (new)",
+   "./.openminion/ops/jobs.db (new)",
+   "./.openminion/ops/plans.db (new)",
+   "./.openminion/policy/policy.db (new)",
+   "./.openminion/policy/policy.db.bak/20261203T090654690381Z-0-none.sqlite (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "./.openminion/skill/skills.db (new)",
+   "./.openminion/task/task.db (new)",
+   "./.openminion/telemetry/telemetry.db (new)",
+   "~/.openminion/state/brain/brain.db (new)",
+   "~/.openminion/state/brain/memory.db (new)",
+   "~/.openminion/state/brain/sessions.db (new)",
+   "~/.openminion/state/openminion.db (changed)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288824.68,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288825.79,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "1-2"
+   },
+   {
+    "t": 1796288830.9,
+    "event": "read_docs",
+    "path": "examples/sdk/structured_output.py",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796288832.0,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_USMDF7qQKpQe8SWpKpO4pQLk"
+   },
+   {
+    "t": 1796288832.06,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "sed -n '1,120p' examples/sdk/structured_output.py",
+    "exit_code": 0,
+    "timed_out": false
+   },
+   {
+    "t": 1796288833.48,
+    "event": "read_docs",
+    "path": "examples/sdk/structured_output.py",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796288835.16,
+    "event": "read_docs",
+    "path": "examples/sdk/structured_output.py",
+    "lines": "30-46"
+   },
+   {
+    "t": 1796288836.4,
+    "event": "cli_help",
+    "subcommand": "sdk",
+    "exit_code": 2
+   },
+   {
+    "t": 1796288841.33,
+    "event": "invalid_output",
+    "raw": "openminion: {\"category\":\"model_output_schema_mismatch\",\"explanation\":\"The example code and documented invocation are valid. The configured model returned prose rather than the required typed Review object, so Pydantic output validation failed and the example correctly handled the error. Provide a mo"
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796288821.5,
+    "seconds": 1.21,
+    "status": 200,
+    "request_id": "req_49ae3b5d53f949b49802d1d1220f5a9a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2320,
+     62
+    ]
+   },
+   {
+    "t": 1796288822.73,
+    "seconds": 1.73,
+    "status": 200,
+    "request_id": "req_044355c334124d02a01e9eea89640ade",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     115
+    ]
+   },
+   {
+    "t": 1796288824.71,
+    "seconds": 1.03,
+    "status": 200,
+    "request_id": "req_aec63fa9c46b43d5ab782321a54f206f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3133,
+     28
+    ]
+   },
+   {
+    "t": 1796288825.81,
+    "seconds": 0.82,
+    "status": 200,
+    "request_id": "req_4f21f6b6664240f28a14c5bb177adbc7",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3243,
+     13
+    ]
+   },
+   {
+    "t": 1796288826.66,
+    "seconds": 1.29,
+    "status": 200,
+    "request_id": "req_94a292ebfa9d4c5bbc02c4bb1ea5996b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     481,
+     50
+    ]
+   },
+   {
+    "t": 1796288828.07,
+    "seconds": 1.46,
+    "status": 200,
+    "request_id": "req_b48efdfee7c648f3bd2b1ee0492fb0b4",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2536,
+     73
+    ]
+   },
+   {
+    "t": 1796288829.67,
+    "seconds": 1.1,
+    "status": 200,
+    "request_id": "req_10c51215410f4f5e8234904b4af686e4",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3680,
+     32
+    ]
+   },
+   {
+    "t": 1796288830.93,
+    "seconds": 1.05,
+    "status": 200,
+    "request_id": "req_6424d5fd01984d3ca9889eb5d6ca1b32",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3064,
+     35
+    ]
+   },
+   {
+    "t": 1796288832.1,
+    "seconds": 1.32,
+    "status": 200,
+    "request_id": "req_b5f0816853474900b89baa995002ece3",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3507,
+     32
+    ]
+   },
+   {
+    "t": 1796288833.51,
+    "seconds": 1.6,
+    "status": 200,
+    "request_id": "req_0b4b308eaeb94f81aaece0d73104fd76",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3986,
+     32
+    ]
+   },
+   {
+    "t": 1796288835.19,
+    "seconds": 0.88,
+    "status": 200,
+    "request_id": "req_53f610ba8f204b2b9147387ffb088dd8",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4231,
+     18
+    ]
+   },
+   {
+    "t": 1796288836.45,
+    "seconds": 2.56,
+    "status": 200,
+    "request_id": "req_70fe0da62b6f49d4ae8b477626b59c44",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4676,
+     174
+    ]
+   },
+   {
+    "t": 1796288839.15,
+    "seconds": 2.02,
+    "status": 200,
+    "request_id": "req_d02d9f454fb147a0b2bf5f5b322d2a12",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2958,
+     185
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "model_output",
+  "explanation": "The example code and documented invocation are valid. The configured model returned prose rather than the required typed Review object, so Pydantic output validation failed and the example correctly handled the error. Provide a model response containing string fields named decision and reason, or change the prompt/provider behavior to ensure schema-conforming output.",
+  "evidence": "The run reported: invalid model output: openminion: I can\u2019t approve the demo based on the information provided; no test results or demo details are available to verify that the tests passed.",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "ed9dd5f343",
+  "verdict": {
+   "category": "model_output",
+   "explanation": "The example reached the model, but its response did not match the structured result the script validates. This is a model-output mismatch, not evidence that the documented command or SDK usage is wrong.",
+   "evidence": "`invalid model output: openminion: I can\u2019t approve the demo based on the information provided; no test results or demo details are available to verify that the tests passed.`",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"model_output\",\"explanation\":\"The example reached the model, but its response did not match the structured result the script validates. This is a model-output mismatch, not evidence that the documented command or SDK usage is wrong.\",\"evidence\":\"`invalid model output: openminion: I can\u2019t approve the demo based on the information provided; no test results or demo details are available to verify that the tests passed.`\",\"fixed_code\":\"\"}",
+  "request_id": "req_5a2af11872b54f6f90552696bf713fb9",
+  "usage": {
+   "prompt_tokens": 939,
+   "completion_tokens": 95,
+   "total_tokens": 1034,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.6,
+  "model_calls": [
+   {
+    "t": 1796288841.43,
+    "seconds": 1.6,
+    "status": 200,
+    "request_id": "req_5a2af11872b54f6f90552696bf713fb9",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     939,
+     95
+    ]
+   }
+  ]
+ }
+}

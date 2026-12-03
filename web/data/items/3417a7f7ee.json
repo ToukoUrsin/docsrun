@@ -5,203 +5,755 @@
  "line": 253,
  "kind": "shell",
  "code": "openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" --agent writer --session \"$room_id\" --dir \"$PWD\"",
+ "preamble": [
+  "cd openminion",
+  "export OPENMINION_HOME=\"$PWD\"",
+  "export OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\"",
+  "runtime_root=\"$PWD/.openminion-room\"",
+  "config_path=\"$HOME/.openminion/agents.json\"",
+  "room_output=\"$(openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" room create --name \"Review room\" --human owner-local --agent writer --agent reviewer --channel console --target focus)\"",
+  "room_id=\"$(printf '%s\\n' \"$room_output\" | sed -n 's/^room=//p')\""
+ ],
  "run": {
   "id": "3417a7f7ee",
   "exit_code": 2,
-  "seconds": 4.15,
+  "seconds": 0.56,
   "timed_out": false,
-  "output": "bash: line 1: cd: openminion: No such file or directory\nopenminion room: startup error \u2014 config file not found: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json\nopenminion: error \u2014 Config file does not exist: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json. The value came from the explicit `--config` argument.\n",
-  "ok": false
+  "output": "openminion: error \u2014 Config file does not exist: /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json. The value came from the explicit `--config` argument.\n",
+  "ok": false,
+  "setup": [
+   {
+    "line": "runtime_root=\"$PWD/.openminion-room\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "config_path=\"$HOME/.openminion/agents.json\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "room_output=\"$(openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" room create --name \"Review room\" --human owner-local --agent writer --agent reviewer --channel console --target focus)\"",
+    "exit_code": 1,
+    "output": "openminion room: startup error \u2014 config file not found: /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json\n"
+   },
+   {
+    "line": "room_id=\"$(printf '%s\\n' \"$room_output\" | sed -n 's/^room=//p')\"",
+    "exit_code": 0,
+    "output": ""
+   }
+  ]
  },
  "agent": {
   "id": "3417a7f7ee",
   "verdict": {
    "category": "doc_bug",
-   "explanation": "The example supplies an explicit config path under `$HOME/.openminion/agents.json`, but that file is absent in a clean environment. The room command therefore fails during startup before it can run the example. The unrelated `cd openminion` failure does not explain the reported missing-config error.",
-   "evidence": "The run reports `config file not found: .../.openminion/agents.json`; CLI guidance confirms the missing file was the value supplied by the explicit `--config` argument.",
-   "fixed_code": "config_path=\"$HOME/.openminion/agents.json\"\nmkdir -p \"$(dirname \"$config_path\")\"\n# Create/configure this file with the writer and reviewer agent definitions\n# before running the room example."
+   "explanation": "The example uses the unsupported global option `--agent`; OpenMinion 0.1.25 accepts `--profile` for selecting an agent.",
+   "evidence": "CLI help lists `--profile AGENT` among global options and does not list `--agent`. The docs example invokes `openminion` with `--agent`.",
+   "fixed_code": "Replace the global `--agent <name>` selection with `--profile <name>`. In the displayed room-creation commands, keep `room create` flags such as `--agent writer` and `--agent reviewer` if they are subcommand options; the mismatch established by the available excerpt is the global option."
   },
-  "raw_text": "openminion: {\"category\":\"doc_bug\",\"explanation\":\"The example supplies an explicit config path under `$HOME/.openminion/agents.json`, but that file is absent in a clean environment. The room command therefore fails during startup before it can run the example. The unrelated `cd openminion` failure does not explain the reported missing-config error.\",\"evidence\":\"The run reports `config file not found: .../.openminion/agents.json`; CLI guidance confirms the missing file was the value supplied by the explicit `--config` argument.\",\"fixed_code\":\"config_path=\\\"$HOME/.openminion/agents.json\\\"\\nmkdir -p \\\"$(dirname \\\"$config_path\\\")\\\"\\n# Create/configure this file with the writer and reviewer agent definitions\\n# before running the room example.\"}",
+  "raw_text": "openminion: {\"category\":\"doc_bug\",\"explanation\":\"The example uses the unsupported global option `--agent`; OpenMinion 0.1.25 accepts `--profile` for selecting an agent.\",\"evidence\":\"CLI help lists `--profile AGENT` among global options and does not list `--agent`. The docs example invokes `openminion` with `--agent`.\",\"fixed_code\":\"Replace the global `--agent <name>` selection with `--profile <name>`. In the displayed room-creation commands, keep `room create` flags such as `--agent writer` and `--agent reviewer` if they are subcommand options; the mismatch established by the available excerpt is the global option.\"}",
   "stats": {
-   "input_tokens": 25579,
-   "output_tokens": 1063,
-   "cache_read_tokens": 4344,
-   "llm_calls": 10,
+   "input_tokens": 41069,
+   "output_tokens": 790,
+   "cache_read_tokens": 7393,
+   "llm_calls": 15,
    "tool_calls": 3,
    "tool_errors": 0,
-   "duration_ms": 29029
+   "duration_ms": 35051
   },
-  "run_id": "1b90f79b6ecc4f54854c6ffc8d798b34",
-  "seconds": 29.9,
-  "help_text": "$ openminion --help\n .openminion/ and .openminion/runtime/). Equivalent to\n                        setting OPENMINION_HOME.\n  --data-root DATA_ROOT\n                        Centralized data root for all runtime outputs\n                        (configs, logs, artifacts, DBs). Equivalent to setting\n                        OPENMINION_DATA_ROOT. Default: <OpenMinion\n                        Home>/.openminion. Paths are enforced under this root\n                        unless OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --generated-root GENERATED_ROOT\n                        Override generated artifacts root (defaults to <da\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "run_id": "2a7c5f3055f64cc49dd657820656da3f",
+  "seconds": 91.5,
+  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "changed_files": [
+   "./.openminion/agents.json (new)",
+   "./.openminion/artifact/index.db (new)",
+   "./.openminion/artifact/index.db-shm (new)",
+   "./.openminion/artifact/index.db-wal (new)",
+   "./.openminion/authored_tools/store.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite-shm (new)",
+   "./.openminion/authored_tools/store.sqlite-wal (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082836429015Z-0-none.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082915317264Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082921112229Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082937207852Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/identity/identity.db-shm (new)",
+   "./.openminion/identity/identity.db-wal (new)",
+   "./.openminion/logs/openminiond.log (new)",
+   "./.openminion/memory/memory.audit.db (new)",
+   "./.openminion/memory/memory.audit.db-shm (new)",
+   "./.openminion/memory/memory.audit.db-wal (new)",
+   "./.openminion/memory/memory.db (new)",
+   "./.openminion/ops/evidence.db (new)",
+   "./.openminion/ops/jobs.db (new)",
+   "./.openminion/ops/plans.db (new)",
+   "./.openminion/policy/policy.db (new)",
+   "./.openminion/policy/policy.db-shm (new)",
+   "./.openminion/policy/policy.db-wal (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082835890475Z-0-none.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082914940490Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082920669122Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082936814544Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "... and 22 more"
+  ],
+  "setup_log": [
+   {
+    "line": "cd openminion",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_HOME=\"$PWD\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "runtime_root=\"$PWD/.openminion-room\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "config_path=\"$HOME/.openminion/agents.json\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "room_output=\"$(openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" room create --name \"Review room\" --human owner-local --agent writer --agent reviewer --channel console --target focus)\"",
+    "exit_code": 1,
+    "output": "openminion room: startup error \u2014 config file not found: /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json\n"
+   },
+   {
+    "line": "room_id=\"$(printf '%s\\n' \"$room_output\" | sed -n 's/^room=//p')\"",
+    "exit_code": 0,
+    "output": ""
+   }
+  ],
   "trace": [
    {
-    "t": 1796281312.6,
+    "t": 1796286718.44,
     "event": "get_case"
    },
    {
-    "t": 1796281325.04,
-    "event": "read_docs",
-    "path": "README.md",
-    "lines": "230-265"
+    "t": 1796286722.82,
+    "event": "get_case"
    },
    {
-    "t": 1796281326.38,
+    "t": 1796286724.11,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "240-280"
+   },
+   {
+    "t": 1796286725.53,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "200-240"
+   },
+   {
+    "t": 1796286739.28,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286741.58,
     "event": "cli_help",
     "subcommand": "",
     "exit_code": 0
    },
    {
-    "t": 1796281328.42,
-    "event": "approval",
-    "tool": "run_candidate",
-    "approved": true,
-    "approval_id": "call_QNl9vkDJ9NYwLeSofkStYOXC"
+    "t": 1796286747.3,
+    "event": "search_source",
+    "pattern": "--agent|agent.*session|Focus",
+    "hits": 0
    },
    {
-    "t": 1796281331.96,
-    "event": "run_candidate",
-    "lang": "shell",
-    "code": "set -eu\ncd openminion\nexport OPENMINION_HOME=\"$PWD\"\nexport OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\"\nruntime_root=\"$PWD/.openminion-room\"\nconfig_path=\"$HOME/.openminion/agents.json\"\nroom_output=\"$(openminion --home-root \"$runtime_root/home\" --data-root \"$runtime_root/data\" --config \"$config_path\" room create --name \"Review room\" --human owner-local --agent writer --agent reviewer --chann",
-    "exit_code": 1,
-    "timed_out": false
+    "t": 1796286748.58,
+    "event": "search_source",
+    "pattern": "room create|room.*create|target.*focus|room_id",
+    "hits": 15
+   },
+   {
+    "t": 1796286749.6,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286764.72,
+    "event": "cli_help",
+    "subcommand": "room",
+    "exit_code": 0
+   },
+   {
+    "t": 1796286767.28,
+    "event": "budget",
+    "calls": 7
+   },
+   {
+    "t": 1796286770.27,
+    "event": "invalid_output",
+    "raw": "openminion: The task, messages and tool schemas exceed the remaining token budget. Split the task or increase its budget before continuing."
+   },
+   {
+    "t": 1796286770.27,
+    "event": "retry",
+    "reason": ""
+   },
+   {
+    "t": 1796286778.77,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286783.46,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286788.89,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "240-270"
+   },
+   {
+    "t": 1796286798.01,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286799.73,
+    "event": "cli_help",
+    "subcommand": "",
+    "exit_code": 0
    }
   ],
   "fix_check": {
-   "exit_code": 0,
-   "seconds": 3.59,
+   "exit_code": 127,
+   "seconds": 0.03,
    "timed_out": false,
-   "output": "bash: line 1: cd: openminion: No such file or directory\nopenminion room: startup error \u2014 config file not found: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json\n",
-   "ok": true
+   "output": "bash: command substitution: line 2: syntax error near unexpected token `newline'\nbash: command substitution: line 2: `--agent <name>'\nbash: command substitution: line 2: syntax error near unexpected token `newline'\nbash: command substitution: line 2: `--profile <name>'\nbash: line 2: room: command not found\nbash: line 2: --agent: command not found\nbash: line 2: --agent: command not found\nbash: line 2: Replace: command not found\nbash: line 2: the: command not found\n",
+   "ok": false,
+   "runs_example": false
   },
   "model_calls": [
    {
-    "t": 1796281308.03,
-    "seconds": 1.2,
+    "t": 1796286715.74,
+    "seconds": 1.09,
     "status": 200,
-    "request_id": "req_fb7cd58d3e69498b9a6c31876044e5fd",
+    "request_id": "req_2edb0cd92fe943f5944d0c26a3447ec9",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "entry",
     "tokens": [
-     2331,
-     71
+     2330,
+     64
     ]
    },
    {
-    "t": 1796281310.91,
-    "seconds": 1.46,
+    "t": 1796286716.86,
+    "seconds": 1.36,
     "status": 200,
-    "request_id": "req_39745f20e83842c6886ac580618c0689",
+    "request_id": "req_6bd04fca142e4bd680dd5bce6a0c3bfd",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "freshness",
     "tokens": [
      549,
-     103
+     97
     ]
    },
    {
-    "t": 1796281315.37,
-    "seconds": 0.99,
+    "t": 1796286718.48,
+    "seconds": 0.83,
     "status": 200,
-    "request_id": "req_1a4703629638412aaeeb4b5448819e45",
+    "request_id": "req_f6a27ca1d5504024bc0c2f76b73a7c95",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3168,
+     3147,
      13
     ]
    },
    {
-    "t": 1796281317.97,
-    "seconds": 1.1,
+    "t": 1796286719.34,
+    "seconds": 1.09,
     "status": 200,
-    "request_id": "req_74fddb6a9ba74e08af0462e0c0b2a1f3",
+    "request_id": "req_52d4e044d3f0442197a79bbe68e71d84",
     "attempt": 0,
     "model": "gpt-6-luna",
-    "purpose": "You have repeated an identical successfu",
+    "purpose": "repeat_nudge",
     "tokens": [
-     401,
-     48
+     391,
+     44
     ]
    },
    {
-    "t": 1796281321.84,
-    "seconds": 2.05,
+    "t": 1796286720.56,
+    "seconds": 1.16,
     "status": 200,
-    "request_id": "req_57b92694282c413a80a03f1d99240dc4",
+    "request_id": "req_de4f845252fd44febeeeadeb32445b59",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2484,
+     2443,
      69
     ]
    },
    {
-    "t": 1796281324.01,
-    "seconds": 0.92,
+    "t": 1796286721.87,
+    "seconds": 0.76,
     "status": 200,
-    "request_id": "req_e197718a97c34488968f77a01fccfe9e",
+    "request_id": "req_3fe46e109beb4f53a88d405188fac334",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3677,
+     3782,
+     13
+    ]
+   },
+   {
+    "t": 1796286722.86,
+    "seconds": 1.19,
+    "status": 200,
+    "request_id": "req_a8fa3de1835645e18f1e38c3b99a9418",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3052,
      28
     ]
    },
    {
-    "t": 1796281325.08,
-    "seconds": 0.96,
+    "t": 1796286724.14,
+    "seconds": 1.34,
     "status": 200,
-    "request_id": "req_5f349aca246343bc8721626d5eabda7e",
+    "request_id": "req_0b5d76b9ee16461f90634c16cae3719d",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     2995,
-     18
+     3570,
+     28
     ]
    },
    {
-    "t": 1796281326.42,
-    "seconds": 1.98,
+    "t": 1796286725.57,
+    "seconds": 0.81,
     "status": 200,
-    "request_id": "req_774698e2170e45c89b3f7d884f03ef6a",
+    "request_id": "req_0c6552eb7c4e414089a1c6a60521108c",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3343,
-     202
+     3994,
+     13
     ]
    },
    {
-    "t": 1796281332.04,
-    "seconds": 2.69,
+    "t": 1796286727.68,
+    "seconds": 1.38,
     "status": 200,
-    "request_id": "req_35127d46f4344840a523e498344f7d2e",
+    "request_id": "req_ea640f79db6c415493f1522110178641",
     "attempt": 0,
     "model": "gpt-6-luna",
-    "purpose": "continue",
+    "purpose": "repeat_nudge",
     "tokens": [
-     3662,
-     284
+     852,
+     68
     ]
    },
    {
-    "t": 1796281334.82,
-    "seconds": 2.04,
+    "t": 1796286737.05,
+    "seconds": 1.28,
     "status": 200,
-    "request_id": "req_fb267599a07240e9bc9ce8be238636aa",
+    "request_id": "req_f94f6dc911c247818e99825d71bdeb1b",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2969,
+     2735,
+     66
+    ]
+   },
+   {
+    "t": 1796286738.46,
+    "seconds": 0.72,
+    "status": 200,
+    "request_id": "req_4e27299a67ed4d9297ed882182af6a9f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5935,
+     13
+    ]
+   },
+   {
+    "t": 1796286740.29,
+    "seconds": 0.9,
+    "status": 200,
+    "request_id": "req_adf17892217d44ad8ebb488156254f51",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5210,
+     18
+    ]
+   },
+   {
+    "t": 1796286741.62,
+    "seconds": 0.88,
+    "status": 200,
+    "request_id": "req_7f26f657c0c8463bbbe957096de0ca09",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5586,
+     13
+    ]
+   },
+   {
+    "t": 1796286743.22,
+    "seconds": 1.27,
+    "status": 200,
+    "request_id": "req_b411455f0dc048a19fea7d531cc21765",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     591,
+     53
+    ]
+   },
+   {
+    "t": 1796286744.64,
+    "seconds": 1.39,
+    "status": 200,
+    "request_id": "req_c8bd54d701b846d29e7fa79bfcabb743",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2579,
+     78
+    ]
+   },
+   {
+    "t": 1796286746.18,
+    "seconds": 0.95,
+    "status": 200,
+    "request_id": "req_3c50862a0cc14bdf8d744f161d58ea32",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     7448,
+     24
+    ]
+   },
+   {
+    "t": 1796286747.33,
+    "seconds": 1.07,
+    "status": 200,
+    "request_id": "req_e67d630d8039445b83804a42d00e7172",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6397,
+     29
+    ]
+   },
+   {
+    "t": 1796286748.66,
+    "seconds": 0.89,
+    "status": 200,
+    "request_id": "req_9860f4fffe514f51923aeb7b29f0406d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6857,
+     13
+    ]
+   },
+   {
+    "t": 1796286749.64,
+    "seconds": 0.86,
+    "status": 200,
+    "request_id": "req_fcad832a7c6f42f89160b7e261a4d2a3",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     7245,
+     13
+    ]
+   },
+   {
+    "t": 1796286750.56,
+    "seconds": 0.96,
+    "status": 200,
+    "request_id": "req_9f92269f1d8445a4b58105849f6f0eee",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     663,
+     52
+    ]
+   },
+   {
+    "t": 1796286761.17,
+    "seconds": 1.34,
+    "status": 200,
+    "request_id": "req_2f5bf27ae4ab49a9a1f8f9db0f4bdc03",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2630,
+     78
+    ]
+   },
+   {
+    "t": 1796286763.28,
+    "seconds": 0.88,
+    "status": 200,
+    "request_id": "req_886d2bf74d8e4cfb9ac5158bbd453952",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "final",
+    "tokens": [
+     6909,
+     18
+    ]
+   },
+   {
+    "t": 1796286766.05,
+    "seconds": 1.16,
+    "status": 200,
+    "request_id": "req_ee671d515d4e4045873c9c1e52771e24",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6964,
+     19
+    ]
+   },
+   {
+    "t": 1796286768.03,
+    "seconds": 2.02,
+    "status": 200,
+    "request_id": "req_bb3172429b08402c8a7eb134bffe186f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     7037,
+     112
+    ]
+   },
+   {
+    "t": 1796286775.79,
+    "seconds": 1.29,
+    "status": 200,
+    "request_id": "req_15cacb83b6664cf090c3e050f01e6cb0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2336,
+     90
+    ]
+   },
+   {
+    "t": 1796286777.11,
+    "seconds": 1.44,
+    "status": 200,
+    "request_id": "req_86ace70655464a3dbc61fe9e3bdc924a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     102
+    ]
+   },
+   {
+    "t": 1796286778.81,
+    "seconds": 0.8,
+    "status": 200,
+    "request_id": "req_2d02f0dac18f4ca193f34ccb965fc8bb",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3181,
+     13
+    ]
+   },
+   {
+    "t": 1796286779.82,
+    "seconds": 1.17,
+    "status": 200,
+    "request_id": "req_03547de6be044ce5b610c3820152a470",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     405,
+     42
+    ]
+   },
+   {
+    "t": 1796286781.08,
+    "seconds": 1.39,
+    "status": 200,
+    "request_id": "req_b4130f1a7c444cee8b7b4afe1ed0189d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2481,
+     71
+    ]
+   },
+   {
+    "t": 1796286782.61,
+    "seconds": 0.73,
+    "status": 200,
+    "request_id": "req_70f3694672f049178930233d212c3a5b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3812,
+     13
+    ]
+   },
+   {
+    "t": 1796286783.51,
+    "seconds": 0.87,
+    "status": 200,
+    "request_id": "req_7817cffc518043b1ae99b723d46d51ba",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3052,
+     13
+    ]
+   },
+   {
+    "t": 1796286784.41,
+    "seconds": 1.11,
+    "status": 200,
+    "request_id": "req_b3eb221f1f694e79a7c377d81091ff1c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     405,
+     43
+    ]
+   },
+   {
+    "t": 1796286785.65,
+    "seconds": 1.12,
+    "status": 200,
+    "request_id": "req_d40c2e1458b2468a87cc9ccd253e33af",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2495,
+     61
+    ]
+   },
+   {
+    "t": 1796286787.74,
+    "seconds": 1.02,
+    "status": 200,
+    "request_id": "req_184909dba4d34c07b838b55a8a110a4a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4951,
+     28
+    ]
+   },
+   {
+    "t": 1796286797.1,
+    "seconds": 0.88,
+    "status": 200,
+    "request_id": "req_ae57ab8ab07d4acd91f74fac5d678674",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4207,
+     13
+    ]
+   },
+   {
+    "t": 1796286798.51,
+    "seconds": 0.87,
+    "status": 200,
+    "request_id": "req_39b916eed89b481b82d45e93b49daa90",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4595,
+     18
+    ]
+   },
+   {
+    "t": 1796286800.34,
+    "seconds": 0.85,
+    "status": 200,
+    "request_id": "req_113cbf5fa657408bb83389c3a9d6fd43",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4971,
+     13
+    ]
+   },
+   {
+    "t": 1796286801.67,
+    "seconds": 1.11,
+    "status": 200,
+    "request_id": "req_7cd9115cea264e5c8a72cf2ed509675a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     877,
+     43
+    ]
+   },
+   {
+    "t": 1796286803.27,
+    "seconds": 2.1,
+    "status": 200,
+    "request_id": "req_d0a3c71a53ab4c6794e90d6e90656eab",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2752,
      227
     ]
    }
@@ -209,28 +761,28 @@
  },
  "verdict": {
   "category": "doc_bug",
-  "explanation": "The example supplies an explicit config path under `$HOME/.openminion/agents.json`, but that file is absent in a clean environment. The room command therefore fails during startup before it can run the example. The unrelated `cd openminion` failure does not explain the reported missing-config error.",
-  "evidence": "The run reports `config file not found: .../.openminion/agents.json`; CLI guidance confirms the missing file was the value supplied by the explicit `--config` argument.",
-  "fixed_code": "config_path=\"$HOME/.openminion/agents.json\"\nmkdir -p \"$(dirname \"$config_path\")\"\n# Create/configure this file with the writer and reviewer agent definitions\n# before running the room example.",
+  "explanation": "The example uses the unsupported global option `--agent`; OpenMinion 0.1.25 accepts `--profile` for selecting an agent.",
+  "evidence": "CLI help lists `--profile AGENT` among global options and does not list `--agent`. The docs example invokes `openminion` with `--agent`.",
+  "fixed_code": "Replace the global `--agent <name>` selection with `--profile <name>`. In the displayed room-creation commands, keep `room create` flags such as `--agent writer` and `--agent reviewer` if they are subcommand options; the mismatch established by the available excerpt is the global option.",
   "by": "agent"
  },
  "oneshot": {
   "id": "3417a7f7ee",
   "verdict": {
-   "category": "doc_bug",
-   "explanation": "The README\u2019s `cd openminion` fails because the docs tree is already the working directory, so the later setup commands do not establish the intended paths. The example also points `--config` at `$HOME/.openminion/agents.json`, which is absent in a clean sandbox; create or provide that config before creating the room.",
-   "evidence": "`bash: line 1: cd: openminion: No such file or directory` and `Config file does not exist: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json`; the CLI confirms `--config` names the config file.",
-   "fixed_code": "mkdir -p \"$HOME/.openminion\"\n# Create/configure $HOME/.openminion/agents.json with writer and reviewer agents before running the documented room commands."
+   "category": "depends_on_earlier",
+   "explanation": "The command depends on `config_path` pointing to an agents configuration file, but the earlier setup assigns it to `$HOME/.openminion/agents.json`. That file was not created there; the listed agents file is `./.openminion/agents.json`, so correct the setup path before running this command.",
+   "evidence": "`Config file does not exist: /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json. The value came from the explicit --config argument.` The earlier examples created `./.openminion/agents.json`.",
+   "fixed_code": ""
   },
-  "raw_text": "{\"category\":\"doc_bug\",\"explanation\":\"The README\u2019s `cd openminion` fails because the docs tree is already the working directory, so the later setup commands do not establish the intended paths. The example also points `--config` at `$HOME/.openminion/agents.json`, which is absent in a clean sandbox; create or provide that config before creating the room.\",\"evidence\":\"`bash: line 1: cd: openminion: No such file or directory` and `Config file does not exist: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json`; the CLI confirms `--config` names the config file.\",\"fixed_code\":\"mkdir -p \\\"$HOME/.openminion\\\"\\n# Create/configure $HOME/.openminion/agents.json with writer and reviewer agents before running the documented room commands.\"}",
-  "request_id": "req_69eefb690f19409e85bbfd670754e31e",
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The command depends on `config_path` pointing to an agents configuration file, but the earlier setup assigns it to `$HOME/.openminion/agents.json`. That file was not created there; the listed agents file is `./.openminion/agents.json`, so correct the setup path before running this command.\",\"evidence\":\"`Config file does not exist: /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json. The value came from the explicit --config argument.` The earlier examples created `./.openminion/agents.json`.\",\"fixed_code\":\"\"}",
+  "request_id": "req_eefed3579a294851b5f0feb2db7bcc81",
   "usage": {
-   "prompt_tokens": 1058,
-   "completion_tokens": 187,
-   "total_tokens": 1245,
+   "prompt_tokens": 2118,
+   "completion_tokens": 145,
+   "total_tokens": 2263,
    "prompt_tokens_details": {
     "cached_tokens": 0,
-    "cache_write_tokens": 1055,
+    "cache_write_tokens": 2115,
     "audio_tokens": 0
    },
    "completion_tokens_details": {
@@ -240,28 +792,21 @@
     "rejected_prediction_tokens": 0
    }
   },
-  "seconds": 2.2,
+  "seconds": 1.5,
   "model_calls": [
    {
-    "t": 1796281340.62,
-    "seconds": 2.18,
+    "t": 1796286805.59,
+    "seconds": 1.49,
     "status": 200,
-    "request_id": "req_69eefb690f19409e85bbfd670754e31e",
+    "request_id": "req_eefed3579a294851b5f0feb2db7bcc81",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "You diagnose one failing example from th",
     "tokens": [
-     1058,
-     187
+     2118,
+     145
     ]
    }
-  ],
-  "fix_check": {
-   "exit_code": 0,
-   "seconds": 3.54,
-   "timed_out": false,
-   "output": "bash: line 1: cd: openminion: No such file or directory\nopenminion room: startup error \u2014 config file not found: /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json\n",
-   "ok": true
-  }
+  ]
  }
 }

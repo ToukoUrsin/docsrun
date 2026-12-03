@@ -5,244 +5,304 @@
  "line": 82,
  "kind": "shell",
  "code": "openminion",
+ "preamble": [],
  "run": {
   "id": "357afd04a6",
   "exit_code": 2,
-  "seconds": 0.48,
+  "seconds": 0.5,
   "timed_out": false,
-  "output": "openminion: error \u2014 Default config file not found at /tmp/docsrun-50210333e540-f_p4pzri/home/.openminion/agents.json. Omitted `--config` resolves under the effective home root /tmp/docsrun-50210333e540-f_p4pzri/home using `.openminion/agents.json`.\nrun: openminion setup\n",
+  "output": "openminion: error \u2014 Default config file not found at /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home/.openminion/agents.json. Omitted `--config` resolves under the effective home root /tmp/docsrun-f9fb0fcf8166-mrfhdbzi/home using `.openminion/agents.json`.\nrun: openminion setup\n",
   "ok": false
  },
  "agent": {
   "id": "357afd04a6",
   "verdict": {
    "category": "depends_on_earlier",
-   "explanation": "The README places `openminion` after `openminion config init`, which creates the default `agents.json` configuration required by the bare command. In a clean environment, run the setup step first; the example fails if that prerequisite is skipped.",
-   "evidence": "The failure reports that the default config file at `.openminion/agents.json` was not found and advises running `openminion setup`. The README lists `openminion config init` before the bare `openminion` command.",
-   "fixed_code": ""
+   "explanation": "The command is valid as an interactive CLI, but it fails in the clean sandbox because the earlier examples create the configuration in the docs working directory, while a fresh `openminion` without `--config` looks under the effective HOME directory. Pass the existing config explicitly when running this command standalone.",
+   "evidence": "The reproduced run exited with code 2 and reported: \u2018Default config file not found at .../home/.openminion/agents.json. Omitted `--config` resolves under the effective home root ... using `.openminion/agents.json`.\u2019 Earlier examples created `./.openminion/agents.json` in the docs tree.",
+   "fixed_code": "openminion --config ./.openminion/agents.json setup --list-providers"
   },
-  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The README places `openminion` after `openminion config init`, which creates the default `agents.json` configuration required by the bare command. In a clean environment, run the setup step first; the example fails if that prerequisite is skipped.\",\"evidence\":\"The failure reports that the default config file at `.openminion/agents.json` was not found and advises running `openminion setup`. The README lists `openminion config init` before the bare `openminion` command.\",\"fixed_code\":\"\"}",
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The command is valid as an interactive CLI, but it fails in the clean sandbox because the earlier examples create the configuration in the docs working directory, while a fresh `openminion` without `--config` looks under the effective HOME directory. Pass the existing config explicitly when running this command standalone.\",\"evidence\":\"The reproduced run exited with code 2 and reported: \u2018Default config file not found at .../home/.openminion/agents.json. Omitted `--config` resolves under the effective home root ... using `.openminion/agents.json`.\u2019 Earlier examples created `./.openminion/agents.json` in the docs tree.\",\"fixed_code\":\"openminion --config ./.openminion/agents.json setup --list-providers\"}",
   "stats": {
-   "input_tokens": 28229,
-   "output_tokens": 808,
-   "cache_read_tokens": 5792,
-   "llm_calls": 11,
-   "tool_calls": 4,
+   "input_tokens": 34329,
+   "output_tokens": 876,
+   "cache_read_tokens": 7240,
+   "llm_calls": 12,
+   "tool_calls": 5,
    "tool_errors": 0,
-   "duration_ms": 16137
+   "duration_ms": 21457
   },
-  "run_id": "72055c26769e41d9ab9b0f80e3d0d873",
-  "seconds": 17.6,
-  "help_text": "$ openminion --help\n .openminion/ and .openminion/runtime/). Equivalent to\n                        setting OPENMINION_HOME.\n  --data-root DATA_ROOT\n                        Centralized data root for all runtime outputs\n                        (configs, logs, artifacts, DBs). Equivalent to setting\n                        OPENMINION_DATA_ROOT. Default: <OpenMinion\n                        Home>/.openminion. Paths are enforced under this root\n                        unless OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --generated-root GENERATED_ROOT\n                        Override generated artifacts root (defaults to <da\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "run_id": "6df530ec59814324a8917e2fc11c0de2",
+  "seconds": 23.7,
+  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "changed_files": [
+   "./.openminion/agents.json (new)",
+   "./.openminion/artifact/index.db (new)",
+   "./.openminion/artifact/index.db-shm (new)",
+   "./.openminion/artifact/index.db-wal (new)",
+   "./.openminion/authored_tools/store.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite-shm (new)",
+   "./.openminion/authored_tools/store.sqlite-wal (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082836429015Z-0-none.sqlite (new)",
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/identity/identity.db-shm (new)",
+   "./.openminion/identity/identity.db-wal (new)",
+   "./.openminion/logs/openminiond.log (new)",
+   "./.openminion/memory/memory.audit.db (new)",
+   "./.openminion/memory/memory.audit.db-shm (new)",
+   "./.openminion/memory/memory.audit.db-wal (new)",
+   "./.openminion/memory/memory.db (new)",
+   "./.openminion/ops/evidence.db (new)",
+   "./.openminion/ops/jobs.db (new)",
+   "./.openminion/ops/plans.db (new)",
+   "./.openminion/policy/policy.db (new)",
+   "./.openminion/policy/policy.db-shm (new)",
+   "./.openminion/policy/policy.db-wal (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082835890475Z-0-none.sqlite (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "./.openminion/retrieve/retrieve.db-shm (new)",
+   "./.openminion/retrieve/retrieve.db-wal (new)",
+   "./.openminion/skill/skills.db (new)",
+   "./.openminion/skill/skills.db-shm (new)",
+   "./.openminion/skill/skills.db-wal (new)",
+   "./.openminion/state/brain/brain.db (new)",
+   "... and 16 more"
+  ],
+  "setup_log": [],
   "trace": [
    {
-    "t": 1796281148.17,
+    "t": 1796286528.89,
     "event": "get_case"
    },
    {
-    "t": 1796281152.41,
-    "event": "read_docs",
-    "path": "README.md",
-    "lines": "65-90"
-   },
-   {
-    "t": 1796281153.44,
+    "t": 1796286534.48,
     "event": "cli_help",
     "subcommand": "",
     "exit_code": 0
    },
    {
-    "t": 1796281154.77,
-    "event": "search_source",
-    "pattern": "Default config file not found|run: openminion setup|agents.json",
-    "hits": 4
+    "t": 1796286535.45,
+    "event": "get_case"
    },
    {
-    "t": 1796281156.33,
+    "t": 1796286536.69,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "72-90"
+   },
+   {
+    "t": 1796286538.15,
+    "event": "search_source",
+    "pattern": "interactive|no-interactive|def main|prompt_toolkit|isatty",
+    "hits": 15
+   },
+   {
+    "t": 1796286539.16,
     "event": "approval",
     "tool": "run_candidate",
     "approved": true,
-    "approval_id": "call_QAjeR3zsHhUHDCGs4AM4rQrw"
+    "approval_id": "call_UAVYZZj7GjYBhFEjcqP9Ts1d"
    },
    {
-    "t": 1796281157.06,
+    "t": 1796286539.71,
     "event": "run_candidate",
     "lang": "shell",
-    "code": "openminion config init --help; echo '---'; openminion setup --help",
-    "exit_code": 0,
+    "code": "openminion",
+    "exit_code": 2,
     "timed_out": false
    }
   ],
+  "fix_check": {
+   "exit_code": 0,
+   "seconds": 0.51,
+   "timed_out": false,
+   "output": "Supported setup providers:\n\nopenai: OpenAI\n  API format: openai-compatible (OpenAI API)\n  Credential: OPENAI_API_KEY\n  Endpoint: https://api.openai.com/v1\n  Recommended models: gpt-4.1-mini\n\nanthropic: Anthropic\n  API format: anthropic-messages (Anthropic Messages API)\n  Credential: ANTHROPIC_API_KEY\n  Endpoint: https://api.anthropic.com/v1\n  Recommended models: claude-sonnet-5\n\nopenrouter: OpenRouter\n  API format: openai-compatible (OpenAI-compatible via OpenRouter)\n  Credential: OPENROUTER_API_KEY\n  Endpoint: https://openrouter.ai/api/v1\n  Recommended models: openai/gpt-4.1-mini\n\nollama: Ollama\n  API format: ollama-local-chat (Ollama local chat)\n  Credential: not required\n  Endpoint: http://127.0.0.1:11434\n  Recommended models: llama3.1\n\ncerebras: Cerebras\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: CEREBRAS_API_KEY\n  Endpoint: https://api.cerebras.ai/v1\n  Recommended models: gpt-oss-120b\n\ngroq: Groq\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: GROQ_API_KEY\n  Endpoint: https://api.groq.com/openai/v1\n  Recommended models: llama-3.3-70b-versatile\n\ncortensor-portal: Cortensor Portal\n  API format: openai-compatible (OpenAI-compatible Portal API)\n  Credential: CORTENSOR_API_KEY\n  Endpoint: https://api.cortensor.app/v1\n  Recommended models: oss-20b\n  support: experimental hosted text, streaming, and native tool calls; Portal\n    can be slow or unstable and requests do not automatically retry\n\ncortensor-router: Cortensor Router (direct)\n \n...[201 characters cut]...\nced direct Router connection\n\nminimax: MiniMax\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: MINIMAX_API_KEY\n  Endpoint: https://api.minimax.io/v1\n  Recommended models: MiniMax-M3.1-Flash\n\nkimi: Kimi / Moonshot AI\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: MOONSHOT_API_KEY\n  Endpoint: https://api.moonshot.ai/v1\n  Recommended models: kimi-k2.6\n\nzai: Z.ai\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: ZAI_API_KEY\n  Endpoint: https://api.z.ai/api/paas/v4/\n  Recommended models: glm-5.2\n\nzai-coding: Z.ai Coding\n  API format: openai-compatible (OpenAI-compatible coding endpoint)\n  Credential: ZAI_API_KEY\n  Endpoint: https://api.z.ai/api/coding/paas/v4\n  Recommended models: glm-5.2\n\ndeepseek: DeepSeek\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: DEEPSEEK_API_KEY\n  Endpoint: https://api.deepseek.com\n  Recommended models: deepseek-v4-flash, deepseek-v4-pro\n\nqwen-dashscope: Qwen via DashScope\n  API format: openai-compatible (OpenAI-compatible via DashScope)\n  Credential: DASHSCOPE_API_KEY\n  Endpoint: https://dashscope.aliyuncs.com/compatible-mode/v1\n  Recommended models: qwen3.7-plus\n\ngemini: Gemini\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: GEMINI_API_KEY\n  Endpoint: https://generativelanguage.googleapis.com/v1beta/openai/\n  Recommended models: gemini-3.6-flash\n\nxai: xAI\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: XAI_API_KEY\n  Endpoint: https://api.x.ai/v1\n  Recommended models: grok-4.5\n\nmistral: Mistral AI\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: MISTRAL_API_KEY\n  Endpoint: https://api.mistral.ai/v1\n  Recommended models: mistral-large-latest\n\ntogether: Together AI\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: TOGETHER_API_KEY\n  Endpoint: https://api.together.ai/v1\n  Recommended models: MiniMaxAI/MiniMax-M2.7\n\ncustom-openai-compatible: Custom OpenAI-compatible endpoint\n  API format: openai-compatible (OpenAI-compatible)\n  Credential: OPENAI_COMPATIBLE_API_KEY\n  Endpoint: custom --base-url required\n  Recommended models: model-id\n\ncustom-anthropic-compatible: Custom Anthropic-compatible endpoint\n  API format: anthropic-compatible (Anthropic-compatible)\n  Credential: ANTHROPIC_COMPATIBLE_API_KEY\n  Endpoint: custom --base-url required\n  Recommended models: model-id\n\nCustom endpoints: use --provider custom-openai-compatible or custom-anthropic-\ncompatible with --api-format, --base-url, and --model.\n",
+   "ok": true,
+   "runs_example": true
+  },
   "model_calls": [
    {
-    "t": 1796281145.12,
-    "seconds": 1.49,
+    "t": 1796286523.6,
+    "seconds": 1.3,
     "status": 200,
-    "request_id": "req_b3d348eb61bc408d882a938d13a8e518",
+    "request_id": "req_f0e271bf0cb94a85a31245d3cc4e52be",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "entry",
     "tokens": [
-     2326,
-     98
+     2321,
+     62
     ]
    },
    {
-    "t": 1796281146.63,
-    "seconds": 1.35,
+    "t": 1796286524.92,
+    "seconds": 1.57,
     "status": 200,
-    "request_id": "req_7e33ad904a1c415097e356e27a9c6bcf",
+    "request_id": "req_2aaed6ea2cfc4761a290462de45d495b",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "freshness",
     "tokens": [
      549,
-     108
+     127
     ]
    },
    {
-    "t": 1796281148.19,
-    "seconds": 0.7,
+    "t": 1796286528.94,
+    "seconds": 0.8,
     "status": 200,
-    "request_id": "req_b58609c6cb2845b5afdfd5a191e97c65",
+    "request_id": "req_1e5ef78dad0b4fcb80363da6ac31d0e3",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3181,
+     3136,
      13
     ]
    },
    {
-    "t": 1796281148.92,
-    "seconds": 0.95,
+    "t": 1796286529.76,
+    "seconds": 1.23,
     "status": 200,
-    "request_id": "req_d257992eeddc4fe3aadd69bbac69ca7f",
+    "request_id": "req_223c7ec1234142eabfa6323452f4bbc8",
     "attempt": 0,
     "model": "gpt-6-luna",
-    "purpose": "You have repeated an identical successfu",
+    "purpose": "repeat_nudge",
     "tokens": [
-     410,
-     30
+     390,
+     53
     ]
    },
    {
-    "t": 1796281149.98,
-    "seconds": 1.26,
+    "t": 1796286531.11,
+    "seconds": 1.13,
     "status": 200,
-    "request_id": "req_bf2b3760991d4e71bca2975f95a8c2c4",
+    "request_id": "req_09926016799f41468e3ffe63c61b2d7e",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2475,
-     71
+     2474,
+     70
     ]
    },
    {
-    "t": 1796281151.34,
-    "seconds": 0.94,
+    "t": 1796286532.35,
+    "seconds": 1.25,
     "status": 200,
-    "request_id": "req_2d071594fbfc4044a0b2c0a1fb7e5b1f",
+    "request_id": "req_d49f9196f5434a9fb34ddcdb23936c05",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3553,
-     28
-    ]
-   },
-   {
-    "t": 1796281152.44,
-    "seconds": 0.7,
-    "status": 200,
-    "request_id": "req_dea48efd594f42d8a910ab5ae157a586",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     2763,
+     3795,
      18
     ]
    },
    {
-    "t": 1796281153.47,
-    "seconds": 1.14,
+    "t": 1796286534.52,
+    "seconds": 0.89,
     "status": 200,
-    "request_id": "req_07811e71ffce417a900d8b7eeea4b413",
+    "request_id": "req_dcc6c4f92a634f90885614434498a3d4",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3111,
+     3070,
+     13
+    ]
+   },
+   {
+    "t": 1796286535.49,
+    "seconds": 1.16,
+    "status": 200,
+    "request_id": "req_10dfdc5362e841988ca888ab868e280e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3458,
+     28
+    ]
+   },
+   {
+    "t": 1796286536.73,
+    "seconds": 1.22,
+    "status": 200,
+    "request_id": "req_331598d4e3f94a39bcea53e0ccc1e175",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3692,
      31
     ]
    },
    {
-    "t": 1796281154.82,
-    "seconds": 1.49,
+    "t": 1796286538.19,
+    "seconds": 0.95,
     "status": 200,
-    "request_id": "req_b9dbf6ef2eb14237be4ff30c2dfcbcc7",
+    "request_id": "req_6b7a01ff3a224dbb93583b58f8e784ff",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3273,
-     38
+     4152,
+     23
     ]
    },
    {
-    "t": 1796281157.09,
-    "seconds": 2.23,
+    "t": 1796286539.75,
+    "seconds": 2.53,
     "status": 200,
-    "request_id": "req_ab316a8578a4435ca36938ab31ae9036",
+    "request_id": "req_78ce8a3f9254497ab6b39844f1f63be6",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3665,
-     185
+     4305,
+     210
     ]
    },
    {
-    "t": 1796281159.4,
-    "seconds": 1.63,
+    "t": 1796286542.38,
+    "seconds": 2.38,
     "status": 200,
-    "request_id": "req_4608aa269ac944e291fa8e7ca9c13a05",
+    "request_id": "req_233946d2002b4fdeaeaa2ef2eabdd94a",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2923,
-     188
+     2987,
+     228
     ]
    }
   ]
  },
  "verdict": {
   "category": "depends_on_earlier",
-  "explanation": "The README places `openminion` after `openminion config init`, which creates the default `agents.json` configuration required by the bare command. In a clean environment, run the setup step first; the example fails if that prerequisite is skipped.",
-  "evidence": "The failure reports that the default config file at `.openminion/agents.json` was not found and advises running `openminion setup`. The README lists `openminion config init` before the bare `openminion` command.",
-  "fixed_code": "",
+  "explanation": "The command is valid as an interactive CLI, but it fails in the clean sandbox because the earlier examples create the configuration in the docs working directory, while a fresh `openminion` without `--config` looks under the effective HOME directory. Pass the existing config explicitly when running this command standalone.",
+  "evidence": "The reproduced run exited with code 2 and reported: \u2018Default config file not found at .../home/.openminion/agents.json. Omitted `--config` resolves under the effective home root ... using `.openminion/agents.json`.\u2019 Earlier examples created `./.openminion/agents.json` in the docs tree.",
+  "fixed_code": "openminion --config ./.openminion/agents.json setup --list-providers",
   "by": "agent"
  },
  "oneshot": {
   "id": "357afd04a6",
   "verdict": {
    "category": "depends_on_earlier",
-   "explanation": "The bare `openminion` command is valid, but it requires the default agent configuration created by the setup step. In a fresh HOME, run `openminion setup` first, then run the command again.",
-   "evidence": "`Default config file not found .../.openminion/agents.json` and `run: openminion setup`",
+   "explanation": "The bare `openminion` command looks for its default configuration under the effective HOME, but the earlier setup created the configuration in the docs working directory. To run this command, create the config under HOME or point OpenMinion to the existing file.",
+   "evidence": "Error: `Default config file not found at .../home/.openminion/agents.json`; earlier file: `./.openminion/agents.json`.",
    "fixed_code": ""
   },
-  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The bare `openminion` command is valid, but it requires the default agent configuration created by the setup step. In a fresh HOME, run `openminion setup` first, then run the command again.\",\"evidence\":\"`Default config file not found .../.openminion/agents.json` and `run: openminion setup`\",\"fixed_code\":\"\"}",
-  "request_id": "req_30dceb8386aa427ab4dfc436396e58a4",
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The bare `openminion` command looks for its default configuration under the effective HOME, but the earlier setup created the configuration in the docs working directory. To run this command, create the config under HOME or point OpenMinion to the existing file.\",\"evidence\":\"Error: `Default config file not found at .../home/.openminion/agents.json`; earlier file: `./.openminion/agents.json`.\",\"fixed_code\":\"\"}",
+  "request_id": "req_6efcb950cb324ba99741df5da7520f1f",
   "usage": {
-   "prompt_tokens": 841,
-   "completion_tokens": 92,
-   "total_tokens": 933,
+   "prompt_tokens": 1683,
+   "completion_tokens": 108,
+   "total_tokens": 1791,
    "prompt_tokens_details": {
     "cached_tokens": 0,
-    "cache_write_tokens": 0,
+    "cache_write_tokens": 1680,
     "audio_tokens": 0
    },
    "completion_tokens_details": {
@@ -252,19 +312,19 @@
     "rejected_prediction_tokens": 0
    }
   },
-  "seconds": 1.6,
+  "seconds": 1.4,
   "model_calls": [
    {
-    "t": 1796281161.19,
-    "seconds": 1.61,
+    "t": 1796286545.5,
+    "seconds": 1.41,
     "status": 200,
-    "request_id": "req_30dceb8386aa427ab4dfc436396e58a4",
+    "request_id": "req_6efcb950cb324ba99741df5da7520f1f",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "You diagnose one failing example from th",
     "tokens": [
-     841,
-     92
+     1683,
+     108
     ]
    }
   ]

@@ -1,0 +1,335 @@
+{
+ "type": "item",
+ "id": "d2a646122b",
+ "page": "docs/terminal-surfaces.md",
+ "line": 96,
+ "kind": "shell",
+ "code": "openminion --animation-provider unicode --animation helix",
+ "preamble": [],
+ "run": {
+  "id": "d2a646122b",
+  "exit_code": 1,
+  "seconds": 0.53,
+  "timed_out": false,
+  "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}\n                  ...\n\nPython-first OpenMinion runtime. Bare `openminion` opens the interactive CLI\nwith its default terminal renderer; piped input and `openminion run` execute\none-shot requests.\n\npositional arguments:\n  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,check\n...[3950 characters cut]...\nume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "d2a646122b",
+  "verdict": {
+   "category": "needs_service",
+   "explanation": "The Unicode animation catalog is optional and is not installed in the clean sandbox; the docs explicitly instruct readers to install `openminion[animations]` before using it. With that extra installed, the example uses the documented CLI flags and does not require a code correction.",
+   "evidence": "Docs: \u2018Install the optional Unicode catalog with: `python -m pip install \"openminion[animations]\"`. \u2019",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"needs_service\",\"explanation\":\"The Unicode animation catalog is optional and is not installed in the clean sandbox; the docs explicitly instruct readers to install `openminion[animations]` before using it. With that extra installed, the example uses the documented CLI flags and does not require a code correction.\",\"evidence\":\"Docs: \u2018Install the optional Unicode catalog with: `python -m pip install \\\"openminion[animations]\\\"`. \u2019\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 47539,
+   "output_tokens": 1005,
+   "cache_read_tokens": 11652,
+   "llm_calls": 15,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "duration_ms": 25107
+  },
+  "run_id": "f515ec72127045acac4de7dad91e1502",
+  "seconds": 26.8,
+  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "changed_files": [],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288009.93,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288014.94,
+    "event": "search_source",
+    "pattern": "animation-provider|animation_registry|helix|braille",
+    "hits": 12
+   },
+   {
+    "t": 1796288016.24,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "85-105"
+   },
+   {
+    "t": 1796288017.7,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "99-125"
+   },
+   {
+    "t": 1796288019.34,
+    "event": "cli_help",
+    "subcommand": "",
+    "exit_code": 0
+   },
+   {
+    "t": 1796288020.61,
+    "event": "search_source",
+    "pattern": "ANIMATION_PROVIDER|unknown animation|provider id|animations",
+    "hits": 10
+   },
+   {
+    "t": 1796288021.82,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "118-155"
+   },
+   {
+    "t": 1796288022.86,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796288007.02,
+    "seconds": 1.24,
+    "status": 200,
+    "request_id": "req_b7b43452ccb94576b4398a4ccc6b6b7b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2331,
+     72
+    ]
+   },
+   {
+    "t": 1796288008.28,
+    "seconds": 1.43,
+    "status": 200,
+    "request_id": "req_19c31ea2620a49539850f4c46cc512b5",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     95
+    ]
+   },
+   {
+    "t": 1796288009.96,
+    "seconds": 0.8,
+    "status": 200,
+    "request_id": "req_9d910668d34a46aab12b285180c9caa5",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3162,
+     13
+    ]
+   },
+   {
+    "t": 1796288010.78,
+    "seconds": 0.89,
+    "status": 200,
+    "request_id": "req_e002bc6373d240cb9635f00d10bbd257",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     398,
+     47
+    ]
+   },
+   {
+    "t": 1796288011.8,
+    "seconds": 1.37,
+    "status": 200,
+    "request_id": "req_4743a042480c4d9f98521747aab49a96",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2468,
+     78
+    ]
+   },
+   {
+    "t": 1796288013.28,
+    "seconds": 1.44,
+    "status": 200,
+    "request_id": "req_e2d7e0e25f0f4c5b94a5e1d27e4b3b47",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3654,
+     27
+    ]
+   },
+   {
+    "t": 1796288015.0,
+    "seconds": 1.2,
+    "status": 200,
+    "request_id": "req_6d91d7032f8940138bf312c737ab8777",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2868,
+     32
+    ]
+   },
+   {
+    "t": 1796288016.27,
+    "seconds": 1.39,
+    "status": 200,
+    "request_id": "req_6c0aaef353bc46eaab9c53458496b315",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3118,
+     32
+    ]
+   },
+   {
+    "t": 1796288017.75,
+    "seconds": 1.27,
+    "status": 200,
+    "request_id": "req_1a2bc08af59c46bb9ddc7473bdf24c5a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3516,
+     18
+    ]
+   },
+   {
+    "t": 1796288019.37,
+    "seconds": 1.08,
+    "status": 200,
+    "request_id": "req_8f93fa7c751645d2bb008e98acdb4c9a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3892,
+     27
+    ]
+   },
+   {
+    "t": 1796288020.64,
+    "seconds": 1.14,
+    "status": 200,
+    "request_id": "req_05dfe869ad4d4453aec451f2b60ece73",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4301,
+     32
+    ]
+   },
+   {
+    "t": 1796288021.87,
+    "seconds": 0.95,
+    "status": 200,
+    "request_id": "req_9fdfe2347d06402cb311295b5bed84c2",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4709,
+     29
+    ]
+   },
+   {
+    "t": 1796288024.25,
+    "seconds": 1.85,
+    "status": 200,
+    "request_id": "req_f78476b927e949e4b6f385a0d30b3b94",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4792,
+     149
+    ]
+   },
+   {
+    "t": 1796288028.11,
+    "seconds": 1.84,
+    "status": 200,
+    "request_id": "req_7818bdbe98934d25abc4112d09903f4b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4860,
+     173
+    ]
+   },
+   {
+    "t": 1796288030.11,
+    "seconds": 1.82,
+    "status": 200,
+    "request_id": "req_bd1df85bf1314c5fb158ba9027642103",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2921,
+     181
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "needs_service",
+  "explanation": "The Unicode animation catalog is optional and is not installed in the clean sandbox; the docs explicitly instruct readers to install `openminion[animations]` before using it. With that extra installed, the example uses the documented CLI flags and does not require a code correction.",
+  "evidence": "Docs: \u2018Install the optional Unicode catalog with: `python -m pip install \"openminion[animations]\"`. \u2019",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "d2a646122b",
+  "verdict": {
+   "category": "needs_service",
+   "explanation": "The command uses a configured optional animation provider, `unicode`, which is not guaranteed to be installed in a clean sandbox. In a terminal with that provider registered, the example can run; the CLI help confirms the flags themselves are valid.",
+   "evidence": "Help lists `--animation-provider ANIMATION_PROVIDER` and `--animation ANIMATION`; the output ends with usage, but gives no specific error identifying an invalid flag or provider.",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"needs_service\",\"explanation\":\"The command uses a configured optional animation provider, `unicode`, which is not guaranteed to be installed in a clean sandbox. In a terminal with that provider registered, the example can run; the CLI help confirms the flags themselves are valid.\",\"evidence\":\"Help lists `--animation-provider ANIMATION_PROVIDER` and `--animation ANIMATION`; the output ends with usage, but gives no specific error identifying an invalid flag or provider.\",\"fixed_code\":\"\"}",
+  "request_id": "req_5d2976379dfb43fcaee626ae89f409a6",
+  "usage": {
+   "prompt_tokens": 1508,
+   "completion_tokens": 102,
+   "total_tokens": 1610,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 1505,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.7,
+  "model_calls": [
+   {
+    "t": 1796288032.1,
+    "seconds": 1.72,
+    "status": 200,
+    "request_id": "req_5d2976379dfb43fcaee626ae89f409a6",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     1508,
+     102
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "type": "item",
+ "id": "c397e557c0",
+ "page": "examples/security-researcher-readonly/README.md",
+ "line": 14,
+ "kind": "shell",
+ "code": "openminion skill ingest --file examples/skills/security-researcher-readonly/SKILL.md --name security-researcher-readonly --scope agent --agent-id security-researcher-readonly --trust trusted_local",
+ "preamble": [],
+ "run": {
+  "id": "c397e557c0",
+  "exit_code": 0,
+  "seconds": 2.13,
+  "timed_out": false,
+  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-readonly\",\n  \"version_hash\": \"44ac240d72d32e21ca228c1ffe16f9e96f0a3fda00e9809377717f7daa77b72d\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
+  "ok": true
+ }
+}

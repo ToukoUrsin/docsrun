@@ -1,0 +1,17 @@
+{
+ "type": "item",
+ "id": "5ad06b6bb3",
+ "page": "docs/graph-viewer.md",
+ "line": 126,
+ "kind": "shell",
+ "code": "openminion graph view --current --html-out viewer.html",
+ "preamble": [],
+ "run": {
+  "id": "5ad06b6bb3",
+  "exit_code": 0,
+  "seconds": 3.58,
+  "timed_out": false,
+  "output": "Graph viewer HTML: /tmp/docsrun-84850b36236c-18tloldf/work/viewer.html\n",
+  "ok": true
+ }
+}

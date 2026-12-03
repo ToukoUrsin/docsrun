@@ -5,12 +5,13 @@
  "line": 125,
  "kind": "python",
  "code": "from openminion import ProviderError\n\ntry:\n    result = agent.run(\"Hello\")\nexcept ProviderError as error:\n    print(error.code, error.message)",
+ "preamble": [],
  "run": {
   "id": "cb3b8ae0be",
   "exit_code": 1,
-  "seconds": 0.39,
+  "seconds": 0.43,
   "timed_out": false,
-  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-178434f60832-ne9guu42/work/_docsrun_427b6a03.py\", line 4, in <module>\n    result = agent.run(\"Hello\")\n             ^^^^^\nNameError: name 'agent' is not defined. Did you mean: 'anext'?\n",
+  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-6ce817f65f63-vbe74bhz/work/_docsrun_579d26b6.py\", line 4, in <module>\n    result = agent.run(\"Hello\")\n             ^^^^^\nNameError: name 'agent' is not defined. Did you mean: 'anext'?\n",
   "ok": false
  },
  "verdict": {

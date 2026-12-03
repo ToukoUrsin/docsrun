@@ -1,0 +1,32 @@
+{
+ "type": "item",
+ "id": "1642f6e00d",
+ "page": "examples/security-researcher-local-lab/README.md",
+ "line": 60,
+ "kind": "shell",
+ "code": "openminion skill ingest --file examples/skills/security-researcher-local-lab/SKILL.md --name security-researcher-local-lab --scope agent --agent-id security-researcher-local-lab --trust trusted_local",
+ "preamble": [
+  "lab_socket='unix:///absolute/path/to/docker.sock'",
+  "lab_target_image='target-repository@sha256:APPROVED_DIGEST'"
+ ],
+ "run": {
+  "id": "1642f6e00d",
+  "exit_code": 0,
+  "seconds": 2.3,
+  "timed_out": false,
+  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-local-lab\",\n  \"version_hash\": \"2ecabd19d20a2bc1aeddc2e17667b423aae51c4b0af622fe7c2af5faa1156b5d\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"lint.warning:risk.high_draft:high-risk draft skills should require explicit confirmation before side effects\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
+  "ok": true,
+  "setup": [
+   {
+    "line": "lab_socket='unix:///absolute/path/to/docker.sock'",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "lab_target_image='target-repository@sha256:APPROVED_DIGEST'",
+    "exit_code": 0,
+    "output": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "type": "item",
+ "id": "2113fb2750",
+ "page": "docs/guides/skill-bundle-export.md",
+ "line": 53,
+ "kind": "shell",
+ "code": "python -m openminion.modules.skill.cli --config destination-skill.yaml ingest --name my-skill --file ./shared-skill/SKILL.md",
+ "preamble": [],
+ "run": {
+  "id": "2113fb2750",
+  "exit_code": 1,
+  "seconds": 1.89,
+  "timed_out": false,
+  "output": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"PATH_NOT_FOUND\",\n    \"message\": \"File does not exist\",\n    \"details\": {\n      \"path\": \"shared-skill/SKILL.md\"\n    }\n  }\n}\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "2113fb2750",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The export example failed, so it did not create `./shared-skill`; the later import therefore cannot find `./shared-skill/SKILL.md`. Run the export successfully first so the bundle exists before importing it.",
+   "evidence": "The import error reports `shared-skill/SKILL.md` missing, a filesystem check found no `shared-skill` directory, and the preceding export exited with code 1.",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The export example failed, so it did not create `./shared-skill`; the later import therefore cannot find `./shared-skill/SKILL.md`. Run the export successfully first so the bundle exists before importing it.\",\"evidence\":\"The import error reports `shared-skill/SKILL.md` missing, a filesystem check found no `shared-skill` directory, and the preceding export exited with code 1.\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 24812,
+   "output_tokens": 776,
+   "cache_read_tokens": 4344,
+   "llm_calls": 10,
+   "tool_calls": 3,
+   "tool_errors": 0,
+   "duration_ms": 16911
+  },
+  "run_id": "12d19a44bd484edfad1b3499e8fa69a0",
+  "seconds": 18.2,
+  "help_text": "",
+  "changed_files": [
+   "./.openminion/skill/skills.db (new)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796287603.78,
+    "event": "get_case"
+   },
+   {
+    "t": 1796287608.55,
+    "event": "read_docs",
+    "path": "docs/guides/skill-bundle-export.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796287609.88,
+    "event": "read_docs",
+    "path": "docs/guides/skill-bundle-export.md",
+    "lines": "30-70"
+   },
+   {
+    "t": 1796287611.29,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_GISJnAzhpQQWMVgOGcZIxrIU"
+   },
+   {
+    "t": 1796287613.3,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "ls -la shared-skill; find . -maxdepth 3 -type f | sort | head -80; python -m openminion.modules.skill.cli --config destination-skill.yaml ingest --name my-skill --file ./shared-skill/SKILL.md",
+    "exit_code": 1,
+    "timed_out": false
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796287600.67,
+    "seconds": 1.22,
+    "status": 200,
+    "request_id": "req_f33a1da1a0a348638d61dd15a8d62ae0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2340,
+     65
+    ]
+   },
+   {
+    "t": 1796287601.91,
+    "seconds": 1.66,
+    "status": 200,
+    "request_id": "req_c09486d6ecc743bb9ac0796019db9199",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     113
+    ]
+   },
+   {
+    "t": 1796287603.81,
+    "seconds": 1.05,
+    "status": 200,
+    "request_id": "req_41a97cd62d6e474592d0f7f38c98a2f8",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3155,
+     13
+    ]
+   },
+   {
+    "t": 1796287604.89,
+    "seconds": 1.02,
+    "status": 200,
+    "request_id": "req_e44358dd9dcf40a2832741a79b10ee5d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     390,
+     37
+    ]
+   },
+   {
+    "t": 1796287606.03,
+    "seconds": 1.19,
+    "status": 200,
+    "request_id": "req_46ff2afd7ccb4beaa00ac38073fec49b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2462,
+     63
+    ]
+   },
+   {
+    "t": 1796287607.33,
+    "seconds": 1.09,
+    "status": 200,
+    "request_id": "req_cd7ca24ecc5e41918c1cc5a65509af02",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3450,
+     36
+    ]
+   },
+   {
+    "t": 1796287608.58,
+    "seconds": 1.25,
+    "status": 200,
+    "request_id": "req_a362b2106ea84768a9fcdc304cc0156a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2760,
+     36
+    ]
+   },
+   {
+    "t": 1796287609.91,
+    "seconds": 1.36,
+    "status": 200,
+    "request_id": "req_0f56408abf7949ba808678cb41b1e3ab",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3178,
+     75
+    ]
+   },
+   {
+    "t": 1796287613.35,
+    "seconds": 2.04,
+    "status": 200,
+    "request_id": "req_8e46ef0775c340a0b9a689bb83d6404e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3685,
+     175
+    ]
+   },
+   {
+    "t": 1796287615.52,
+    "seconds": 1.76,
+    "status": 200,
+    "request_id": "req_69ffd07e93cb4a6698556f704c93daac",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2843,
+     163
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The export example failed, so it did not create `./shared-skill`; the later import therefore cannot find `./shared-skill/SKILL.md`. Run the export successfully first so the bundle exists before importing it.",
+  "evidence": "The import error reports `shared-skill/SKILL.md` missing, a filesystem check found no `shared-skill` directory, and the preceding export exited with code 1.",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "2113fb2750",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The import command expects `./shared-skill/SKILL.md`, but the earlier examples did not create that file. Run the export successfully first so it creates the shared-skill bundle, then ingest it.",
+   "evidence": "`PATH_NOT_FOUND`: `File does not exist`; details path: `shared-skill/SKILL.md`.",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The import command expects `./shared-skill/SKILL.md`, but the earlier examples did not create that file. Run the export successfully first so it creates the shared-skill bundle, then ingest it.\",\"evidence\":\"`PATH_NOT_FOUND`: `File does not exist`; details path: `shared-skill/SKILL.md`.\",\"fixed_code\":\"\"}",
+  "request_id": "req_96fa54075dcf4a72b24db76a997748dc",
+  "usage": {
+   "prompt_tokens": 783,
+   "completion_tokens": 89,
+   "total_tokens": 872,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 18.8,
+  "model_calls": [
+   {
+    "t": 1796287634.93,
+    "seconds": 1.4,
+    "status": 200,
+    "request_id": "req_96fa54075dcf4a72b24db76a997748dc",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     783,
+     89
+    ]
+   }
+  ]
+ }
+}

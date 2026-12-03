@@ -1,0 +1,398 @@
+{
+ "type": "item",
+ "id": "14b221b496",
+ "page": "examples/providers/README.md",
+ "line": 63,
+ "kind": "shell",
+ "code": "python examples/sdk/provider_switching.py --agent default \"Explain why provider-neutral application code is useful.\"",
+ "preamble": [
+  "export OPENAI_API_KEY='...'",
+  "export ANTHROPIC_API_KEY='...'",
+  "export OPENROUTER_API_KEY='...'",
+  "export CORTENSOR_API_KEY='...'"
+ ],
+ "run": {
+  "id": "14b221b496",
+  "exit_code": 1,
+  "seconds": 5.34,
+  "timed_out": false,
+  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-15034329b54f-1g37p1_z/work/examples/sdk/provider_switching.py\", line 30, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/tmp/docsrun-15034329b54f-1g37p1_z/work/examples/sdk/provider_switching.py\", line 19, in main\n    result = agent.run(args.prompt)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/api/agent.py\", line 394, in run\n    return self._run_once(\n           ^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/api/agent.py\", line 348, in _run_once\n    raw = runtime.run_turn(\n          ^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/api/runtime.py\", line 147, in run_turn\n    return run_turn_payload(\n           ^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/__init__.py\", line 82, in run_turn_payload\n    request = runtime_turn_request_from_payload(\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/services/runtime/ingress/requests.py\", line 97, in runtime_turn_request_from_payload\n    agent_resolution = resolve_agent_identity(runtime.config, requested_agent_id)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/base/config/core.py\", line 455, in resolve_agent_identity\n    profile = resolve_agent_config(config, requested_agent_id or None)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/ubuntu/work/personal/hackathons/entries/dorahacks-2418/.venv/lib/python3.12/site-packages/openminion/base/config/core.py\", line 407, in resolve_agent_config\n    raise UnknownProfileError(\nopenminion.base.config.base.UnknownProfileError: Unknown agent profile 'default'. Valid profiles: 'openminion'.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "14b221b496",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The example fails because it requests agent `default`, but the setup shown earlier creates configuration without establishing an agent under that ID. Configure an agent named `default` first, or change the SDK call to use the ID of an agent that was actually configured.",
+   "evidence": "The failure occurs in `resolve_agent_identity` \u2192 `resolve_agent_config` while resolving `default`. Earlier setup commands create `./.openminion/agents.json`, but the available evidence does not show that they define an agent with ID `default`.",
+   "fixed_code": "# Ensure setup creates/configures the agent ID used below.\nopenminion setup --agent default ...\n\n# Then use that same ID in the SDK call.\nagent = client.agent('default')"
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The example fails because it requests agent `default`, but the setup shown earlier creates configuration without establishing an agent under that ID. Configure an agent named `default` first, or change the SDK call to use the ID of an agent that was actually configured.\",\"evidence\":\"The failure occurs in `resolve_agent_identity` \u2192 `resolve_agent_config` while resolving `default`. Earlier setup commands create `./.openminion/agents.json`, but the available evidence does not show that they define an agent with ID `default`.\",\"fixed_code\":\"# Ensure setup creates/configures the agent ID used below.\\nopenminion setup --agent default ...\\n\\n# Then use that same ID in the SDK call.\\nagent = client.agent('default')\"}",
+  "stats": {
+   "input_tokens": 43864,
+   "output_tokens": 1046,
+   "cache_read_tokens": 8756,
+   "llm_calls": 13,
+   "tool_calls": 8,
+   "tool_errors": 0,
+   "duration_ms": 29641
+  },
+  "run_id": "76cbcf30f11c4408a4dab59f7bd67883",
+  "seconds": 30.8,
+  "help_text": "",
+  "changed_files": [
+   "./.openminion/agents.json (new)",
+   "./.openminion/artifact/index.db (new)",
+   "./.openminion/authored_tools/store.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085819621123Z-0-none.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085825016295Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085830114196Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085835423824Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085841022195Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085846388053Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T085851735825Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/memory/memory.db (new)",
+   "./.openminion/ops/evidence.db (new)",
+   "./.openminion/ops/jobs.db (new)",
+   "./.openminion/ops/plans.db (new)",
+   "./.openminion/policy/policy.db (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085818969566Z-0-none.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085824647736Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085829732519Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085835034756Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085840592017Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085845992075Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T085851221006Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "./.openminion/state/openminion.db (new)",
+   "./.openminion/telemetry/telemetry.db (new)"
+  ],
+  "setup_log": [
+   {
+    "line": "export OPENAI_API_KEY='...'",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export ANTHROPIC_API_KEY='...'",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENROUTER_API_KEY='...'",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export CORTENSOR_API_KEY='...'",
+    "exit_code": 0,
+    "output": ""
+   }
+  ],
+  "trace": [
+   {
+    "t": 1796288340.48,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288345.23,
+    "event": "read_docs",
+    "path": "examples/providers/README.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796288346.99,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288347.03,
+    "event": "read_docs",
+    "path": "examples/providers/README.md",
+    "lines": "39-68"
+   },
+   {
+    "t": 1796288347.62,
+    "event": "cli_help",
+    "subcommand": "setup",
+    "exit_code": 0
+   },
+   {
+    "t": 1796288347.77,
+    "event": "search_source",
+    "pattern": "provider_switching|--agent",
+    "hits": 15
+   },
+   {
+    "t": 1796288349.28,
+    "event": "search_source",
+    "pattern": "provider_switching.py|provider-switching|provider_switch",
+    "hits": 0
+   },
+   {
+    "t": 1796288350.41,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_R40ynEjxjkVTttft4DRoW7o5"
+   },
+   {
+    "t": 1796288355.94,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "python examples/sdk/provider_switching.py --agent default \"Explain why provider-neutral application code is useful.\"",
+    "exit_code": 1,
+    "timed_out": false
+   },
+   {
+    "t": 1796288357.32,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_50dw3eMZ5E7mfXFuRh4Lp6tI"
+   },
+   {
+    "t": 1796288357.35,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "fix_check": {
+   "exit_code": 2,
+   "seconds": 0.45,
+   "timed_out": false,
+   "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {setup} ...\nopenminion: error: unrecognized arguments: ...\nbash: -c: line 6: syntax error near unexpected token `('\nbash: -c: line 6: `agent = client.agent('default')'\n",
+   "ok": false,
+   "runs_example": false
+  },
+  "model_calls": [
+   {
+    "t": 1796288334.16,
+    "seconds": 4.66,
+    "status": 200,
+    "request_id": "req_e7e88f06f38e460bb240196820e4cb0d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2329,
+     63
+    ]
+   },
+   {
+    "t": 1796288338.84,
+    "seconds": 1.42,
+    "status": 200,
+    "request_id": "req_61e840d592dc4cfdb23f57f867c4c285",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     103
+    ]
+   },
+   {
+    "t": 1796288340.52,
+    "seconds": 0.96,
+    "status": 200,
+    "request_id": "req_8451e89fd94248b89a0c079728f81ea3",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3148,
+     13
+    ]
+   },
+   {
+    "t": 1796288341.51,
+    "seconds": 1.04,
+    "status": 200,
+    "request_id": "req_93d12426029e4fb4b8f8ebdb99788da1",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     392,
+     48
+    ]
+   },
+   {
+    "t": 1796288342.67,
+    "seconds": 1.06,
+    "status": 200,
+    "request_id": "req_f15a718b91714546a0bc400f8ea9a639",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2458,
+     67
+    ]
+   },
+   {
+    "t": 1796288343.86,
+    "seconds": 1.21,
+    "status": 200,
+    "request_id": "req_bf8a5abc41d04acabca372568fbd3d5c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3761,
+     31
+    ]
+   },
+   {
+    "t": 1796288345.26,
+    "seconds": 1.59,
+    "status": 200,
+    "request_id": "req_e5f4d74cc88841ab83a7837719be766e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3085,
+     92
+    ]
+   },
+   {
+    "t": 1796288347.83,
+    "seconds": 1.3,
+    "status": 200,
+    "request_id": "req_a99bfb0b41154b25843865b35664d64c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4664,
+     27
+    ]
+   },
+   {
+    "t": 1796288349.32,
+    "seconds": 1.07,
+    "status": 200,
+    "request_id": "req_072ff478e3cd4e95a4e391850249ac85",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4729,
+     40
+    ]
+   },
+   {
+    "t": 1796288356.02,
+    "seconds": 1.28,
+    "status": 200,
+    "request_id": "req_ff14e3406f9642aca7a5b7cacefcf769",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5180,
+     37
+    ]
+   },
+   {
+    "t": 1796288357.39,
+    "seconds": 1.79,
+    "status": 200,
+    "request_id": "req_386723a0e3314e548855ace2289de572",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5271,
+     135
+    ]
+   },
+   {
+    "t": 1796288359.23,
+    "seconds": 1.87,
+    "status": 200,
+    "request_id": "req_496a1481312e41e0af7f60546e19119a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5339,
+     153
+    ]
+   },
+   {
+    "t": 1796288361.2,
+    "seconds": 2.35,
+    "status": 200,
+    "request_id": "req_57b00d339fd6475bba6005148e9aa171",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2959,
+     237
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The example fails because it requests agent `default`, but the setup shown earlier creates configuration without establishing an agent under that ID. Configure an agent named `default` first, or change the SDK call to use the ID of an agent that was actually configured.",
+  "evidence": "The failure occurs in `resolve_agent_identity` \u2192 `resolve_agent_config` while resolving `default`. Earlier setup commands create `./.openminion/agents.json`, but the available evidence does not show that they define an agent with ID `default`.",
+  "fixed_code": "# Ensure setup creates/configures the agent ID used below.\nopenminion setup --agent default ...\n\n# Then use that same ID in the SDK call.\nagent = client.agent('default')",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "14b221b496",
+  "verdict": {
+   "category": "doc_bug",
+   "explanation": "The example requests an agent profile named `default`, but OpenMinion 0.1.25 resolves the configured profile as `openminion`. Change the command to select the profile that setup actually provides.",
+   "evidence": "`UnknownProfileError: Unknown agent profile 'default'. Valid profiles: 'openminion'.`",
+   "fixed_code": "python examples/sdk/provider_switching.py --agent openminion \"Explain why provider-neutral application code is useful.\""
+  },
+  "raw_text": "{\"category\":\"doc_bug\",\"explanation\":\"The example requests an agent profile named `default`, but OpenMinion 0.1.25 resolves the configured profile as `openminion`. Change the command to select the profile that setup actually provides.\",\"evidence\":\"`UnknownProfileError: Unknown agent profile 'default'. Valid profiles: 'openminion'.`\",\"fixed_code\":\"python examples/sdk/provider_switching.py --agent openminion \\\"Explain why provider-neutral application code is useful.\\\"\"}",
+  "request_id": "req_f8cfc7cd5e4849d2871aa3a0eadb6b5e",
+  "usage": {
+   "prompt_tokens": 2060,
+   "completion_tokens": 104,
+   "total_tokens": 2164,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 2057,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.4,
+  "model_calls": [
+   {
+    "t": 1796288364.23,
+    "seconds": 1.38,
+    "status": 200,
+    "request_id": "req_f8cfc7cd5e4849d2871aa3a0eadb6b5e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     2060,
+     104
+    ]
+   }
+  ],
+  "fix_check": {
+   "exit_code": 1,
+   "seconds": 5.89,
+   "timed_out": false,
+   "output": "provider failed: PROVIDER_ERROR: The configured model provider failed before it could return a decision (Cortensor request failed: session_id=1: cortensor request failed: [Errno 111] Connection refused). Please retry or switch models.\n",
+   "ok": false,
+   "runs_example": true
+  }
+ }
+}

@@ -5,10 +5,11 @@
  "line": 93,
  "kind": "shell",
  "code": "openminion agent status --agent-id default",
+ "preamble": [],
  "run": {
   "id": "71fc5de850",
   "exit_code": 0,
-  "seconds": 3.09,
+  "seconds": 3.43,
   "timed_out": false,
   "output": "Agent ID: default\nStatus:   stopped\n",
   "ok": true

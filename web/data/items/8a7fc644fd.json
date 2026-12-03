@@ -1,0 +1,17 @@
+{
+ "type": "item",
+ "id": "8a7fc644fd",
+ "page": "examples/sdk/README.md",
+ "line": 76,
+ "kind": "shell",
+ "code": "python examples/sdk/delegation.py --mode handoff --approval allow_once",
+ "preamble": [],
+ "run": {
+  "id": "8a7fc644fd",
+  "exit_code": 0,
+  "seconds": 23.03,
+  "timed_out": false,
+  "output": "operator: allowing handoff of 'Review the launch plan the user refers to. Locate the plan in available workspace/context if possible; assess strengths, gaps, risks, and prioritized recommendations. If no plan is available, report that it is missing and request it.'\nopenminion: I couldn\u2019t find a launch plan in the available conversation or workspace. Please share or upload it, and I\u2019ll review its strengths, gaps, risks, and prioritized recommendations.\n\n<confident_complete> The review can\u2019t proceed until the plan is provided. </confident_complete>\n<session_work_summary> Checked the available context and workspace; no launch plan was present. </session_work_summary>\n",
+  "ok": true
+ }
+}

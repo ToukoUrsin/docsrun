@@ -1,0 +1,344 @@
+{
+ "type": "item",
+ "id": "3cbbf4f81b",
+ "page": "docs/terminal-surfaces.md",
+ "line": 203,
+ "kind": "shell",
+ "code": "openminion status tokens",
+ "preamble": [],
+ "run": {
+  "id": "3cbbf4f81b",
+  "exit_code": 2,
+  "seconds": 3.9,
+  "timed_out": false,
+  "output": "openminion: No sessions found. Start a session or run `openminion sessions list` to confirm the active data root.\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "3cbbf4f81b",
+  "verdict": {
+   "category": "doc_bug",
+   "explanation": "The example presents `openminion status tokens` as a standalone inspection command, but it fails in a clean environment with no persisted sessions. Clarify that users must first create a session, or use the command only when session data already exists.",
+   "evidence": "Running the command exits 2: \u201cNo sessions found. Start a session or run `openminion sessions list` to confirm the active data root.\u201d The docs say it inspects the newest session, and its help offers no option to create one.",
+   "fixed_code": "openminion chat --help"
+  },
+  "raw_text": "openminion: {\"category\":\"doc_bug\",\"explanation\":\"The example presents `openminion status tokens` as a standalone inspection command, but it fails in a clean environment with no persisted sessions. Clarify that users must first create a session, or use the command only when session data already exists.\",\"evidence\":\"Running the command exits 2: \u201cNo sessions found. Start a session or run `openminion sessions list` to confirm the active data root.\u201d The docs say it inspects the newest session, and its help offers no option to create one.\",\"fixed_code\":\"openminion chat --help\"}",
+  "stats": {
+   "input_tokens": 50112,
+   "output_tokens": 1025,
+   "cache_read_tokens": 10204,
+   "llm_calls": 15,
+   "tool_calls": 6,
+   "tool_errors": 0,
+   "duration_ms": 28804
+  },
+  "run_id": "ce4148e4d5014a4ba5dd88f79683ac69",
+  "seconds": 30.4,
+  "help_text": "$ openminion status tokens --help\nusage: openminion status tokens [-h] [--session-id SESSION_ID]\n                                [--run-id RUN_ID] [--recent RECENT]\n                                [--agent-id AGENT_ID] [--only-warnings]\n                                [--event-limit EVENT_LIMIT] [--json]\n\noptions:\n  -h, --help            show this help message and exit\n  --session-id SESSION_ID\n                        Session identifier (default: newest session, or run\n                        owner with --run-id)\n  --run-id RUN_ID       Optional run identifier\n  --recent RECENT       Recent session count\n  --agent-id AGENT_ID   Limit --recent to one agent\n  --only-warnings       Only show recent sessions with token telemetry\n                        warnings\n  --event-limit EVENT_LIMIT\n                        Maximum token events per session (default: 10000)\n  --json                Print machine-readable output\n",
+  "changed_files": [
+   "~/.openminion/state/brain/sessions.db (new)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288140.69,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288145.63,
+    "event": "search_source",
+    "pattern": "No sessions found|status tokens",
+    "hits": 9
+   },
+   {
+    "t": 1796288146.76,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "185-215"
+   },
+   {
+    "t": 1796288148.13,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "200-232"
+   },
+   {
+    "t": 1796288149.31,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "214-250"
+   },
+   {
+    "t": 1796288150.33,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "228-260"
+   },
+   {
+    "t": 1796288151.48,
+    "event": "approval",
+    "tool": "run_candidate",
+    "approved": true,
+    "approval_id": "call_xrIjc0YlJqooGAcNCLvEQ8b2"
+   },
+   {
+    "t": 1796288155.18,
+    "event": "run_candidate",
+    "lang": "shell",
+    "code": "openminion status tokens",
+    "exit_code": 2,
+    "timed_out": false
+   }
+  ],
+  "fix_check": {
+   "exit_code": 2,
+   "seconds": 0.29,
+   "timed_out": false,
+   "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}\n                  ...\nopenminion: error: argument {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}: invalid choice: 'chat' (choose from 'config', 'api', 'acp', 'autonomy', 'browser', 'data', 'daemon', 'service', 'run', 'schedule', 'room', 'channel', 'sessions', 'sidecar', 'tools', 'toolctl', 'time', 'gateway', 'agent', 'agent-check', 'agent-ctl', 'message', 'plugins', 'doctor', 'status', 'tasks', 'replay', 'checkpoint', 'rewind', 'branch', 'export', 'setup', 'storage', 'verify', 'version', 'scaffold', 'cron', 'debug', 'skill', 'identity', 'memory', 'graph', 'project-learning', 'mcp')\n",
+   "ok": false,
+   "runs_example": false
+  },
+  "model_calls": [
+   {
+    "t": 1796288136.27,
+    "seconds": 1.3,
+    "status": 200,
+    "request_id": "req_70b298e3698141feb28c60550c74bcc3",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2320,
+     66
+    ]
+   },
+   {
+    "t": 1796288137.59,
+    "seconds": 1.62,
+    "status": 200,
+    "request_id": "req_546596800410440c8210d0c51e31f19e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     100
+    ]
+   },
+   {
+    "t": 1796288140.72,
+    "seconds": 0.85,
+    "status": 200,
+    "request_id": "req_c870ddcc9b114352bc7e3858ee072c24",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3149,
+     13
+    ]
+   },
+   {
+    "t": 1796288141.6,
+    "seconds": 1.12,
+    "status": 200,
+    "request_id": "req_e7935f94e8f84342a1f7ebb6c09fe6c7",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     397,
+     51
+    ]
+   },
+   {
+    "t": 1796288142.84,
+    "seconds": 1.51,
+    "status": 200,
+    "request_id": "req_1628905b6f084c36bb3ed8a41ba654ef",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2459,
+     79
+    ]
+   },
+   {
+    "t": 1796288144.46,
+    "seconds": 0.92,
+    "status": 200,
+    "request_id": "req_edde0bfeef7340af8ca4dc46bf9f3226",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3677,
+     22
+    ]
+   },
+   {
+    "t": 1796288145.66,
+    "seconds": 1.05,
+    "status": 200,
+    "request_id": "req_6269e6d57e754cc6b396045ca80db795",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2908,
+     32
+    ]
+   },
+   {
+    "t": 1796288146.79,
+    "seconds": 1.3,
+    "status": 200,
+    "request_id": "req_ac899be91a9a4a9d8e02f3dc56651bdc",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3323,
+     32
+    ]
+   },
+   {
+    "t": 1796288148.19,
+    "seconds": 1.08,
+    "status": 200,
+    "request_id": "req_206849ea0f1e434698a346e84eaca62d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3755,
+     32
+    ]
+   },
+   {
+    "t": 1796288149.34,
+    "seconds": 0.94,
+    "status": 200,
+    "request_id": "req_09317c8a7dc94c2593974a198f62d894",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4154,
+     32
+    ]
+   },
+   {
+    "t": 1796288150.36,
+    "seconds": 1.1,
+    "status": 200,
+    "request_id": "req_f39a949858d947acab72380eaf70e4e2",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4564,
+     25
+    ]
+   },
+   {
+    "t": 1796288155.24,
+    "seconds": 1.98,
+    "status": 200,
+    "request_id": "req_f135efeeddc942d5ac89e0a150b9670a",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4661,
+     122
+    ]
+   },
+   {
+    "t": 1796288157.25,
+    "seconds": 2.2,
+    "status": 200,
+    "request_id": "req_0dd3570dd8a843bf8c3e7dc9c84300eb",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4729,
+     214
+    ]
+   },
+   {
+    "t": 1796288159.62,
+    "seconds": 1.61,
+    "status": 200,
+    "request_id": "req_53dd950b072441bcb3205993ddad15b9",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2943,
+     80
+    ]
+   },
+   {
+    "t": 1796288161.35,
+    "seconds": 3.52,
+    "status": 200,
+    "request_id": "req_d2fd721aeac14da185ed3569d947350f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     6524,
+     125
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "doc_bug",
+  "explanation": "The example presents `openminion status tokens` as a standalone inspection command, but it fails in a clean environment with no persisted sessions. Clarify that users must first create a session, or use the command only when session data already exists.",
+  "evidence": "Running the command exits 2: \u201cNo sessions found. Start a session or run `openminion sessions list` to confirm the active data root.\u201d The docs say it inspects the newest session, and its help offers no option to create one.",
+  "fixed_code": "openminion chat --help",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "3cbbf4f81b",
+  "verdict": null,
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"`openminion status tokens` requires persisted session data, but the earlier examples only created the sessions database and did not start a session. Run it after completing a model session; the command itself is valid.\",\"evidence\":\"`openminion: No sessions found. Start a session or run \\`openminion sessions list\\` to confirm the active data root.`\",\"fixed_code\":\"\"}",
+  "request_id": "req_41d9e14245424b19807ba3f5fb7307f4",
+  "usage": {
+   "prompt_tokens": 1104,
+   "completion_tokens": 96,
+   "total_tokens": 1200,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 1101,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.6,
+  "model_calls": [
+   {
+    "t": 1796288165.35,
+    "seconds": 1.6,
+    "status": 200,
+    "request_id": "req_41d9e14245424b19807ba3f5fb7307f4",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     1104,
+     96
+    ]
+   }
+  ]
+ }
+}

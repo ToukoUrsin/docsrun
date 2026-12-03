@@ -97,6 +97,8 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
         "failed_as_written": len(failed),
         "by_category": {k: by_cat.get(k, 0) for k in ORDER if by_cat.get(k)},
         "explained_by": dict(by_source),
+        "tty_rerun": {"ran": sum(1 for r in failed if r["run"].get("tty_run")),
+                      "settled": sum(1 for r in failed if (r.get("verdict") or {}).get("by") == "rule:tty")},
         "agent": {
             "investigated": len(agent_items),
             "with_verdict": sum(1 for r in agent_items if r["agent"].get("verdict")),
@@ -105,6 +107,10 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
             "model_calls": agent_calls,
             "calls_by_pass": dict(purposes),
             "tool_calls": {k: v for k, v in tools.items() if k not in ("approval", "budget", "retry", "invalid_output")},
+            "revised_after_failed_fix": sum(1 for r in agent_items if r["agent"].get("first_verdict")),
+            "revised_away_from_doc_bug": sum(1 for r in agent_items if r["agent"].get("first_verdict")
+                                             and (r["agent"].get("verdict") or {}).get("category") != "doc_bug"),
+            "fixes_set_aside": sum(1 for r in agent_items if (r["agent"].get("verdict") or {}).get("set_aside_fix")),
             "approvals_asked": len(approvals),
             "approvals_granted": sum(1 for a in approvals if a.get("approved")),
             "median_seconds": sorted(r["agent"].get("seconds", 0) for r in agent_items)[len(agent_items) // 2] if agent_items else 0,

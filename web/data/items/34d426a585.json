@@ -5,67 +5,132 @@
  "line": 232,
  "kind": "shell",
  "code": "openminion --dir \"$PWD\"",
+ "preamble": [
+  "cd openminion",
+  "export OPENMINION_HOME=\"$PWD\"",
+  "export OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\""
+ ],
  "run": {
   "id": "34d426a585",
   "exit_code": 1,
-  "seconds": 0.56,
+  "seconds": 0.6,
   "timed_out": false,
-  "output": " .openminion/ and .openminion/runtime/). Equivalent to\n                        setting OPENMINION_HOME.\n  --data-root DATA_ROOT\n                        Centralized data root for all runtime outputs\n                        (configs, logs, artifacts, DBs). Equivalent to setting\n                        OPENMINION_DATA_ROOT. Default: <OpenMinion\n                        Home>/.openminion. Paths are enforced under this root\n                        unless OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --generated-root GENERATED_ROOT\n                        Override generated artifacts root (defaults to <data-\n                        root>/runtime). Equivalent to setting\n                        OPENMINION_GENERATED_ROOT. Must resolve under <data-\n                        root>/runtime unless\n                        OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --config CONFIG       Config file path (default: .openminion/agents.json)\n  --no-interactive      Disable inline first-run setup and fail fast with\n                        remediation\n  --allow-unsandboxed-exec\n                        Enable host exec for this process. Commands use the\n                        OpenMinion process's OS permissions and are not\n                        confined to workspace roots. Equivalent to setting\n                        OPENMINION_TOOL_EXEC_ENABLE_HOST_EXEC=1.\n  --profile AGENT, --agent AGENT\n                        Configured profile id to activate (compat: --agent)\n  --session SESSION     Session id: resume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}\n                  ...\n\nPython-first OpenMinion runtime. Bare `openminion` opens the interactive CLI\nwith its default terminal renderer; piped input and `openminion run` execute\none-shot requests.\n\npositional arguments:\n  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,check\n...[3950 characters cut]...\nume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
   "ok": false
  },
  "agent": {
   "id": "34d426a585",
   "verdict": {
-   "category": "doc_bug",
-   "explanation": "The docs example uses `openminion --dir \"$PWD\"`, but `--dir` is not a supported option in OpenMinion 0.1.25. Replace it with a supported invocation. `openminion --help` can be used to inspect the available CLI options.",
-   "evidence": "Running the example exits with code 1 and prints CLI help rather than starting. The help lists `--home-root` and `--data-root`, but not `--dir`.",
-   "fixed_code": "openminion --help"
+   "category": "needs_terminal",
+   "explanation": "The example launches the interactive CLI, which requires a terminal. The sandbox run is non-interactive and exits with a usage error, so this is not a documentation bug.",
+   "evidence": "README.md:229 identifies the command as \u201cOpen the interactive CLI.\u201d Running `openminion --dir \"$PWD\"` in the sandbox exits with code 1 and prints usage.",
+   "fixed_code": ""
   },
-  "raw_text": "openminion: {\"category\":\"doc_bug\",\"explanation\":\"The docs example uses `openminion --dir \\\"$PWD\\\"`, but `--dir` is not a supported option in OpenMinion 0.1.25. Replace it with a supported invocation. `openminion --help` can be used to inspect the available CLI options.\",\"evidence\":\"Running the example exits with code 1 and prints CLI help rather than starting. The help lists `--home-root` and `--data-root`, but not `--dir`.\",\"fixed_code\":\"openminion --help\"}",
+  "raw_text": "openminion: {\"category\":\"needs_terminal\",\"explanation\":\"The example launches the interactive CLI, which requires a terminal. The sandbox run is non-interactive and exits with a usage error, so this is not a documentation bug.\",\"evidence\":\"README.md:229 identifies the command as \u201cOpen the interactive CLI.\u201d Running `openminion --dir \\\"$PWD\\\"` in the sandbox exits with code 1 and prints usage.\",\"fixed_code\":\"\"}",
   "stats": {
-   "input_tokens": 29674,
-   "output_tokens": 931,
-   "cache_read_tokens": 5860,
-   "llm_calls": 11,
+   "input_tokens": 50478,
+   "output_tokens": 898,
+   "cache_read_tokens": 12420,
+   "llm_calls": 14,
    "tool_calls": 4,
    "tool_errors": 0,
-   "duration_ms": 17201
+   "duration_ms": 30991
   },
-  "run_id": "16bdf3dadd24413188519dba2a22b429",
-  "seconds": 18.1,
-  "help_text": "$ openminion --help\n .openminion/ and .openminion/runtime/). Equivalent to\n                        setting OPENMINION_HOME.\n  --data-root DATA_ROOT\n                        Centralized data root for all runtime outputs\n                        (configs, logs, artifacts, DBs). Equivalent to setting\n                        OPENMINION_DATA_ROOT. Default: <OpenMinion\n                        Home>/.openminion. Paths are enforced under this root\n                        unless OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --generated-root GENERATED_ROOT\n                        Override generated artifacts root (defaults to <da\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "run_id": "cd8cef54534f4f3ca58aa9dbab19c4f2",
+  "seconds": 32.9,
+  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
+  "changed_files": [
+   "./.openminion/agents.json (new)",
+   "./.openminion/artifact/index.db (new)",
+   "./.openminion/artifact/index.db-shm (new)",
+   "./.openminion/artifact/index.db-wal (new)",
+   "./.openminion/authored_tools/store.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite-shm (new)",
+   "./.openminion/authored_tools/store.sqlite-wal (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082836429015Z-0-none.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082915317264Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082921112229Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/authored_tools/store.sqlite.bak/20261203T082937207852Z-0-0001_baseline.sqlite (new)",
+   "./.openminion/identity/identity.db (new)",
+   "./.openminion/identity/identity.db-shm (new)",
+   "./.openminion/identity/identity.db-wal (new)",
+   "./.openminion/logs/openminiond.log (new)",
+   "./.openminion/memory/memory.audit.db (new)",
+   "./.openminion/memory/memory.audit.db-shm (new)",
+   "./.openminion/memory/memory.audit.db-wal (new)",
+   "./.openminion/memory/memory.db (new)",
+   "./.openminion/ops/evidence.db (new)",
+   "./.openminion/ops/jobs.db (new)",
+   "./.openminion/ops/plans.db (new)",
+   "./.openminion/policy/policy.db (new)",
+   "./.openminion/policy/policy.db-shm (new)",
+   "./.openminion/policy/policy.db-wal (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082835890475Z-0-none.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082914940490Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082920669122Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/policy/policy.db.bak/20261203T082936814544Z-0-0002_blockchain_confirmations.sqlite (new)",
+   "./.openminion/retrieve/retrieve.db (new)",
+   "... and 22 more"
+  ],
+  "setup_log": [
+   {
+    "line": "cd openminion",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_HOME=\"$PWD\"",
+    "exit_code": 0,
+    "output": ""
+   },
+   {
+    "line": "export OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\"",
+    "exit_code": 0,
+    "output": ""
+   }
+  ],
   "trace": [
    {
-    "t": 1796281286.79,
+    "t": 1796286680.2,
     "event": "get_case"
    },
    {
-    "t": 1796281291.77,
+    "t": 1796286682.96,
+    "event": "read_docs",
+    "path": "README.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796286683.1,
+    "event": "search_source",
+    "pattern": "unknown command|does not exist|already exists",
+    "hits": 15
+   },
+   {
+    "t": 1796286687.74,
+    "event": "get_case"
+   },
+   {
+    "t": 1796286688.91,
     "event": "cli_help",
     "subcommand": "",
     "exit_code": 0
    },
    {
-    "t": 1796281293.11,
+    "t": 1796286690.21,
     "event": "read_docs",
     "path": "README.md",
-    "lines": "215-242"
+    "lines": "210-245"
    },
    {
-    "t": 1796281293.23,
-    "event": "search_source",
-    "pattern": "interactive|--dir|No such|--help|isatty|stdin",
-    "hits": 15
-   },
-   {
-    "t": 1796281294.67,
+    "t": 1796286691.08,
     "event": "approval",
     "tool": "run_candidate",
     "approved": true,
-    "approval_id": "call_x6QBbvCdY0AW2L3Fm46BuUez"
+    "approval_id": "call_NFsLQw3GewXMiaBpuexlgZrc"
    },
    {
-    "t": 1796281295.24,
+    "t": 1796286691.72,
     "event": "run_candidate",
     "lang": "shell",
     "code": "openminion --dir \"$PWD\"",
@@ -73,183 +138,215 @@
     "timed_out": false
    }
   ],
-  "fix_check": {
-   "exit_code": 0,
-   "seconds": 0.28,
-   "timed_out": false,
-   "output": " .openminion/ and .openminion/runtime/). Equivalent to\n                        setting OPENMINION_HOME.\n  --data-root DATA_ROOT\n                        Centralized data root for all runtime outputs\n                        (configs, logs, artifacts, DBs). Equivalent to setting\n                        OPENMINION_DATA_ROOT. Default: <OpenMinion\n                        Home>/.openminion. Paths are enforced under this root\n                        unless OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --generated-root GENERATED_ROOT\n                        Override generated artifacts root (defaults to <data-\n                        root>/runtime). Equivalent to setting\n                        OPENMINION_GENERATED_ROOT. Must resolve under <data-\n                        root>/runtime unless\n                        OPENMINION_DATA_ROOT_ENFORCEMENT=soft.\n  --config CONFIG       Config file path (default: .openminion/agents.json)\n  --no-interactive      Disable inline first-run setup and fail fast with\n                        remediation\n  --allow-unsandboxed-exec\n                        Enable host exec for this process. Commands use the\n                        OpenMinion process's OS permissions and are not\n                        confined to workspace roots. Equivalent to setting\n                        OPENMINION_TOOL_EXEC_ENABLE_HOST_EXEC=1.\n  --profile AGENT, --agent AGENT\n                        Configured profile id to activate (compat: --agent)\n  --session SESSION     Session id: resume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
-   "ok": true
-  },
   "model_calls": [
    {
-    "t": 1796281283.85,
-    "seconds": 1.07,
+    "t": 1796286676.99,
+    "seconds": 1.14,
     "status": 200,
-    "request_id": "req_bc51a459f65849099785943db74f45c3",
+    "request_id": "req_d1bf54d1d4684adf90ff0f465de7e75e",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "entry",
     "tokens": [
-     2322,
-     65
+     2321,
+     63
     ]
    },
    {
-    "t": 1796281284.94,
-    "seconds": 1.3,
+    "t": 1796286678.16,
+    "seconds": 1.82,
     "status": 200,
-    "request_id": "req_bd1b6d321c2146dea663fc7c2e613ba8",
+    "request_id": "req_7827f67cb9b1422d93daa1e6f20442cf",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "freshness",
     "tokens": [
      549,
-     101
+     123
     ]
    },
    {
-    "t": 1796281286.81,
-    "seconds": 0.9,
+    "t": 1796286680.24,
+    "seconds": 0.99,
     "status": 200,
-    "request_id": "req_898ea3b540e04bc5b3dcdaee39df8d03",
+    "request_id": "req_3931dbc2442640a6b18d31b63b6b805c",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3145,
+     3140,
+     21
+    ]
+   },
+   {
+    "t": 1796286681.59,
+    "seconds": 1.29,
+    "status": 200,
+    "request_id": "req_28bb5adfb94a4418b233aa98f5671484",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3206,
+     66
+    ]
+   },
+   {
+    "t": 1796286683.17,
+    "seconds": 0.93,
+    "status": 200,
+    "request_id": "req_0fc562f3062e4046a9862aa8921d32db",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4201,
      13
     ]
    },
    {
-    "t": 1796281287.74,
-    "seconds": 1.27,
+    "t": 1796286684.13,
+    "seconds": 1.18,
     "status": 200,
-    "request_id": "req_4e822da7615e45fcbe4f382ed34608a0",
+    "request_id": "req_0cd932a5937745f985842f947e87d51e",
     "attempt": 0,
     "model": "gpt-6-luna",
-    "purpose": "You have repeated an identical successfu",
+    "purpose": "repeat_nudge",
     "tokens": [
-     394,
+     924,
      60
     ]
    },
    {
-    "t": 1796281289.13,
-    "seconds": 1.19,
+    "t": 1796286685.51,
+    "seconds": 1.27,
     "status": 200,
-    "request_id": "req_b5f19f6185f041f0a0c0e0ec26f59c09",
+    "request_id": "req_a5992b46317745899dd70e0101b13d76",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2468,
-     70
+     2790,
+     67
     ]
    },
    {
-    "t": 1796281290.43,
-    "seconds": 0.87,
+    "t": 1796286686.9,
+    "seconds": 0.69,
     "status": 200,
-    "request_id": "req_da162e5cabcc4f0aaeb8d14e013f6105",
+    "request_id": "req_fc50503434bf4ffeb98e1f076a393e2a",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3572,
+     5043,
+     13
+    ]
+   },
+   {
+    "t": 1796286687.78,
+    "seconds": 0.74,
+    "status": 200,
+    "request_id": "req_c21d02c017f245369833acc6f120a8bc",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4329,
      18
     ]
    },
    {
-    "t": 1796281291.8,
-    "seconds": 1.24,
+    "t": 1796286688.96,
+    "seconds": 1.19,
     "status": 200,
-    "request_id": "req_5bb32892823b4b029353b274f6bebfbf",
+    "request_id": "req_84e13aa271224faeb1b96d6ab1f48562",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     2810,
-     72
-    ]
-   },
-   {
-    "t": 1796281293.27,
-    "seconds": 1.39,
-    "status": 200,
-    "request_id": "req_9f7e9b20f8c04a819faf4941ebc7b44d",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     3571,
+     4705,
      28
     ]
    },
    {
-    "t": 1796281295.27,
-    "seconds": 1.86,
+    "t": 1796286690.24,
+    "seconds": 0.82,
     "status": 200,
-    "request_id": "req_d1a9ffd6c0934ac6a1dc1c0ccc4b1aca",
+    "request_id": "req_22e40577b5de47f98d008d61e5e37729",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     3934,
-     134
+     5173,
+     28
     ]
    },
    {
-    "t": 1796281297.16,
-    "seconds": 1.74,
+    "t": 1796286701.12,
+    "seconds": 1.78,
     "status": 200,
-    "request_id": "req_961c9237f79f42368478bd624d8c5bdf",
+    "request_id": "req_33311dcf8ded463ab5ae66f3f94f43cf",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "continue",
     "tokens": [
-     4002,
-     159
+     5564,
+     107
     ]
    },
    {
-    "t": 1796281299.03,
-    "seconds": 1.8,
+    "t": 1796286702.95,
+    "seconds": 1.79,
     "status": 200,
-    "request_id": "req_610528e459e6431dac4864b318bb6f32",
+    "request_id": "req_0e97aa4ea2c84a29bf2186ca67f4d4c6",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5632,
+     140
+    ]
+   },
+   {
+    "t": 1796286706.0,
+    "seconds": 1.66,
+    "status": 200,
+    "request_id": "req_9cba2152ce58442c8c54ec8481bdd226",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "closure",
     "tokens": [
-     2907,
-     211
+     2901,
+     151
     ]
    }
   ]
  },
  "verdict": {
-  "category": "doc_bug",
-  "explanation": "The docs example uses `openminion --dir \"$PWD\"`, but `--dir` is not a supported option in OpenMinion 0.1.25. Replace it with a supported invocation. `openminion --help` can be used to inspect the available CLI options.",
-  "evidence": "Running the example exits with code 1 and prints CLI help rather than starting. The help lists `--home-root` and `--data-root`, but not `--dir`.",
-  "fixed_code": "openminion --help",
+  "category": "needs_terminal",
+  "explanation": "The example launches the interactive CLI, which requires a terminal. The sandbox run is non-interactive and exits with a usage error, so this is not a documentation bug.",
+  "evidence": "README.md:229 identifies the command as \u201cOpen the interactive CLI.\u201d Running `openminion --dir \"$PWD\"` in the sandbox exits with code 1 and prints usage.",
+  "fixed_code": "",
   "by": "agent"
  },
  "oneshot": {
   "id": "34d426a585",
   "verdict": {
    "category": "needs_terminal",
-   "explanation": "This command opens the interactive CLI, which is designed to run with a terminal rather than exit as a one-shot command. The failure is consistent with running the example in a non-interactive sandbox, not with an incorrect command or flag.",
-   "evidence": "The docs say, \u201cOpen the interactive CLI\u201d; the command is `openminion --dir \"$PWD\"`.",
+   "explanation": "This command opens the interactive CLI, which requires a terminal; the clean sandbox run exits before entering that interaction. The README already frames it as an interactive CLI, so the failure does not show that the command is wrong.",
+   "evidence": "The preceding text says \u201cOpen the interactive CLI\u201d; the run exits 1 after 0.6 s and prints CLI usage.",
    "fixed_code": ""
   },
-  "raw_text": "{\"category\":\"needs_terminal\",\"explanation\":\"This command opens the interactive CLI, which is designed to run with a terminal rather than exit as a one-shot command. The failure is consistent with running the example in a non-interactive sandbox, not with an incorrect command or flag.\",\"evidence\":\"The docs say, \u201cOpen the interactive CLI\u201d; the command is `openminion --dir \\\"$PWD\\\"`.\",\"fixed_code\":\"\"}",
-  "request_id": "req_f843f88f10ab41448cb73c5c6eec3f4c",
+  "raw_text": "{\"category\":\"needs_terminal\",\"explanation\":\"This command opens the interactive CLI, which requires a terminal; the clean sandbox run exits before entering that interaction. The README already frames it as an interactive CLI, so the failure does not show that the command is wrong.\",\"evidence\":\"The preceding text says \u201cOpen the interactive CLI\u201d; the run exits 1 after 0.6 s and prints CLI usage.\",\"fixed_code\":\"\"}",
+  "request_id": "req_d0f493bb8b194e9aa8cd4429ee7a8160",
   "usage": {
-   "prompt_tokens": 1218,
-   "completion_tokens": 91,
-   "total_tokens": 1309,
+   "prompt_tokens": 2258,
+   "completion_tokens": 90,
+   "total_tokens": 2348,
    "prompt_tokens_details": {
     "cached_tokens": 0,
-    "cache_write_tokens": 1215,
+    "cache_write_tokens": 2255,
     "audio_tokens": 0
    },
    "completion_tokens_details": {
@@ -259,19 +356,19 @@
     "rejected_prediction_tokens": 0
    }
   },
-  "seconds": 1.7,
+  "seconds": 1.3,
   "model_calls": [
    {
-    "t": 1796281301.32,
-    "seconds": 1.69,
+    "t": 1796286707.98,
+    "seconds": 1.34,
     "status": 200,
-    "request_id": "req_f843f88f10ab41448cb73c5c6eec3f4c",
+    "request_id": "req_d0f493bb8b194e9aa8cd4429ee7a8160",
     "attempt": 0,
     "model": "gpt-6-luna",
     "purpose": "You diagnose one failing example from th",
     "tokens": [
-     1218,
-     91
+     2258,
+     90
     ]
    }
   ]

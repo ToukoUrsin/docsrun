@@ -1,0 +1,17 @@
+{
+ "type": "item",
+ "id": "09198d0c1e",
+ "page": "examples/sdk/README.md",
+ "line": 77,
+ "kind": "shell",
+ "code": "python examples/sdk/delegation.py --mode handoff --approval deny",
+ "preamble": [],
+ "run": {
+  "id": "09198d0c1e",
+  "exit_code": 0,
+  "seconds": 10.29,
+  "timed_out": false,
+  "output": "operator: denying handoff of \"The launch plan itself is not present in the conversation or available in the workspace yet. Please locate/read the supplied launch plan if one is accessible, then review it for strengths, risks, missing assumptions, and concrete recommendations. If it isn't accessible, report that limitation and request the plan.\"\nopenminion: Confirmation denied. The action was not run.\n",
+  "ok": true
+ }
+}

@@ -211,5 +211,39 @@ class RunsExampleTest(unittest.TestCase):
         self.assertTrue(runs_example("python", code, "a = Agent(y)\nr = a.run('hi')"))
         self.assertFalse(runs_example("python", code, "import os\nos.makedirs('x')"))
 
+
+class FixRuleTest(unittest.TestCase):
+    def test_fix_kept_only_for_doc_bug(self):
+        from docsrun.investigate import keep_fix_for_doc_bug
+        v = keep_fix_for_doc_bug({"category": "depends_on_earlier", "explanation": "", "evidence": "", "fixed_code": "x"})
+        self.assertEqual(v["fixed_code"], "")
+        self.assertEqual(v["set_aside_fix"], "x")
+        self.assertEqual(keep_fix_for_doc_bug({"category": "doc_bug", "fixed_code": "y"})["fixed_code"], "y")
+
+
+class TtyRuleTest(unittest.TestCase):
+    def test_usage_only_then_waits_in_terminal(self):
+        from docsrun.extract import Item
+        from docsrun.triage import needs_tty_check, triage
+        it = Item(id="t", page="p.md", line=1, kind="shell", code='openminion --dir "$PWD"', heading="", context="", preamble=[])
+        run = {"ok": False, "exit_code": 1, "output": "usage: openminion [-h]\n..."}
+        self.assertTrue(needs_tty_check(it, run))
+        run["tty_run"] = {"timed_out": True, "exit_code": None, "output": "OpenMinion\n> "}
+        v = triage(it, run)
+        self.assertEqual((v["category"], v["by"]), ("needs_terminal", "rule:tty"))
+        run["tty_run"] = {"timed_out": False, "exit_code": 2, "output": "error"}
+        self.assertIsNone(triage(it, run))
+
+
+class OwnFileRuleTest(unittest.TestCase):
+    def test_reader_file_is_placeholder(self):
+        from docsrun.extract import Item
+        from docsrun.triage import triage
+        it = Item(id="t", page="p.md", line=1, kind="shell", code='openminion run --image ./screenshot.png "Explain"')
+        out = "openminion: internal error: FileNotFoundError: [Errno 2] No such file or directory: 'screenshot.png'"
+        self.assertEqual(triage(it, {"ok": False, "exit_code": 1, "output": out})["by"], "rule:own_file")
+        it2 = Item(id="u", page="p.md", line=1, kind="shell", code="python ./examples/sdk/x.py")
+        self.assertIsNone(triage(it2, {"ok": False, "exit_code": 2, "output": "can't open file: No such file or directory: 'examples/sdk/x.py'"}))
+
 if __name__ == "__main__":
     unittest.main()

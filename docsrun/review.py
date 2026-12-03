@@ -14,7 +14,7 @@ from .extract import Item
 from .investigate import investigate
 from .pacer import Pacer, RateWindow
 from .sandbox import ModelEndpoint, PageSandbox
-from .triage import triage
+from .triage import needs_tty_check, triage, tty_check
 
 
 def site_packages() -> Path:
@@ -46,6 +46,8 @@ def review(corpus: Path, venv_bin: Path, items: list[Item], sandbox_ep: ModelEnd
                 history: list = []
                 for it in page_items:
                     run = run_item(sb, it)
+                    if needs_tty_check(it, run):
+                        run["tty_run"] = tty_check(sb, it)
                     rec: dict = {"type": "item", "id": it.id, "page": it.page, "line": it.line, "kind": it.kind,
                                  "code": it.code, "preamble": it.preamble, "run": run}
                     if not run["ok"]:

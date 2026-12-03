@@ -95,6 +95,7 @@ function traceLine(t) {
     case "budget": return "Hit the tool budget; told to answer now.";
     case "retry": return "No usable verdict; asked again.";
     case "invalid_output": return "Answer did not match the verdict schema.";
+    case "revise": return "Said docs bug, but docsrun's run of the fix did not pass (" + esc(t.reason.split(".")[0]) + "). Shown the result and asked to revise.";
     default: return esc(t.event);
   }
 }
@@ -129,12 +130,14 @@ async function record(id) {
       ((it.preamble || []).length ? "<details><summary>" + it.preamble.length + " setup line" + (it.preamble.length > 1 ? "s" : "") + " from earlier on the page ran first</summary><pre>" + esc(it.preamble.join("\n")) + "</pre></details>" : "") + "</div></div>" +
     '<div class="sect"><span class="k">Run as written</span><div><p class="facts"><span>Exit <b>' + (run.exit_code ?? "none") + "</b></span><span><b>" + run.seconds + "</b> s</span>" + (run.timed_out ? "<span><b>Timed out</b></span>" : "") + "</p>" +
       (run.ok ? '<div class="verdict">' + stamp("ran", true) + "</div>" : "") +
-      '<details' + (run.ok ? "" : " open") + '><summary>Output</summary><pre class="out">' + esc(run.output || "(no output)") + "</pre></details></div></div>";
+      '<details' + (run.ok ? "" : " open") + '><summary>Output</summary><pre class="out">' + esc(run.output || "(no output)") + "</pre></details>" +
+      (run.tty_run ? '<details><summary>Run again in a pseudo-terminal: ' + (run.tty_run.timed_out ? "still waiting for input when stopped" : "exit " + run.tty_run.exit_code) + '</summary><pre class="out">' + esc(run.tty_run.output || "(no output)") + "</pre></details>" : "") + "</div></div>";
   if (!run.ok) {
     h += '<div class="sect"><span class="k">Verdict</span><div>' + verdictBlock(v, ag && ag.fix_check, by) + fixBlock(ag && ag.verdict, ag && ag.fix_check) + "</div></div>";
     if (ag) {
       h += '<div class="sect"><span class="k">How the agent got there</span><div><ol class="trace">' + (ag.trace || []).map((t) => "<li><span>" + traceLine(t) + "</span></li>").join("") + "</ol>" +
         '<p class="facts" style="margin-top:12px"><span><b>' + ag.seconds + "</b> s</span><span><b>" + (ag.model_calls || []).length + "</b> model calls</span>" + (ag.run_id ? "<span>run <code>" + esc(ag.run_id) + "</code></span>" : "") + "</p>" + calls(ag.model_calls) +
+        (ag.first_verdict ? '<p class="note">First verdict: ' + esc((STAMP[ag.first_verdict.category] || [ag.first_verdict.category])[0]) + ". Its fix did not pass docsrun's run, so the agent saw the result and answered again; the verdict above is the second answer.</p>" : "") +
         (ag.error ? '<p class="note">Agent error: ' + esc(ag.error) + "</p>" : "") + "</div></div>";
     }
     if (one) {

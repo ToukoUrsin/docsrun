@@ -1,0 +1,355 @@
+{
+ "type": "item",
+ "id": "5bbcd54ef8",
+ "page": "docs/graph-viewer.md",
+ "line": 160,
+ "kind": "shell",
+ "code": "openminion graph view --brain third --provider repo_graph",
+ "preamble": [],
+ "run": {
+  "id": "5bbcd54ef8",
+  "exit_code": 2,
+  "seconds": 3.44,
+  "timed_out": false,
+  "output": "Graph command failed: No active third-brain graph provider named 'repo_graph'\nNext: openminion graph status\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "5bbcd54ef8",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The example uses `repo_graph`, but the preceding steps only create the memory database and `viewer.html`; they do not configure or activate a third-brain provider. Configure a third-brain provider with `options.viewer_envelope_path` before running the command, or use a provider name that is active.",
+   "evidence": "The command reports: `Graph command failed: No active third-brain graph provider named 'repo_graph'`. The docs state that third-brain providers can be opened visually when their `knowledge_graphs.provider` configuration includes `options.viewer_envelope_path`.",
+   "fixed_code": ""
+  },
+  "raw_text": "openminion: {\"category\":\"depends_on_earlier\",\"explanation\":\"The example uses `repo_graph`, but the preceding steps only create the memory database and `viewer.html`; they do not configure or activate a third-brain provider. Configure a third-brain provider with `options.viewer_envelope_path` before running the command, or use a provider name that is active.\",\"evidence\":\"The command reports: `Graph command failed: No active third-brain graph provider named 'repo_graph'`. The docs state that third-brain providers can be opened visually when their `knowledge_graphs.provider` configuration includes `options.viewer_envelope_path`.\",\"fixed_code\":\"\"}",
+  "stats": {
+   "input_tokens": 57839,
+   "output_tokens": 1104,
+   "cache_read_tokens": 14244,
+   "llm_calls": 16,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "duration_ms": 25627
+  },
+  "run_id": "54b85ecbb26e4f96948b163989b876d2",
+  "seconds": 28.3,
+  "help_text": "$ openminion graph view --help\nusage: openminion graph view [-h] [--brain {second,third}] [--current]\n                             [--provider PROVIDER] [--agent AGENT_ID]\n                             [--session SESSION_ID] [--node-kind NODE_KIND]\n                             [--edge-kind EDGE_KIND] [--tag TAG]\n                             [--source SOURCE] [--min-score MIN_SCORE]\n                             [--evidence-filter EVIDENCE_FILTER]\n                             [--screen SCREEN] [--query QUERY]\n                             [--focus-node-id FOCUS_NODE_ID]\n                             [--source-node-id SOURCE_NODE\n...\nr viewer nodes by tag.\n  --source SOURCE       Filter viewer nodes by source label.\n  --min-score MIN_SCORE\n                        Filter viewer nodes by minimum score or confidence.\n  --evidence-filter EVIDENCE_FILTER\n                        Filter by evidence state, such as with_provenance,\n                        with_citation, missing_provenance, missing_citation,\n                        or warnings.\n  --screen SCREEN\n  --query QUERY\n  --focus-node-id FOCUS_NODE_ID\n  --source-node-id SOURCE_NODE_ID\n  --target-node-id TARGET_NODE_ID\n  --max-depth MAX_DEPTH\n  --limit LIMIT\n  --render-limit RENDER_LIMIT\n  --render-engine RENDER_ENGINE\n  --theme THEME\n  --layout LAYOUT\n  --host HOST\n  --port PORT\n  --no-open             Serve without opening a browser.\n  --dry-run             Build the graph and print counts without starting the\n                        viewer.\n  --html-out HTML_OUT   Write a static viewer HTML file instead of starting\n                        the local server.\n  --memory-db MEMORY_DB\n                        Second-brain SQLite memory database path. Defaults to\n                        data_root/memory/memory.db.\n  --json                Print machine-readable output\n",
+  "changed_files": [
+   "./.openminion/memory/memory.db (new)",
+   "./viewer.html (new)"
+  ],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796287520.18,
+    "event": "get_case"
+   },
+   {
+    "t": 1796287521.46,
+    "event": "read_docs",
+    "path": "docs/getting-started.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796287526.29,
+    "event": "get_case"
+   },
+   {
+    "t": 1796287527.42,
+    "event": "read_docs",
+    "path": "docs/graph-viewer.md",
+    "lines": "1-41"
+   },
+   {
+    "t": 1796287528.85,
+    "event": "read_docs",
+    "path": "docs/graph-viewer.md",
+    "lines": "130-170"
+   },
+   {
+    "t": 1796287530.04,
+    "event": "read_docs",
+    "path": "docs/graph-viewer.md",
+    "lines": "150-180"
+   },
+   {
+    "t": 1796287531.42,
+    "event": "search_source",
+    "pattern": "No active third-brain graph provider|viewer_envelope_path|snapshot_path",
+    "hits": 15
+   },
+   {
+    "t": 1796287533.27,
+    "event": "search_source",
+    "pattern": "Graph command failed: No active third-brain graph provider named",
+    "hits": 0
+   },
+   {
+    "t": 1796287534.58,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "model_calls": [
+   {
+    "t": 1796287517.08,
+    "seconds": 1.54,
+    "status": 200,
+    "request_id": "req_39c849ca33a246ee9517a45f1e3b0c5e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2335,
+     104
+    ]
+   },
+   {
+    "t": 1796287518.64,
+    "seconds": 1.33,
+    "status": 200,
+    "request_id": "req_82210364fb2a4eb2a59b8b5e71d94175",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     98
+    ]
+   },
+   {
+    "t": 1796287520.21,
+    "seconds": 1.21,
+    "status": 200,
+    "request_id": "req_87c0994c73b841e18731751cfed6463e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3198,
+     32
+    ]
+   },
+   {
+    "t": 1796287521.49,
+    "seconds": 1.11,
+    "status": 200,
+    "request_id": "req_f1bbdc34dfa3439d9955807e101f759f",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3637,
+     13
+    ]
+   },
+   {
+    "t": 1796287522.62,
+    "seconds": 1.0,
+    "status": 200,
+    "request_id": "req_9d836f3e011d44a69f6dfb97f0546839",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     636,
+     57
+    ]
+   },
+   {
+    "t": 1796287523.75,
+    "seconds": 1.49,
+    "status": 200,
+    "request_id": "req_38dd4e926aca4df4ad9ce1365575ed08",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2643,
+     68
+    ]
+   },
+   {
+    "t": 1796287525.37,
+    "seconds": 0.8,
+    "status": 200,
+    "request_id": "req_65f2c84285c64e6586a924dbefe3b5da",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4276,
+     13
+    ]
+   },
+   {
+    "t": 1796287526.32,
+    "seconds": 1.06,
+    "status": 200,
+    "request_id": "req_2cce5eb700a442fcb64455b1bc28325d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3487,
+     32
+    ]
+   },
+   {
+    "t": 1796287527.45,
+    "seconds": 1.34,
+    "status": 200,
+    "request_id": "req_8d45fb8843fa4306b8c59e2b563dd4d2",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3915,
+     32
+    ]
+   },
+   {
+    "t": 1796287528.88,
+    "seconds": 1.12,
+    "status": 200,
+    "request_id": "req_ef0d603b7b4c44dbbb2de7265232f4eb",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4315,
+     32
+    ]
+   },
+   {
+    "t": 1796287530.08,
+    "seconds": 1.2,
+    "status": 200,
+    "request_id": "req_9b4e4630082640d5bd66f9ec890570a5",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4748,
+     31
+    ]
+   },
+   {
+    "t": 1796287531.46,
+    "seconds": 1.59,
+    "status": 200,
+    "request_id": "req_640f14eb41ca4209b398c094b0b373fa",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5176,
+     28
+    ]
+   },
+   {
+    "t": 1796287533.35,
+    "seconds": 1.17,
+    "status": 200,
+    "request_id": "req_16418a01a4204982b33b243051d0d42d",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5242,
+     18
+    ]
+   },
+   {
+    "t": 1796287534.61,
+    "seconds": 2.51,
+    "status": 200,
+    "request_id": "req_28f668fbb74d4743a265cbc4e44cc4e4",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5314,
+     167
+    ]
+   },
+   {
+    "t": 1796287537.15,
+    "seconds": 1.87,
+    "status": 200,
+    "request_id": "req_d1132ee8794b4e568bcc5eaee206150b",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     5382,
+     169
+    ]
+   },
+   {
+    "t": 1796287539.16,
+    "seconds": 1.93,
+    "status": 200,
+    "request_id": "req_49d32f96dffb4803bc6093d6a3396d83",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2986,
+     210
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "depends_on_earlier",
+  "explanation": "The example uses `repo_graph`, but the preceding steps only create the memory database and `viewer.html`; they do not configure or activate a third-brain provider. Configure a third-brain provider with `options.viewer_envelope_path` before running the command, or use a provider name that is active.",
+  "evidence": "The command reports: `Graph command failed: No active third-brain graph provider named 'repo_graph'`. The docs state that third-brain providers can be opened visually when their `knowledge_graphs.provider` configuration includes `options.viewer_envelope_path`.",
+  "fixed_code": "",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "5bbcd54ef8",
+  "verdict": {
+   "category": "depends_on_earlier",
+   "explanation": "The command is valid, but it requires an active third-brain provider named `repo_graph`, which the earlier examples did not configure. Add that provider to the OpenMinion configuration before running this example.",
+   "evidence": "`Graph command failed: No active third-brain graph provider named 'repo_graph'`",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"depends_on_earlier\",\"explanation\":\"The command is valid, but it requires an active third-brain provider named `repo_graph`, which the earlier examples did not configure. Add that provider to the OpenMinion configuration before running this example.\",\"evidence\":\"`Graph command failed: No active third-brain graph provider named 'repo_graph'`\",\"fixed_code\":\"\"}",
+  "request_id": "req_dbf61c221f034a18a88751e532bb4e20",
+  "usage": {
+   "prompt_tokens": 1411,
+   "completion_tokens": 83,
+   "total_tokens": 1494,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 1408,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.3,
+  "model_calls": [
+   {
+    "t": 1796287542.69,
+    "seconds": 1.32,
+    "status": 200,
+    "request_id": "req_dbf61c221f034a18a88751e532bb4e20",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     1411,
+     83
+    ]
+   }
+  ]
+ }
+}

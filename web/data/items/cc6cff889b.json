@@ -5,12 +5,17 @@
  "line": 221,
  "kind": "shell",
  "code": "openminion run \"hello\"",
+ "preamble": [
+  "cd openminion",
+  "export OPENMINION_HOME=\"$PWD\"",
+  "export OPENMINION_DATA_ROOT=\"$OPENMINION_HOME/.openminion\""
+ ],
  "run": {
   "id": "cc6cff889b",
   "exit_code": 0,
-  "seconds": 5.41,
+  "seconds": 4.58,
   "timed_out": false,
-  "output": "bash: line 1: cd: openminion: No such file or directory\nopenminion: hello\n",
+  "output": "openminion: hello\n",
   "ok": true
  }
 }

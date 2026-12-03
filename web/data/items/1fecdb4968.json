@@ -5,10 +5,11 @@
  "line": 81,
  "kind": "shell",
  "code": "openminion run \"hello\"",
+ "preamble": [],
  "run": {
   "id": "1fecdb4968",
   "exit_code": 0,
-  "seconds": 5.7,
+  "seconds": 9.26,
   "timed_out": false,
   "output": "openminion: hello\n",
   "ok": true

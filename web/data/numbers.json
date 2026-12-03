@@ -4,64 +4,74 @@
   "version": "0.1.25",
   "tag_commit": "19ec40cd"
  },
- "examples": 27,
- "pages": 5,
- "ran_as_written": 15,
- "failed_as_written": 12,
+ "examples": 167,
+ "pages": 36,
+ "ran_as_written": 77,
+ "failed_as_written": 90,
  "by_category": {
   "doc_bug": 4,
   "runtime_bug": 1,
-  "depends_on_earlier": 3,
-  "fragment": 1,
-  "needs_service": 2,
-  "needs_terminal": 1
+  "model_output": 2,
+  "depends_on_earlier": 9,
+  "fragment": 3,
+  "placeholder": 41,
+  "needs_service": 8,
+  "needs_terminal": 22
  },
  "explained_by": {
-  "rule": 4,
-  "agent": 8
+  "rule": 62,
+  "agent": 28
  },
  "agent": {
-  "investigated": 8,
-  "with_verdict": 8,
-  "fixes_proposed": 4,
-  "fixes_verified": 2,
-  "model_calls": 88,
+  "investigated": 28,
+  "with_verdict": 28,
+  "fixes_proposed": 7,
+  "fixes_verified": 1,
+  "model_calls": 427,
   "calls_by_pass": {
-   "entry": 8,
-   "freshness": 8,
-   "continue": 48,
-   "You have repeated an identical successfu": 8,
-   "closure": 16
+   "entry": 32,
+   "freshness": 32,
+   "continue": 251,
+   "repeat_nudge": 41,
+   "closure": 70,
+   "final": 1
   },
   "tool_calls": {
-   "get_case": 8,
-   "read_docs": 10,
-   "cli_help": 5,
-   "search_source": 6,
-   "run_candidate": 8
+   "get_case": 46,
+   "cli_help": 23,
+   "read_docs": 62,
+   "search_source": 37,
+   "run_candidate": 20
   },
-  "approvals_asked": 8,
-  "approvals_granted": 8,
-  "median_seconds": 22.3
+  "approvals_asked": 21,
+  "approvals_granted": 21,
+  "median_seconds": 30.4
  },
  "oneshot": {
-  "asked": 8,
-  "with_verdict": 8,
-  "fixes_proposed": 2,
-  "fixes_verified": 1
+  "asked": 28,
+  "with_verdict": 27,
+  "fixes_proposed": 1,
+  "fixes_verified": 0
  },
- "agent_oneshot_same_category": 3,
+ "agent_oneshot_same_category": 16,
  "tokens": {
-  "input": 0,
-  "output": 0
+  "input": 1357990,
+  "output": 31232
  },
  "model": "hk-llm-relay gpt-6-luna",
  "sandbox_model": "hk-llm-relay gpt-6-luna",
- "review_seconds": -1796281125,
- "review_finished": null,
- "docsrun_commit": "7420796",
- "baseline_run": {
-  "examples": 171,
-  "ran": 70
+ "review_seconds": 2362,
+ "review_finished": 1796288860.3692036,
+ "docsrun_commit": "d125c84",
+ "accuracy_vs_labels": {
+  "agent": {
+   "correct": 17,
+   "labelled": 28
+  },
+  "oneshot": {
+   "correct": 19,
+   "labelled": 27
+  },
+  "labels": 91
  }
 }

@@ -77,6 +77,18 @@ explanation: two sentences a docs maintainer can act on. evidence: the decisive 
 
 
 ASK = "Diagnose the failing docs example from get_case and reply with the verdict JSON."
+ASK_AGAIN = "A first look said doc_bug, but its fix did not pass. Call get_case for the case and the fix result, then reply with the verdict JSON."
+
+
+def keep_fix_for_doc_bug(v: dict | None) -> dict | None:
+    """fixed_code belongs to doc_bug verdicts only (the rules say so); any other fix is set aside, not counted."""
+    if v and v.get("fixed_code") and v.get("category") != "doc_bug":
+        return {**v, "fixed_code": "", "set_aside_fix": v["fixed_code"]}
+    return v
+
+
+def fix_proven(fc: dict | None) -> bool:
+    return bool(fc and fc.get("ok") and fc.get("runs_example"))
 
 
 def _clip(text: str, n: int = 3000) -> str:
@@ -116,13 +128,12 @@ class Investigation:
         from openminion import tool
 
         sb, item, site = self.sb, self.item, self.site
-        case_text = self.case_text
 
         @tool(min_scope="READ_ONLY", idempotent=True)
         def get_case() -> str:
             """The failing example, its output when run as written, and the rules for the verdict."""
             self._note("get_case")
-            return case_text
+            return self.case_text
 
         @tool(min_scope="READ_ONLY", idempotent=True)
         def read_docs(path: str, start_line: int = 1, end_line: int = 80) -> str:
@@ -252,6 +263,9 @@ def item_prompt(item: Item, run: dict, help_text: str = "", history: list[tuple[
         if failed:
             lines += ["Setup lines that failed: " + "; ".join(f"{s['line']} -> exit {s['exit_code']}: {s['output'][-200:]}" for s in failed), ""]
     lines += [f"Run exactly as written, it {result} {run.get('seconds')} s. Last output:", _clip(run.get("output", ""), 2000)]
+    if tty := run.get("tty_run"):
+        state = "was still running (waiting for input) when stopped" if tty.get("timed_out") else f"exited with code {tty.get('exit_code')}"
+        lines += ["", f"Run again in a pseudo-terminal with empty input (as a reader's terminal), it {state}. Last output there:", _clip(tty.get("output", ""), 800)]
     if err := last_error_line(run.get("output", "")):
         lines += ["", "Last error line in the output: " + err]
     if help_text:
@@ -312,12 +326,15 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     setup_log = list(sb.setup_log)
     inv = Investigation(sb, item, site_packages, RULES + "\n## The failing example\n" + item_prompt(item, run, help_text, history, changed, setup_log), on_event)
     try:
-        with Agent(instructions=INSTRUCTIONS, tools=inv.tools(), config_path=str(config_path), forced_tools=["get_case"],
-                   output_type=Verdict, session_id=f"docsrun-{item.id}") as agent:
-            res = None
+        def session(sid: str):
+            return Agent(instructions=INSTRUCTIONS, tools=inv.tools(), config_path=str(config_path), forced_tools=["get_case"],
+                         output_type=Verdict, session_id=sid)
+
+        def turn(agent, ask: str):
+            res, v = None, None
             for attempt in range(2):
                 try:
-                    res = agent.run(ASK, timeout_seconds=timeout, approval_callback=inv.approve)
+                    res = agent.run(ask, timeout_seconds=timeout, approval_callback=inv.approve)
                     v = res.output if isinstance(res.output, Verdict) else parse_verdict(res.text)
                 except AgentOutputValidationError as exc:
                     v = parse_verdict(getattr(exc, "raw_text", "") or "")
@@ -326,8 +343,34 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
                     break
                 inv._note("retry", reason=(res.text if res else "")[:200])
                 inv.calls = 0
-        out.update(verdict=v.model_dump() if v else None, raw_text=(res.text if res else "")[-2000:],
+            return res, keep_fix_for_doc_bug(v.model_dump() if v else None)
+
+        with session(f"docsrun-{item.id}") as agent:
+            res, v = turn(agent, ASK)
+        fc = check_fix(sb, item, v["fixed_code"]) if v and v.get("fixed_code") else None
+        if v and v.get("category") == "doc_bug" and not fix_proven(fc):
+            # A docs-bug verdict stands on a fix that runs. A fresh session (a second turn in the same one runs out of
+            # token budget on 0.1.25) gets the case plus the first verdict and what its fix did, and answers once more.
+            why = ("it gave no fixed_code" if fc is None else
+                   f"docsrun ran your fixed_code: exit {fc.get('exit_code')}" + (", timed out" if fc.get("timed_out") else "")
+                   + ("" if fc.get("runs_example") else "; it does not contain the example's own command or calls, so it is not counted")
+                   + ". Last output:\n" + _clip(fc.get("output", ""), 1200))
+            inv.case_text += ("\n\n## A first look said doc_bug\n" + json.dumps({k: v[k] for k in ("category", "explanation", "fixed_code")})
+                              + "\n\n## Fix check\n" + why
+                              + "\n\nEither give fixed_code that runs the example and passes (check it with run_candidate), "
+                              "or choose the category that fits what has now been seen.")
+            inv._note("revise", reason=why[:300])
+            inv.calls = 0
+            out.update(first_verdict=v, first_fix_check=fc)
+            with session(f"docsrun-{item.id}-revise") as agent:
+                res2, v2 = turn(agent, ASK_AGAIN)
+            if v2:
+                res, v = res2, v2
+                fc = check_fix(sb, item, v["fixed_code"]) if v.get("fixed_code") else None
+        out.update(verdict=v, raw_text=(res.text if res else "")[-2000:],
                    stats=res.stats if res else None, run_id=res.run_id if res else None)
+        if fc:
+            out["fix_check"] = fc
     except Exception as exc:  # noqa: BLE001
         out.update(verdict=None, error=f"{type(exc).__name__}: {str(exc)[:400]}")
     out["seconds"] = round(time.time() - t, 1)
@@ -335,9 +378,11 @@ def investigate(sb: PageSandbox, item: Item, run: dict, site_packages: Path, con
     out["changed_files"] = changed
     out["setup_log"] = setup_log
     out["trace"] = inv.log
-    v = out.get("verdict")
-    if v and v.get("fixed_code"):
-        kind = "python" if item.kind == "python" else "shell"
-        r: RunResult = sb.run_python(v["fixed_code"], preamble=item.preamble) if kind == "python" else sb.run_shell(v["fixed_code"], preamble=item.preamble)
-        out["fix_check"] = {**r.to_dict(), "runs_example": runs_example(item.kind, item.code, v["fixed_code"])}
     return out
+
+
+def check_fix(sb: PageSandbox, item: Item, fixed_code: str) -> dict:
+    """Run a proposed fix in the page sandbox, on its own, after the page's setup lines."""
+    r: RunResult = (sb.run_python(fixed_code, preamble=item.preamble) if item.kind == "python"
+                    else sb.run_shell(fixed_code, preamble=item.preamble))
+    return {**r.to_dict(), "runs_example": runs_example(item.kind, item.code, fixed_code)}

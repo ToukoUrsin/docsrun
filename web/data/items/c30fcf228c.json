@@ -1,0 +1,343 @@
+{
+ "type": "item",
+ "id": "c30fcf228c",
+ "page": "docs/terminal-surfaces.md",
+ "line": 127,
+ "kind": "shell",
+ "code": "openminion plugins health example.plugin --root ./src/openminion/extensions/custom",
+ "preamble": [],
+ "run": {
+  "id": "c30fcf228c",
+  "exit_code": 2,
+  "seconds": 3.07,
+  "timed_out": false,
+  "output": "openminion: Installed plugin not found: example.plugin\n",
+  "ok": false
+ },
+ "agent": {
+  "id": "c30fcf228c",
+  "verdict": {
+   "category": "doc_bug",
+   "explanation": "The health command reports that `example.plugin` is not installed. The documented install command uses `<bundle-digest-from-preview>` as a placeholder, not a usable digest value. Run preview, capture its reported digest, and pass that value to install. Also ensure the plugin manifest ID is `example.plugin`, matching the health command.",
+   "evidence": "The CLI raises `Installed plugin not found: example.plugin`. The docs instruct users to pass the digest reported by preview to install, but the example's `--expected-digest <bundle-digest-from-preview>` is only a placeholder.",
+   "fixed_code": "DIGEST=$(openminion plugins preview /path/to/plugin | sed -n 's/.*digest: *//p')\nopenminion plugins install /path/to/plugin --expected-digest \"$DIGEST\" --root ./src/openminion/extensions/custom\nopenminion plugins health example.plugin --root ./src/openminion/extensions/custom"
+  },
+  "raw_text": "openminion: {\"category\":\"doc_bug\",\"explanation\":\"The health command reports that `example.plugin` is not installed. The documented install command uses `<bundle-digest-from-preview>` as a placeholder, not a usable digest value. Run preview, capture its reported digest, and pass that value to install. Also ensure the plugin manifest ID is `example.plugin`, matching the health command.\",\"evidence\":\"The CLI raises `Installed plugin not found: example.plugin`. The docs instruct users to pass the digest reported by preview to install, but the example's `--expected-digest <bundle-digest-from-preview>` is only a placeholder.\",\"fixed_code\":\"DIGEST=$(openminion plugins preview /path/to/plugin | sed -n 's/.*digest: *//p')\\nopenminion plugins install /path/to/plugin --expected-digest \\\"$DIGEST\\\" --root ./src/openminion/extensions/custom\\nopenminion plugins health example.plugin --root ./src/openminion/extensions/custom\"}",
+  "stats": {
+   "input_tokens": 46442,
+   "output_tokens": 1234,
+   "cache_read_tokens": 11652,
+   "llm_calls": 15,
+   "tool_calls": 7,
+   "tool_errors": 0,
+   "duration_ms": 34888
+  },
+  "run_id": "c90d357871ee448abd98d27fa161c262",
+  "seconds": 39.4,
+  "help_text": "$ openminion plugins health --help\nusage: openminion plugins health [-h] [--root ROOT] plugin_id\n\npositional arguments:\n  plugin_id\n\noptions:\n  -h, --help   show this help message and exit\n  --root ROOT  Plugin install root. Defaults to the first configured plugin\n               path.\n",
+  "changed_files": [],
+  "setup_log": [],
+  "trace": [
+   {
+    "t": 1796288088.23,
+    "event": "get_case"
+   },
+   {
+    "t": 1796288093.46,
+    "event": "search_source",
+    "pattern": "Installed plugin not found",
+    "hits": 1
+   },
+   {
+    "t": 1796288094.71,
+    "event": "search_source",
+    "pattern": "def health|plugins health|def preview|def install|plugin_id",
+    "hits": 15
+   },
+   {
+    "t": 1796288095.88,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "115-145"
+   },
+   {
+    "t": 1796288097.54,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "130-155"
+   },
+   {
+    "t": 1796288098.58,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "145-180"
+   },
+   {
+    "t": 1796288102.36,
+    "event": "read_docs",
+    "path": "docs/terminal-surfaces.md",
+    "lines": "118-152"
+   },
+   {
+    "t": 1796288111.74,
+    "event": "budget",
+    "calls": 7
+   }
+  ],
+  "fix_check": {
+   "exit_code": 2,
+   "seconds": 9.18,
+   "timed_out": false,
+   "output": "openminion: Expected one plugin manifest under /path/to/plugin.\nopenminion: Expected one plugin manifest under /path/to/plugin.\nopenminion: Installed plugin not found: example.plugin\n",
+   "ok": false,
+   "runs_example": true
+  },
+  "model_calls": [
+   {
+    "t": 1796288085.2,
+    "seconds": 1.16,
+    "status": 200,
+    "request_id": "req_2574954dd031495aa1395a1cac6a0869",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "entry",
+    "tokens": [
+     2322,
+     82
+    ]
+   },
+   {
+    "t": 1796288086.38,
+    "seconds": 1.39,
+    "status": 200,
+    "request_id": "req_9232435f23a2453f80467c3bf02529f0",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "freshness",
+    "tokens": [
+     549,
+     102
+    ]
+   },
+   {
+    "t": 1796288088.26,
+    "seconds": 0.8,
+    "status": 200,
+    "request_id": "req_11b865c233b345bdaf703f79ca065229",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3153,
+     13
+    ]
+   },
+   {
+    "t": 1796288089.09,
+    "seconds": 0.88,
+    "status": 200,
+    "request_id": "req_57f60ec314904ca4a0de78450778e769",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "repeat_nudge",
+    "tokens": [
+     398,
+     39
+    ]
+   },
+   {
+    "t": 1796288090.08,
+    "seconds": 1.11,
+    "status": 200,
+    "request_id": "req_7c5d818bf69c4faebbf8f723ff67031e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     2452,
+     65
+    ]
+   },
+   {
+    "t": 1796288091.3,
+    "seconds": 0.97,
+    "status": 200,
+    "request_id": "req_3043f3a2fc52420b96341f83e6257b3e",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3564,
+     20
+    ]
+   },
+   {
+    "t": 1796288093.53,
+    "seconds": 1.04,
+    "status": 200,
+    "request_id": "req_c2342721e129496c9e66107c6daa7793",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2525,
+     30
+    ]
+   },
+   {
+    "t": 1796288094.75,
+    "seconds": 1.09,
+    "status": 200,
+    "request_id": "req_2c2929d49fb84c378856d03264b5e1ad",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     2991,
+     32
+    ]
+   },
+   {
+    "t": 1796288095.95,
+    "seconds": 1.55,
+    "status": 200,
+    "request_id": "req_d65b10b60016497493be812ec5db3d93",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3398,
+     32
+    ]
+   },
+   {
+    "t": 1796288097.57,
+    "seconds": 0.97,
+    "status": 200,
+    "request_id": "req_dadc20f90dda4e1a9c0b239032f6bdaa",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     3776,
+     32
+    ]
+   },
+   {
+    "t": 1796288101.19,
+    "seconds": 1.13,
+    "status": 200,
+    "request_id": "req_16bb979837d944e4b44e8c4fad2614e2",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4195,
+     32
+    ]
+   },
+   {
+    "t": 1796288110.4,
+    "seconds": 1.29,
+    "status": 200,
+    "request_id": "req_fd3fb9bc8022474f9e2b160453f7cc88",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4603,
+     33
+    ]
+   },
+   {
+    "t": 1796288112.47,
+    "seconds": 2.07,
+    "status": 200,
+    "request_id": "req_00baf7780df9485c92da6fe6c6604a4c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4690,
+     148
+    ]
+   },
+   {
+    "t": 1796288114.76,
+    "seconds": 2.56,
+    "status": 200,
+    "request_id": "req_ce86dbc05fa34d3aa8f6748c319659e4",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "continue",
+    "tokens": [
+     4758,
+     311
+    ]
+   },
+   {
+    "t": 1796288117.5,
+    "seconds": 2.36,
+    "status": 200,
+    "request_id": "req_349cf9f4dfac4db3afd1d30b174b8927",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "closure",
+    "tokens": [
+     3068,
+     263
+    ]
+   }
+  ]
+ },
+ "verdict": {
+  "category": "doc_bug",
+  "explanation": "The health command reports that `example.plugin` is not installed. The documented install command uses `<bundle-digest-from-preview>` as a placeholder, not a usable digest value. Run preview, capture its reported digest, and pass that value to install. Also ensure the plugin manifest ID is `example.plugin`, matching the health command.",
+  "evidence": "The CLI raises `Installed plugin not found: example.plugin`. The docs instruct users to pass the digest reported by preview to install, but the example's `--expected-digest <bundle-digest-from-preview>` is only a placeholder.",
+  "fixed_code": "DIGEST=$(openminion plugins preview /path/to/plugin | sed -n 's/.*digest: *//p')\nopenminion plugins install /path/to/plugin --expected-digest \"$DIGEST\" --root ./src/openminion/extensions/custom\nopenminion plugins health example.plugin --root ./src/openminion/extensions/custom",
+  "by": "agent"
+ },
+ "oneshot": {
+  "id": "c30fcf228c",
+  "verdict": {
+   "category": "placeholder",
+   "explanation": "`example.plugin` is a placeholder plugin ID, not an installed plugin; the health command checks an installed plugin. Replace it with the ID of the plugin you previewed and installed.",
+   "evidence": "`openminion: Installed plugin not found: example.plugin`",
+   "fixed_code": ""
+  },
+  "raw_text": "{\"category\":\"placeholder\",\"explanation\":\"`example.plugin` is a placeholder plugin ID, not an installed plugin; the health command checks an installed plugin. Replace it with the ID of the plugin you previewed and installed.\",\"evidence\":\"`openminion: Installed plugin not found: example.plugin`\",\"fixed_code\":\"\"}",
+  "request_id": "req_b41cb69e7f0c409ab7c730d6a3b0708c",
+  "usage": {
+   "prompt_tokens": 887,
+   "completion_tokens": 70,
+   "total_tokens": 957,
+   "prompt_tokens_details": {
+    "cached_tokens": 0,
+    "cache_write_tokens": 0,
+    "audio_tokens": 0
+   },
+   "completion_tokens_details": {
+    "reasoning_tokens": 0,
+    "audio_tokens": 0,
+    "accepted_prediction_tokens": 0,
+    "rejected_prediction_tokens": 0
+   }
+  },
+  "seconds": 1.4,
+  "model_calls": [
+   {
+    "t": 1796288129.27,
+    "seconds": 1.35,
+    "status": 200,
+    "request_id": "req_b41cb69e7f0c409ab7c730d6a3b0708c",
+    "attempt": 0,
+    "model": "gpt-6-luna",
+    "purpose": "You diagnose one failing example from th",
+    "tokens": [
+     887,
+     70
+    ]
+   }
+  ]
+ }
+}
