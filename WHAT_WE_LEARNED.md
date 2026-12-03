@@ -6,7 +6,7 @@ Product feedback for OpenMinion 0.1.25 from building docsrun. Each point links t
 
 1. **Keep tool names consistent in the history** (finding 7). The model is offered `tool_request`; the history replays `tool.request`, which OpenAI-compatible APIs reject. A plain "remember X" turn fails, and so does the SDK's own `examples/sdk/sessions.py`. Map runtime names back to the offered names when building the history.
 2. **Send `output_type` to the model** (finding 4, open as #853). The schema is only used to validate after the turn. Pass `model_json_schema()` as `response_format` where the provider supports it, or put it in the final-answer pass. The SDK's `examples/sdk/error_handling.py` and `structured_output.py` both ended in their invalid-output branch in our review.
-3. **One config location** (finding 1). `setup` and `config init` write `./.openminion/agents.json`; the bare launch reads `~/.openminion/agents.json`. Write where the launcher reads, or read both, and print the path written.
+3. **One config location** (finding 1). `setup` and `config init` write `./.openminion/agents.json`; the bare launch reads `~/.openminion/agents.json`, so in a terminal it asks for setup again. Write where the launcher reads, or read both, and print the path written.
 
 ## Make the SDK honest about limits
 

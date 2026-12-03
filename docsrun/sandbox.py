@@ -9,7 +9,6 @@ from __future__ import annotations
 import json
 import os
 import re
-import shlex
 import resource
 import shutil
 import signal
@@ -214,8 +213,8 @@ class PageSandbox:
     def run_tty(self, cmd: str, preamble: list[str] | None = None, timeout: float = 20) -> RunResult:
         """The same command in a pseudo-terminal whose input stays open and empty: a reader's terminal before they type."""
         self.setup(preamble)
-        inner = shlex.quote(f"source {self._state} 2>/dev/null\n{cmd}")
-        return self._exec(["bash", "-c", f"sleep {int(timeout) + 10} | script -qfec {shlex.quote('bash -c ' + inner)} /dev/null"], timeout)
+        runner = Path(__file__).with_name("ptyrun.py")
+        return self._exec([str(self.venv_bin / "python"), str(runner), f"source {self._state} 2>/dev/null\n{cmd}"], timeout)
 
     def run_python(self, code: str, timeout: float = 60, preamble: list[str] | None = None) -> RunResult:
         self.setup(preamble)

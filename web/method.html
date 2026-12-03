@@ -5,8 +5,8 @@
 <ol>
 <li><b>Extract.</b> Every fenced Python block, every shell line that starts with <code>openminion</code> or runs an example script, and every runnable script under <code>examples/</code>: <span data-n="examples"></span> examples on <span data-n="pages"></span> pages of the OpenMinion 0.1.25 tree (tag <span data-n="subject.tag_commit"></span>).</li>
 <li><b>Run as written.</b> One fresh sandbox per page: a temporary HOME, a copy of the docs tree as the working directory, openminion 0.1.25 installed, a model provider configured unless the page sets one up itself. The examples on a page run in order, so state carries over the way it does for a reader. No edits, no retries.</li>
-<li><b>Explain.</b> Rules take the obvious failures first (a placeholder like <code>&lt;id&gt;</code>, a missing API key, a server that keeps serving, a snippet that uses a name it never defines). Everything else goes to an OpenMinion agent.</li>
-<li><b>Prove.</b> When the agent says the docs are wrong, it must give corrected code. docsrun runs that code in the same sandbox. Only a passing re-run is a proven fix.</li>
+<li><b>Explain.</b> Rules take the obvious failures first (a placeholder like <code>&lt;id&gt;</code>, a missing API key, a server that keeps serving, a snippet that uses a name it never defines, a file of the reader's own). A command that only prints its usage, or a bare interactive launch, runs again in a pseudo-terminal: if it then waits for input, it is interactive by design. Everything else goes to an OpenMinion agent.</li>
+<li><b>Prove.</b> When the agent says the docs are wrong, it must give corrected code. docsrun runs that code in the same sandbox. Only a passing re-run that still runs the example itself is a proven fix. If it fails, a fresh agent session sees the result and answers once more.</li>
 </ol>
 
 <h2>The OpenMinion agent</h2>
@@ -43,4 +43,5 @@ export DOCSRUN_MODEL_BASE_URL=https://api.openai.com/v1 DOCSRUN_MODEL_API_KEY=sk
 <li>The sandbox is a temporary directory with resource limits, not a container. Fine for a project's own docs; do not point it at untrusted ones.</li>
 <li>Examples that need a terminal, a paid service or a credential are marked, not run further.</li>
 <li>Verdict categories come from a model; the proven-fix count does not, because each fix was run.</li>
+<li>The rules and the agent's instructions were written while looking at this same docs set, so the numbers are not a held-out test.</li>
 </ul>

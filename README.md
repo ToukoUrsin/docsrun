@@ -21,8 +21,8 @@ Every number above and on the site comes from one file, `web/data/numbers.json`,
 
 1. **Extract** (`docsrun/extract.py`): fenced Python blocks, shell lines that start with `openminion` or run an example script, and runnable scripts under `examples/`. Setup lines earlier on the page (variable assignments, `export`, `cd`, file copies) run once, in page order, and their shell state carries to the examples after them. An example script that a page already runs is not run a second time on its own.
 2. **Run as written** (`docsrun/sandbox.py`, `baseline.py`): one fresh sandbox per page (temporary HOME, copy of the docs tree as working directory, openminion 0.1.25, a provider configured with `openminion setup --provider cortensor-portal` unless the page sets one up itself). Examples on a page run in order. No edits, no retries.
-3. **Explain** (`triage.py`, `investigate.py`): rules take the obvious failures (placeholders, missing credentials, servers that keep serving, snippets that use names they never define). The rest go to an OpenMinion agent.
-4. **Prove**: when the agent says the docs are wrong it must give corrected code; docsrun runs it in the same sandbox. A fix counts only if the re-run passes and the fix still runs the example itself (its command, or most of its Python calls), not just the steps before it.
+3. **Explain** (`triage.py`, `investigate.py`): rules take the obvious failures (placeholders, files of the reader's own, missing credentials, servers that keep serving, snippets that use names they never define). A command that fails by printing its usage, or a bare interactive launch, is run again in a pseudo-terminal: if it then waits for input, it is interactive by design. The rest go to an OpenMinion agent, with the pseudo-terminal result as one more fact.
+4. **Prove**: when the agent says the docs are wrong it must give corrected code; docsrun runs it in the same sandbox. A fix counts only if the re-run passes and the fix still runs the example itself (its command, or most of its Python calls), not just the steps before it. If a docs-bug verdict's fix does not pass, a fresh agent session gets the case plus that result and answers once more; both answers are kept in the record.
 5. **Compare** (`oneshot.py`): the same facts go to one model call with no tools. Its fixes are run the same way.
 
 ### The OpenMinion SDK workflow
@@ -83,6 +83,7 @@ Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md
 
 - The sandbox is a temporary directory with resource limits, not a container. Fine for a project's own docs; do not point it at untrusted ones.
 - Verdict categories are a model's judgement; the proven-fix count is not, because each fix was run.
+- The rules and the agent's instructions were written while looking at this same docs set, so the numbers are not a held-out test.
 - Live runs take one example on its own, so an example that depends on an earlier step can fail live and pass in the recorded page run.
 - The live site allows one run at a time and a daily ceiling, because model calls are capped.
 
