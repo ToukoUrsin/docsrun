@@ -10,7 +10,7 @@
 <tr><td>Permissions</td><td><code>approval_callback</code> gates <code>run_candidate</code>; <span data-n="agent.approvals_asked"></span> approvals asked</td><td>Worked; read-only tools never asked</td></tr>
 <tr><td>Structured output</td><td><code>output_type=Verdict</code> (Pydantic)</td><td>Bug 4</td></tr>
 <tr><td>Forced tools</td><td><code>forced_tools=["get_case"]</code></td><td>Worked; the fix for rough edge 2</td></tr>
-<tr><td>Sessions</td><td><code>session_id</code> per example</td><td>Worked</td></tr>
+<tr><td>Sessions</td><td><code>session_id</code> per example; the docs' own <code>examples/sdk/sessions.py</code> run as written</td><td>Worked for docsrun; the example hit bug 7</td></tr>
 <tr><td>Models and providers</td><td><code>openminion setup --provider cortensor-portal</code> in every sandbox; OpenAI-compatible relay for the agent</td><td>Bug 1; Portal: finding 5</td></tr>
 <tr><td>Config and budgets</td><td><code>agents.json</code> brain settings: memory, reflection and fact extraction off; token and tool budgets</td><td>Rough edge 3</td></tr>
 <tr><td>Diagnostics</td><td><code>run_id</code> and stats on each result; request ids from the provider</td><td>Worked</td></tr>
@@ -48,5 +48,9 @@
 <p>With a working config and no TTY (a script, CI, an agent's shell), <code>openminion --dir "$PWD"</code> prints the 137-line usage text and exits 1. No line says what went wrong. The sibling flag does it right: <code>openminion --add-dir "$PWD"</code> ends with <code>openminion: error: --add-dir requires a TTY bare interactive launch</code>.</p>
 <p><b>Steps:</b> <code>bash repro/dir_no_tty.sh</code>. <b>Expected:</b> an error line naming the missing terminal, as <code>--add-dir</code> gives. <b>Actual:</b> usage only, exit 1. <b>Suggestion:</b> reuse the <code>--add-dir</code> check for <code>--dir</code>.</p>
 
-<h2>7. What the docs run found</h2>
+<h2>7. Remembering something fails on OpenAI-compatible APIs: dotted tool names in the history</h2>
+<p>Tools are offered to the model under underscore names (<code>tool_request</code>, <code>memory_write</code>). When the model calls one, the next request replays that call in the message history under the runtime name, <code>tool.request</code>. OpenAI-compatible APIs that enforce OpenAI's name pattern reject it, so a plain "remember X" turn fails on its second model request. The SDK's own <code>examples/sdk/sessions.py</code> failed this way in our review: <code>HTTP 400: Invalid 'messages[3].tool_calls[0].function.name': string does not match pattern</code> (provider request <code>req_935912908f174240ac16b3029a0635cc</code>), then <code>ProviderError</code>. A capture of the same run showed request 2 offering <code>tool_request</code> and request 3 replaying <code>tool.request</code>.</p>
+<p><b>Steps:</b> <code>python repro/tool_name_history.py</code> (offline; the mock applies OpenAI's <code>^[a-zA-Z0-9_-]+$</code> name check). <b>Expected:</b> replayed tool calls keep the names the model was offered; the turn completes. <b>Actual:</b> offered <code>tool_request</code>, replayed <code>tool.request</code>, HTTP 400, <code>ProviderError</code>. <b>Suggestion:</b> map runtime names back to the offered (sanitised) names when building the history, the way the tools list already does.</p>
+
+<h2>8. What the docs run found</h2>
 <p><span data-n="ran_as_written"></span> of <span data-n="examples"></span> examples ran as written. The agent called <span data-n="by_category.doc_bug"></span> of the failures doc bugs and proved <span data-n="agent.fixes_verified"></span> fixes by running them. <a href="#/c/doc_bug">The list, with every fix and its re-run</a>.</p>
