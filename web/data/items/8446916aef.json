@@ -17,7 +17,7 @@
  "run": {
   "id": "8446916aef",
   "exit_code": 2,
-  "seconds": 0.55,
+  "seconds": 0.84,
   "timed_out": false,
   "output": "Setup failed: Missing credential for Qwen via DashScope. Export DASHSCOPE_API_KEY or confirm local config storage interactively.\n",
   "ok": false
@@ -27,5 +27,9 @@
   "explanation": "Needs a credential, an optional extra or a network service the sandbox does not have.",
   "evidence": "Setup failed: Missing credential for Qwen via DashScope. Export DASHSCOPE_API_KEY or confirm local config storage interactively.",
   "by": "rule:needs_service"
+ },
+ "author_label": {
+  "category": "needs_service",
+  "note": "DashScope key"
  }
 }

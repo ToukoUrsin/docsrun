@@ -145,8 +145,11 @@ def publish(review_path: Path, baseline_path: Path | None, out_dir: Path, labels
             return {"correct": hit, "labelled": tot}
         numbers["accuracy_vs_labels"] = {"agent": acc("agent"), "oneshot": acc("oneshot"), "labels": len(labels)}
 
+    labels_all = json.loads(labels_path.read_text()) if labels_path and labels_path.exists() else {}
     report = []
     for r in recs:
+        if r["id"] in labels_all:
+            r = {**r, "author_label": labels_all[r["id"]]}
         v = r.get("verdict") or {}
         report.append({"id": r["id"], "page": r["page"], "line": r["line"], "kind": r["kind"],
                        "head": r["code"].strip().splitlines()[0][:110] if r["code"].strip() else "",

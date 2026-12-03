@@ -74,9 +74,9 @@
    "kind": "shell",
    "head": "openminion",
    "ok": false,
-   "category": "depends_on_earlier",
-   "by": "agent",
-   "fix_verified": true
+   "category": "needs_terminal",
+   "by": "rule:tty",
+   "fix_verified": false
   },
   {
    "id": "8cd5308961",
@@ -173,8 +173,8 @@
    "kind": "shell",
    "head": "openminion --dir \"$PWD\"",
    "ok": false,
-   "category": "doc_bug",
-   "by": "agent",
+   "category": "needs_terminal",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -184,8 +184,8 @@
    "kind": "shell",
    "head": "openminion --dir \"$PWD\" --add-dir ../shared",
    "ok": false,
-   "category": "needs_terminal",
-   "by": "rule:needs_terminal",
+   "category": "placeholder",
+   "by": "rule:own_file",
    "fix_verified": false
   },
   {
@@ -229,7 +229,7 @@
    "head": "openminion --dir \"$PWD\"",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -283,7 +283,7 @@
    "kind": "python",
    "head": "from openminion.api import APIRuntime",
    "ok": false,
-   "category": "depends_on_earlier",
+   "category": "unclear",
    "by": "agent",
    "fix_verified": false
   },
@@ -295,7 +295,7 @@
    "head": "openminion",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -317,7 +317,7 @@
    "head": "openminion --dir \"$PWD\"",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -328,7 +328,7 @@
    "head": "openminion --dir \"$PWD\" --add-dir ../shared",
    "ok": false,
    "category": "needs_terminal",
-   "by": "rule:needs_terminal",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -679,7 +679,7 @@
    "kind": "shell",
    "head": "python -m openminion.modules.skill.cli --config destination-skill.yaml ingest --name my-skill --file ./shared-",
    "ok": false,
-   "category": "depends_on_earlier",
+   "category": "doc_bug",
    "by": "agent",
    "fix_verified": false
   },
@@ -888,8 +888,8 @@
    "kind": "shell",
    "head": "openminion run --image ./screenshot.png \"Explain this screen\"",
    "ok": false,
-   "category": "needs_service",
-   "by": "agent",
+   "category": "placeholder",
+   "by": "rule:own_file",
    "fix_verified": false
   },
   {
@@ -899,8 +899,8 @@
    "kind": "shell",
    "head": "openminion run --image ./screenshot.png",
    "ok": false,
-   "category": "needs_service",
-   "by": "agent",
+   "category": "placeholder",
+   "by": "rule:own_file",
    "fix_verified": false
   },
   {
@@ -1142,7 +1142,7 @@
    "head": "openminion --color auto",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -1153,7 +1153,7 @@
    "head": "openminion --color always",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -1164,7 +1164,7 @@
    "head": "openminion --color never",
    "ok": false,
    "category": "needs_terminal",
-   "by": "agent",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -1174,8 +1174,8 @@
    "kind": "shell",
    "head": "openminion --animation-provider unicode --animation helix",
    "ok": false,
-   "category": "needs_service",
-   "by": "agent",
+   "category": "needs_terminal",
+   "by": "rule:tty",
    "fix_verified": false
   },
   {
@@ -1185,8 +1185,8 @@
    "kind": "shell",
    "head": "openminion plugins preview ./my-plugin",
    "ok": false,
-   "category": "depends_on_earlier",
-   "by": "agent",
+   "category": "placeholder",
+   "by": "rule:own_file",
    "fix_verified": false
   },
   {
@@ -1218,7 +1218,7 @@
    "kind": "shell",
    "head": "openminion status tokens",
    "ok": false,
-   "category": "doc_bug",
+   "category": "depends_on_earlier",
    "by": "agent",
    "fix_verified": false
   },
@@ -1526,7 +1526,7 @@
    "kind": "shell",
    "head": "python examples/sdk/provider_switching.py --agent default \"Explain why provider-neutral application code is us",
    "ok": false,
-   "category": "depends_on_earlier",
+   "category": "doc_bug",
    "by": "agent",
    "fix_verified": false
   },
@@ -1636,7 +1636,7 @@
    "kind": "shell",
    "head": "openminion --profile security-researcher-local-lab --no-context",
    "ok": false,
-   "category": "needs_terminal",
+   "category": "depends_on_earlier",
    "by": "agent",
    "fix_verified": false
   },
@@ -1680,7 +1680,7 @@
    "kind": "shell",
    "head": "openminion --profile security-researcher-readonly --no-context",
    "ok": false,
-   "category": "needs_terminal",
+   "category": "unclear",
    "by": "agent",
    "fix_verified": false
   },
@@ -1735,7 +1735,7 @@
    "kind": "shell",
    "head": "openminion --profile security-reviewer-readonly --no-context",
    "ok": false,
-   "category": "needs_terminal",
+   "category": "depends_on_earlier",
    "by": "agent",
    "fix_verified": false
   },
@@ -1811,9 +1811,9 @@
    "line": 1,
    "kind": "example",
    "head": "python examples/sdk/sessions.py",
-   "ok": false,
-   "category": "runtime_bug",
-   "by": "agent",
+   "ok": true,
+   "category": null,
+   "by": null,
    "fix_verified": false
   },
   {

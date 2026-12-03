@@ -9,9 +9,9 @@
  "run": {
   "id": "ec96d82312",
   "exit_code": 0,
-  "seconds": 10.3,
+  "seconds": 10.44,
   "timed_out": false,
-  "output": "final: openminion: MCP (Model Context Protocol) is an open standard that lets AI applications connect to external tools and data sources through a consistent interface. Think of it as a common adapter between an AI assistant and services such as files, databases, or calendars.\n",
+  "output": "final: openminion: MCP (Model Context Protocol) is an open standard that lets AI assistants connect to external tools and data sources through a consistent interface\u2014like a universal adapter for apps and services.\n",
   "ok": true
  }
 }

@@ -20,9 +20,9 @@
  "run": {
   "id": "abb570ebb3",
   "exit_code": 0,
-  "seconds": 2.05,
+  "seconds": 2.67,
   "timed_out": false,
-  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"blockchain_evm\",\n  \"version_hash\": \"a34e9e8d4f7469f4977cdec6f19007472e7de3cf5e892f664fb9c6a49f9815a1\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
+  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"blockchain_evm\",\n  \"version_hash\": \"8fb7e4cb7bfe568fc39734ed63b307aac9694a4f593cfc264e1b8eb6558e7fe9\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
   "ok": true,
   "setup": [
    {

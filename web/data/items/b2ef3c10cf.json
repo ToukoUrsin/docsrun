@@ -17,7 +17,7 @@
  "run": {
   "id": "b2ef3c10cf",
   "exit_code": 0,
-  "seconds": 5.49,
+  "seconds": 7.54,
   "timed_out": false,
   "output": "openminion: Check order A-104 customer-42\n",
   "ok": true

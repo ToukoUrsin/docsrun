@@ -9,7 +9,7 @@
  "run": {
   "id": "efb79d1148",
   "exit_code": 1,
-  "seconds": 1.88,
+  "seconds": 2.32,
   "timed_out": false,
   "output": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Skill not found\",\n    \"details\": {\n      \"skill_id\": \"my-skill\",\n      \"version_hash\": \"FULL_VERSION_HASH\"\n    }\n  }\n}\n",
   "ok": false
@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder 'FULL_VERSION_HASH', which the reader replaces.",
   "evidence": "FULL_VERSION_HASH",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "FULL_VERSION_HASH"
  }
 }

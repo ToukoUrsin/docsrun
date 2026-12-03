@@ -14,7 +14,7 @@
  "run": {
   "id": "a2081d2fd7",
   "exit_code": 1,
-  "seconds": 0.02,
+  "seconds": 0.04,
   "timed_out": false,
   "output": "bash: line 2: previous-version-hash: No such file or directory\n",
   "ok": false
@@ -24,5 +24,9 @@
   "explanation": "Contains the placeholder '<previous-version-hash>', which the reader replaces.",
   "evidence": "<previous-version-hash>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<angle-bracket> value"
  }
 }

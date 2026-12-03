@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder '<previous-version-hash>', which the reader replaces.",
   "evidence": "<previous-version-hash>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<version-hash>"
  }
 }

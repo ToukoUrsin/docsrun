@@ -9,7 +9,7 @@
  "run": {
   "id": "7b5874f038",
   "exit_code": 0,
-  "seconds": 6.01,
+  "seconds": 6.49,
   "timed_out": false,
   "output": "[openminion 0.1.25] quickstart turn\n  prompt: Hello from the Python API\n  reply: openminion: Hello from the Python API\n",
   "ok": true

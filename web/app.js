@@ -134,6 +134,7 @@ async function record(id) {
       (run.tty_run ? '<details><summary>Run again in a pseudo-terminal: ' + (run.tty_run.timed_out ? "still waiting for input when stopped" : "exit " + run.tty_run.exit_code) + '</summary><pre class="out">' + esc(run.tty_run.output || "(no output)") + "</pre></details>" : "") + "</div></div>";
   if (!run.ok) {
     h += '<div class="sect"><span class="k">Verdict</span><div>' + verdictBlock(v, ag && ag.fix_check, by) + fixBlock(ag && ag.verdict, ag && ag.fix_check) + "</div></div>";
+    if (it.author_label) h += '<div class="sect"><span class="k">Author\'s label</span><div><p>' + stamp(it.author_label.category) + " " + esc(it.author_label.note || "") + '</p><p class="note">Assigned by hand after reading the output; used only to score the verdicts.</p></div></div>';
     if (ag) {
       h += '<div class="sect"><span class="k">How the agent got there</span><div><ol class="trace">' + (ag.trace || []).map((t) => "<li><span>" + traceLine(t) + "</span></li>").join("") + "</ol>" +
         '<p class="facts" style="margin-top:12px"><span><b>' + ag.seconds + "</b> s</span><span><b>" + (ag.model_calls || []).length + "</b> model calls</span>" + (ag.run_id ? "<span>run <code>" + esc(ag.run_id) + "</code></span>" : "") + "</p>" + calls(ag.model_calls) +

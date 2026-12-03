@@ -9,7 +9,7 @@
  "run": {
   "id": "b2fe0d2e13",
   "exit_code": 1,
-  "seconds": 1.8,
+  "seconds": 2.09,
   "timed_out": false,
   "output": "{\n  \"ok\": false,\n  \"error\": {\n    \"code\": \"NOT_FOUND\",\n    \"message\": \"Skill not found\",\n    \"details\": {\n      \"skill_id\": \"RETURNED_ID\",\n      \"version_hash\": \"RETURNED_VERSION\"\n    }\n  }\n}\n",
   "ok": false
@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder 'RETURNED_ID', which the reader replaces.",
   "evidence": "RETURNED_ID",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "RETURNED_ID"
  }
 }

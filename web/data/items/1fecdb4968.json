@@ -9,7 +9,7 @@
  "run": {
   "id": "1fecdb4968",
   "exit_code": 0,
-  "seconds": 9.26,
+  "seconds": 12.9,
   "timed_out": false,
   "output": "openminion: hello\n",
   "ok": true

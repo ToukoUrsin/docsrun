@@ -9,229 +9,26 @@
  "run": {
   "id": "83d8b7f13d",
   "exit_code": 1,
-  "seconds": 0.49,
+  "seconds": 0.79,
   "timed_out": false,
   "output": "usage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbosity {quiet,normal,verbose}]\n                  [--progress {full,minimal,off}] [--no-progress]\n                  [--no-activity-indicator] [--plain-spinner]\n                  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,checkpoint,rewind,branch,export,setup,storage,verify,version,scaffold,cron,debug,skill,identity,memory,graph,project-learning,mcp}\n                  ...\n\nPython-first OpenMinion runtime. Bare `openminion` opens the interactive CLI\nwith its default terminal renderer; piped input and `openminion run` execute\none-shot requests.\n\npositional arguments:\n  {config,api,acp,autonomy,browser,data,daemon,service,run,schedule,room,channel,sessions,sidecar,tools,toolctl,time,gateway,agent,agent-check,message,plugins,doctor,status,tasks,replay,check\n...[3950 characters cut]...\nume this interactive session, or run a\n                        one-shot turn under it\n  --resume RESUME_NAME, -c RESUME_NAME\n                        Resume the interactive session with this name\n  --dir DIR             Working directory for the interactive session and the\n                        tool root for a one-shot run; place it before the\n                        command\n  --add-dir ADD_DIR     Add an existing directory for read/write access in\n                        this process\n  --theme THEME         Theme variant override (e.g. light, dark). Top\n                        precedence - beats env and persisted preference.\n  --color {auto,always,never}\n                        Color policy for the default interactive terminal:\n                        auto, always, or never. Overrides color environment\n                        variables.\n  --demo                Use the built-in demo provider without external\n                        credentials\n  --no-context          Do not auto-load OPENMINION.md/AGENTS.md/CLAUDE.md\n                        project context\n  --no-update-check     Disable the cached startup update-available\n                        notification\n  --animation-provider ANIMATION_PROVIDER\n                        Activity animation provider id (default: openminion)\n  --animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
-  "ok": false
- },
- "agent": {
-  "id": "83d8b7f13d",
-  "verdict": {
-   "category": "needs_terminal",
-   "explanation": "The command is valid in OpenMinion 0.1.25; the help lists `--color {auto,always,never}`. It launches the interactive CLI, which exits with a usage error in the non-interactive sandbox. Run it from an interactive terminal to use the color setting.",
-   "evidence": "The help lists `--color {auto,always,never}` and `--no-interactive`. The command output is CLI usage rather than an unknown-option error.",
-   "fixed_code": ""
-  },
-  "raw_text": "openminion: {\"category\":\"needs_terminal\",\"explanation\":\"The command is valid in OpenMinion 0.1.25; the help lists `--color {auto,always,never}`. It launches the interactive CLI, which exits with a usage error in the non-interactive sandbox. Run it from an interactive terminal to use the color setting.\",\"evidence\":\"The help lists `--color {auto,always,never}` and `--no-interactive`. The command output is CLI usage rather than an unknown-option error.\",\"fixed_code\":\"\"}",
-  "stats": {
-   "input_tokens": 21435,
-   "output_tokens": 678,
-   "cache_read_tokens": 2896,
-   "llm_calls": 9,
-   "tool_calls": 2,
-   "tool_errors": 0,
-   "duration_ms": 13686
-  },
-  "run_id": "7107ce4b32024836b2781b77c9362159",
-  "seconds": 15.5,
-  "help_text": "$ openminion --help\nusage: openminion [-h] [--version] [--home-root HOME_ROOT]\n                  [--data-root DATA_ROOT] [--generated-root GENERATED_ROOT]\n                  [--config CONFIG] [--no-interactive]\n                  [--allow-unsandboxed-exec] [--profile AGENT]\n                  [--session SESSION] [--resume RESUME_NAME] [--dir DIR]\n                  [--add-dir ADD_DIR] [--theme THEME]\n                  [--color {auto,always,never}] [--demo] [--no-context]\n                  [--no-update-check]\n                  [--animation-provider ANIMATION_PROVIDER]\n                  [--animation ANIMATION] [--verbo\n...\n--animation ANIMATION\n                        Activity animation preset, or provider:preset\n                        shorthand\n  --verbosity {quiet,normal,verbose}\n                        Tool-block rendering verbosity. quiet hides tool\n                        blocks (end-of-turn summary still shown); normal\n                        truncates to 6 lines with /expand affordance\n                        (default); verbose shows full output up to a 200-line\n                        cap. Same effect as OPENMINION_VERBOSITY=<level>.\n  --progress {full,minimal,off}\n                        In-flight chrome level. full shows phase spinner +\n                        elapsed counter (default on TTY); minimal drops verb\n                        rotation but keeps elapsed; off suppresses all chrome.\n                        Auto-detects to off when stdin or stdout is piped.\n                        Same effect as OPENMINION_PROGRESS=<level>.\n  --no-progress         Shortcut for --progress off.\n  --no-activity-indicator\n                        Shortcut for --progress off.\n  --plain-spinner       Shortcut for --progress minimal. Drops verb rotation\n                        but keeps the elapsed counter.\n",
-  "changed_files": [],
-  "setup_log": [],
-  "trace": [
-   {
-    "t": 1796287933.59,
-    "event": "get_case"
-   },
-   {
-    "t": 1796287938.23,
-    "event": "cli_help",
-    "subcommand": "",
-    "exit_code": 0
-   },
-   {
-    "t": 1796287939.28,
-    "event": "approval",
-    "tool": "run_candidate",
-    "approved": true,
-    "approval_id": "call_zKLxqa1Zdthij8IFBd5vLu1P"
-   },
-   {
-    "t": 1796287939.87,
-    "event": "run_candidate",
-    "lang": "shell",
-    "code": "openminion --color auto",
-    "exit_code": 1,
-    "timed_out": false
-   }
-  ],
-  "model_calls": [
-   {
-    "t": 1796287930.25,
-    "seconds": 1.85,
-    "status": 200,
-    "request_id": "req_613a56bfa4384cd49f2ac3a941c9367b",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "entry",
-    "tokens": [
-     2318,
-     94
-    ]
-   },
-   {
-    "t": 1796287932.12,
-    "seconds": 1.26,
-    "status": 200,
-    "request_id": "req_92c61aa0132946f18fbb22c2ea3b7c66",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "freshness",
-    "tokens": [
-     549,
-     99
-    ]
-   },
-   {
-    "t": 1796287933.62,
-    "seconds": 0.84,
-    "status": 200,
-    "request_id": "req_8aaec928dbc0450191d526a18900e580",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     3167,
-     13
-    ]
-   },
-   {
-    "t": 1796287934.49,
-    "seconds": 0.96,
-    "status": 200,
-    "request_id": "req_a0cd7a3271214d4891203df7b9076aa9",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "repeat_nudge",
-    "tokens": [
-     407,
-     39
-    ]
-   },
-   {
-    "t": 1796287935.56,
-    "seconds": 1.07,
-    "status": 200,
-    "request_id": "req_02f21f4c1e9a4e4a9670b7eb99051cb1",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "closure",
-    "tokens": [
-     2463,
-     56
-    ]
-   },
-   {
-    "t": 1796287936.73,
-    "seconds": 1.07,
-    "status": 200,
-    "request_id": "req_e75d103be3734c1fabea3f91464509d8",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     3648,
-     18
-    ]
-   },
-   {
-    "t": 1796287938.26,
-    "seconds": 1.0,
-    "status": 200,
-    "request_id": "req_d2bc3352596943908db37b2e9d7902b8",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     2882,
-     26
-    ]
-   },
-   {
-    "t": 1796287939.9,
-    "seconds": 1.93,
-    "status": 200,
-    "request_id": "req_b5d46360369c474288b72d5774361ab4",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "continue",
-    "tokens": [
-     3271,
-     156
-    ]
-   },
-   {
-    "t": 1796287941.96,
-    "seconds": 1.79,
-    "status": 200,
-    "request_id": "req_73adfe0ec293479f8737851fe8bb51b0",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "closure",
-    "tokens": [
-     2730,
-     177
-    ]
-   }
-  ]
+  "ok": false,
+  "tty_run": {
+   "exit_code": null,
+   "seconds": 20.1,
+   "timed_out": true,
+   "output": "\n\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e\n\u2502 OpenMinion CLI  (v0.1.25)                            \u2502\n\u2502 interactive terminal  \u00b7  type-ahead queue enabled    \u2502\n\u2502                                                      \u2502\n\u2502 model:       gpt-6-luna                              \u2502\n\u2502 directory:   /tmp/docsrun-fe6d33dd5b11-p1al5008/work \u2502\n\u2502 permissions: default                                 \u2502\n\u2502 context:     AGENTS.md  (1130 bytes)                 \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nTip: / for commands \u00b7 @ to mention a file \u00b7 keep typing while a turn runs\nloaded project context from AGENTS.md; OpenMinion-native filename: OPENMINION.md\n\n\u276f Ask anything \u00b7 @ to mention a file \u00b7 / for commands\n\u25c6 openminion  \u00b7  model: gpt-6-luna  \u00b7  cwd: /tmp/docsrun-fe6d33dd5b11-p1al5008/w",
+   "ok": false
+  }
  },
  "verdict": {
   "category": "needs_terminal",
-  "explanation": "The command is valid in OpenMinion 0.1.25; the help lists `--color {auto,always,never}`. It launches the interactive CLI, which exits with a usage error in the non-interactive sandbox. Run it from an interactive terminal to use the color setting.",
-  "evidence": "The help lists `--color {auto,always,never}` and `--no-interactive`. The command output is CLI usage rather than an unknown-option error.",
-  "fixed_code": "",
-  "by": "agent"
+  "by": "rule:tty",
+  "explanation": "Without a terminal it printed its usage text and exited 1. Run again in a pseudo-terminal it kept running for 20 s, waiting for input, so it is interactive by design.",
+  "evidence": "\u256d\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256e"
  },
- "oneshot": {
-  "id": "83d8b7f13d",
-  "verdict": {
-   "category": "needs_terminal",
-   "explanation": "`openminion --color auto` is a valid CLI invocation, but it launches the interactive terminal rather than performing a standalone color check. In a clean sandbox without a TTY, the command cannot run as intended; try it from an interactive terminal with a provider configured.",
-   "evidence": "Help lists `--color {auto,always,never}`; the docs describe this option as applying to the \u201cinteractive terminal.\u201d",
-   "fixed_code": ""
-  },
-  "raw_text": "{\"category\":\"needs_terminal\",\"explanation\":\"`openminion --color auto` is a valid CLI invocation, but it launches the interactive terminal rather than performing a standalone color check. In a clean sandbox without a TTY, the command cannot run as intended; try it from an interactive terminal with a provider configured.\",\"evidence\":\"Help lists `--color {auto,always,never}`; the docs describe this option as applying to the \u201cinteractive terminal.\u201d\",\"fixed_code\":\"\"}",
-  "request_id": "req_5ce6178fd955445d905c59caf69b5995",
-  "usage": {
-   "prompt_tokens": 1406,
-   "completion_tokens": 102,
-   "total_tokens": 1508,
-   "prompt_tokens_details": {
-    "cached_tokens": 0,
-    "cache_write_tokens": 1403,
-    "audio_tokens": 0
-   },
-   "completion_tokens_details": {
-    "reasoning_tokens": 0,
-    "audio_tokens": 0,
-    "accepted_prediction_tokens": 0,
-    "rejected_prediction_tokens": 0
-   }
-  },
-  "seconds": 1.4,
-  "model_calls": [
-   {
-    "t": 1796287943.95,
-    "seconds": 1.38,
-    "status": 200,
-    "request_id": "req_5ce6178fd955445d905c59caf69b5995",
-    "attempt": 0,
-    "model": "gpt-6-luna",
-    "purpose": "You diagnose one failing example from th",
-    "tokens": [
-     1406,
-     102
-    ]
-   }
-  ]
+ "author_label": {
+  "category": "needs_terminal",
+  "note": "bare interactive launch, no TTY: usage and exit 1"
  }
 }

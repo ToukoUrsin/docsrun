@@ -9,7 +9,7 @@
  "run": {
   "id": "870e823532",
   "exit_code": 0,
-  "seconds": 17.6,
+  "seconds": 16.26,
   "timed_out": false,
   "output": "openminion: Order A-104 is ready.\nsession=sdk-tool-example\n",
   "ok": true

@@ -9,9 +9,9 @@
  "run": {
   "id": "5b4b5fa456",
   "exit_code": 1,
-  "seconds": 0.04,
+  "seconds": 0.06,
   "timed_out": false,
-  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-d9f4ebd296be-mppncb4k/work/_docsrun_030b05f0.py\", line 1, in <module>\n    first = agent.run(\"Remember that I write code in Iosevka 14.\")\n            ^^^^^\nNameError: name 'agent' is not defined. Did you mean: 'anext'?\n",
+  "output": "Traceback (most recent call last):\n  File \"/tmp/docsrun-eba10ea43dce-hpeq_2tx/work/_docsrun_5363b3b1.py\", line 1, in <module>\n    first = agent.run(\"Remember that I write code in Iosevka 14.\")\n            ^^^^^\nNameError: name 'agent' is not defined. Did you mean: 'anext'?\n",
   "ok": false
  },
  "verdict": {
@@ -19,5 +19,9 @@
   "by": "rule:fragment",
   "explanation": "A partial snippet: it uses 'agent' without creating it, so it shows a pattern rather than a runnable example.",
   "evidence": "NameError: name 'agent' is not defined. Did you mean: 'anext'?"
+ },
+ "author_label": {
+  "category": "fragment",
+  "note": "agent undefined"
  }
 }

@@ -12,7 +12,7 @@
  "run": {
   "id": "965b69fb68",
   "exit_code": 0,
-  "seconds": 3.87,
+  "seconds": 4.57,
   "timed_out": false,
   "output": "loaded: security-researcher-local-lab (2f3e82d89aae)\n",
   "ok": true

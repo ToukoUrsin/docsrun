@@ -13,7 +13,7 @@
  "run": {
   "id": "dab809747b",
   "exit_code": 0,
-  "seconds": 0.33,
+  "seconds": 0.41,
   "timed_out": false,
   "output": "0.1.25\n",
   "ok": true,

@@ -9,9 +9,9 @@
  "run": {
   "id": "09198d0c1e",
   "exit_code": 0,
-  "seconds": 10.29,
+  "seconds": 10.65,
   "timed_out": false,
-  "output": "operator: denying handoff of \"The launch plan itself is not present in the conversation or available in the workspace yet. Please locate/read the supplied launch plan if one is accessible, then review it for strengths, risks, missing assumptions, and concrete recommendations. If it isn't accessible, report that limitation and request the plan.\"\nopenminion: Confirmation denied. The action was not run.\n",
+  "output": "operator: denying handoff of 'Review the launch plan in the available workspace/files. Identify the plan and provide concise, actionable feedback on risks, gaps, sequencing, and measurable launch criteria. If no plan is available, report that clearly and say what material is needed.'\nopenminion: Confirmation denied. The action was not run.\n",
   "ok": true
  }
 }

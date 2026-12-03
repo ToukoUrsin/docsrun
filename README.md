@@ -1,19 +1,21 @@
 # docsrun
 
-Runs every code example in the OpenMinion 0.1.25 docs exactly as written, has an OpenMinion agent explain each failure, and counts a fix only after it runs.
+Runs every code example in the OpenMinion 0.1.25 docs exactly as written, explains each failure with rules, a pseudo-terminal re-run and an OpenMinion agent, and counts a fix only after it runs.
 
 **Live:** https://hk-2418.fly.dev (open any failing example and press *Run this example live*)
 
 ## The numbers
 
 <!-- numbers:start -->
-- **77 of 167** examples in the OpenMinion 0.1.25 docs ran as written (36 pages, tag 19ec40cd).
-- The other 90: has a value to fill in 41, interactive or long-running 22, needs an earlier step 9, needs a key, service or extra 8, docs are wrong for 0.1.25 4, partial snippet, not meant to run alone 3, model answer did not fit 2, openminion itself misbehaves 1.
-- Rules explained 62; the OpenMinion agent investigated 28 and gave a verdict on 28.
-- Fixes proven by re-running them in the sandbox: agent **1 of 7** proposed; one-call baseline (same facts, no tools) 0 of 1.
-- Verdict category matches the author's hand label: agent 17 of 28, one-call baseline 19 of 27.
-- Model: hk-llm-relay gpt-6-luna; 427 agent model calls, median 30.4 s per investigation, review took 2362 s. Source: `web/data/numbers.json`.
+- **78 of 167** examples in the OpenMinion 0.1.25 docs ran as written (36 pages, tag 19ec40cd).
+- The other 89: has a value to fill in 45, interactive or long-running 21, needs an earlier step 7, needs a key, service or extra 5, docs are wrong for 0.1.25 4, partial snippet, not meant to run alone 3, model answer did not fit 2, cause unclear 2.
+- Rules explained 74; the OpenMinion agent investigated 15 and gave a verdict on 15.
+- Fixes proven by re-running them in the sandbox: agent **0 of 4** proposed; one-call baseline (same facts, no tools) 0 of 2.
+- Verdict category matches the author's hand label: agent 10 of 15, one-call baseline 12 of 15.
+- Model: hk-llm-relay gpt-6-luna; 432 agent model calls, median 66.7 s per investigation, review took 2861 s. Source: `web/data/numbers.json`.
 <!-- numbers:end -->
+
+On this docs set the agent did not beat one model call with the same facts, and none of its fixes passed; the evidence steps (running every example, the pseudo-terminal re-run, running every fix) did the work. Details: FINDINGS.md, section 8.
 
 Every number above and on the site comes from one file, `web/data/numbers.json`, written by `docsrun publish` from the recorded review (`web/data/items/*.json` holds each example's run, verdict, agent steps and request ids).
 
@@ -77,7 +79,7 @@ Full write-up with steps, expected and actual results: [FINDINGS.md](FINDINGS.md
 - Real: every run, verdict, fix and request id in `web/data` comes from one recorded review of the unmodified OpenMinion 0.1.25 docs (tag `19ec40cd`). Live runs on the site are real runs on the server.
 - Model: the recorded review and the live site use gpt-6-luna through a capped OpenAI-compatible relay. The Cortensor Portal measurements in FINDINGS.md are separate real runs, with request ids.
 - Nothing is simulated. Three repros (`repro/instructions_cut.py`, `output_schema.py`, `tool_name_history.py`) use a local stand-in model to show what OpenMinion sends; the failures they show were first seen in the real review.
-- The verdict accuracy line compares against labels the author assigned by hand (`labels.json`), after reading each failure's output and, for most, the verdicts. Treat it as one reader's check, not a blind benchmark.
+- The verdict accuracy line compares against labels the author assigned by hand (`labels.json`), after reading each failure's output and, for most, the verdicts. Treat it as one reader's check, not a blind benchmark. Five labels were changed after docsrun's pseudo-terminal re-run showed a different cause than the author had assumed; each changed label says so in its note.
 
 ## Limits
 

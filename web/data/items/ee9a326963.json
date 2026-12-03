@@ -17,9 +17,9 @@
  "run": {
   "id": "ee9a326963",
   "exit_code": 0,
-  "seconds": 4.1,
+  "seconds": 4.56,
   "timed_out": false,
-  "output": "Exported config to /tmp/docsrun-64f2b9908bc4-dl863s59/work/openminion-config.yaml without embedded secrets; env vars remain authoritative.\n",
+  "output": "Exported config to /tmp/docsrun-4491f7303749-n0zlyl08/work/openminion-config.yaml without embedded secrets; env vars remain authoritative.\n",
   "ok": true
  }
 }

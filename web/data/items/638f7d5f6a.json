@@ -9,7 +9,7 @@
  "run": {
   "id": "638f7d5f6a",
   "exit_code": 1,
-  "seconds": 0.03,
+  "seconds": 0.04,
   "timed_out": false,
   "output": "bash: line 2: bundle-digest-from-preview: No such file or directory\n",
   "ok": false
@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder '<bundle-digest-from-preview>', which the reader replaces.",
   "evidence": "<bundle-digest-from-preview>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<angle-bracket> value"
  }
 }

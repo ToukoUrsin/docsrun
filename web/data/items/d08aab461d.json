@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder '<agent-id>', which the reader replaces.",
   "evidence": "<agent-id>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<angle-bracket> value"
  }
 }

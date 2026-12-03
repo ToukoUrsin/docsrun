@@ -9,7 +9,7 @@
  "run": {
   "id": "f7b1d74714",
   "exit_code": 0,
-  "seconds": 3.27,
+  "seconds": 3.58,
   "timed_out": false,
   "output": "loaded: sample (8471ddbbe9fe)\n",
   "ok": true

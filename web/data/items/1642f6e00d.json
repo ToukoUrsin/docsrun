@@ -12,9 +12,9 @@
  "run": {
   "id": "1642f6e00d",
   "exit_code": 0,
-  "seconds": 2.3,
+  "seconds": 2.07,
   "timed_out": false,
-  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-local-lab\",\n  \"version_hash\": \"2ecabd19d20a2bc1aeddc2e17667b423aae51c4b0af622fe7c2af5faa1156b5d\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"lint.warning:risk.high_draft:high-risk draft skills should require explicit confirmation before side effects\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
+  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-local-lab\",\n  \"version_hash\": \"c80e0f2ac4fa3cfbac3ce1c68911a26b86452f6057058371653939adb3f98375\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"lint.warning:risk.high_draft:high-risk draft skills should require explicit confirmation before side effects\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
   "ok": true,
   "setup": [
    {

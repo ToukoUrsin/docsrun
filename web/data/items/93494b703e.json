@@ -14,9 +14,9 @@
  "run": {
   "id": "93494b703e",
   "exit_code": 1,
-  "seconds": 3.72,
+  "seconds": 5.01,
   "timed_out": false,
-  "output": "openminion: internal error: ValueError: workspace boundary is unavailable: /tmp/docsrun-d47ade4af51a-2rz0r1rs/work/PATCH_DIR (rerun with --verbosity verbose for a traceback)\n",
+  "output": "openminion: internal error: ValueError: workspace boundary is unavailable: /tmp/docsrun-4babec505a36-9od1bndc/work/PATCH_DIR (rerun with --verbosity verbose for a traceback)\n",
   "ok": false
  },
  "verdict": {
@@ -24,5 +24,9 @@
   "explanation": "Contains the placeholder 'TASK_ID', which the reader replaces.",
   "evidence": "TASK_ID",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "PATCH_DIR / TASK_ID"
  }
 }

@@ -9,7 +9,7 @@
  "run": {
   "id": "294c5f32c7",
   "exit_code": 2,
-  "seconds": 0.03,
+  "seconds": 0.04,
   "timed_out": false,
   "output": "bash: -c: line 2: syntax error near unexpected token `newline'\nbash: -c: line 2: `openminion status tokens --session-id <session-id> --run-id <run-id>'\n",
   "ok": false
@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder '<session-id>', which the reader replaces.",
   "evidence": "<session-id>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<angle-bracket> value"
  }
 }

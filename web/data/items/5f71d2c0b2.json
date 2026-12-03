@@ -12,7 +12,7 @@
  "run": {
   "id": "5f71d2c0b2",
   "exit_code": 0,
-  "seconds": 0.34,
+  "seconds": 0.31,
   "timed_out": false,
   "output": "0.1.25\n",
   "ok": true,

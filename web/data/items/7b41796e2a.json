@@ -19,5 +19,9 @@
   "explanation": "Contains the placeholder '<session-id>', which the reader replaces.",
   "evidence": "<session-id>",
   "by": "rule:placeholder"
+ },
+ "author_label": {
+  "category": "placeholder",
+  "note": "<angle-bracket> value"
  }
 }

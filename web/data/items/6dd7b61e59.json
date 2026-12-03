@@ -9,7 +9,7 @@
  "run": {
   "id": "6dd7b61e59",
   "exit_code": 0,
-  "seconds": 3.56,
+  "seconds": 4.22,
   "timed_out": false,
   "output": "AGENT ID             | DISPLAY NAME         | STATUS          | PID        | ADDRESS\n--------------------------------------------------------------------------------\n",
   "ok": true

@@ -9,9 +9,9 @@
  "run": {
   "id": "c9783ccb40",
   "exit_code": 0,
-  "seconds": 0.29,
+  "seconds": 0.32,
   "timed_out": false,
-  "output": "Initialized config at /tmp/docsrun-efbf9abd0097-b6hdmosm/work/.openminion/agents.json (storage: /tmp/docsrun-efbf9abd0097-b6hdmosm/work/.openminion/state/openminion.db)\n",
+  "output": "Initialized config at /tmp/docsrun-63ca9758c97f-8kl8ry47/work/.openminion/agents.json (storage: /tmp/docsrun-63ca9758c97f-8kl8ry47/work/.openminion/state/openminion.db)\n",
   "ok": true
  }
 }

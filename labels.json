@@ -8,8 +8,8 @@
   "note": "uses agent without creating it"
  },
  "357afd04a6": {
-  "category": "doc_bug",
-  "note": "Common Commands: config init writes ./.openminion, bare launch reads ~/.openminion; the listed sequence cannot work"
+  "category": "needs_terminal",
+  "note": "relabelled after the pty run: in a terminal the bare launch opens the setup wizard (it ignores the ./.openminion config that config init wrote, finding 1); it fails only without a terminal"
  },
  "40019f1cb6": {
   "category": "needs_service",
@@ -24,8 +24,8 @@
   "note": "with a config and no TTY the bare launch prints usage and exits 1; interactive by design"
  },
  "8dd4bcb5d3": {
-  "category": "needs_terminal",
-  "note": "--add-dir requires a TTY"
+  "category": "placeholder",
+  "note": "relabelled after the pty run: in a terminal it fails on ../shared, the reader's own directory"
  },
  "9d20a30f31": {
   "category": "depends_on_earlier",
@@ -336,12 +336,12 @@
   "note": "/path/to"
  },
  "4b82ed016c": {
-  "category": "needs_terminal",
-  "note": "bare interactive launch with --profile, no TTY"
+  "category": "depends_on_earlier",
+  "note": "relabelled after the pty run: in a terminal it fails with Unknown agent profile; the page's manual step (copy the agent entry from profile.json into the config) was not done"
  },
  "bdf7586f1d": {
-  "category": "needs_terminal",
-  "note": "bare interactive launch with --profile, no TTY"
+  "category": "depends_on_earlier",
+  "note": "relabelled after the pty run: in a terminal it fails with Unknown agent profile; the page's manual step (copy the agent entry from profile.json into the config) was not done"
  },
  "3c99715023": {
   "category": "model_output",
@@ -360,7 +360,7 @@
   "note": "graph view starts a server and serves; the setup lines now run, so it works as written"
  },
  "91cebae9d8": {
-  "category": "needs_terminal",
-  "note": "bare interactive launch with a profile; without a TTY it prints usage (finding 6)"
+  "category": "depends_on_earlier",
+  "note": "relabelled after the pty run: in a terminal it fails with Unknown agent profile; the page's manual step (copy the agent entry from profile.json into the config) was not done"
  }
 }

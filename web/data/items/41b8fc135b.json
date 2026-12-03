@@ -9,7 +9,7 @@
  "run": {
   "id": "41b8fc135b",
   "exit_code": 0,
-  "seconds": 3.4,
+  "seconds": 3.58,
   "timed_out": false,
   "output": "loaded: security-reviewer-readonly (d781cb170382)\n",
   "ok": true

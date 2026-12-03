@@ -17,7 +17,7 @@
  "run": {
   "id": "c4d1a33eb6",
   "exit_code": 2,
-  "seconds": 0.6,
+  "seconds": 0.62,
   "timed_out": false,
   "output": "Setup failed: Missing credential for Custom OpenAI-compatible endpoint. Export OPENAI_COMPATIBLE_API_KEY or confirm local config storage interactively.\n",
   "ok": false
@@ -27,5 +27,9 @@
   "explanation": "Needs a credential, an optional extra or a network service the sandbox does not have.",
   "evidence": "Setup failed: Missing credential for Custom OpenAI-compatible endpoint. Export OPENAI_COMPATIBLE_API_KEY or confirm local config storage interactively.",
   "by": "rule:needs_service"
+ },
+ "author_label": {
+  "category": "needs_service",
+  "note": "custom endpoint key; example.test is a placeholder host"
  }
 }

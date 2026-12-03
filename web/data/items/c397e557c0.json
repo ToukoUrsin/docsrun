@@ -9,9 +9,9 @@
  "run": {
   "id": "c397e557c0",
   "exit_code": 0,
-  "seconds": 2.13,
+  "seconds": 2.19,
   "timed_out": false,
-  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-readonly\",\n  \"version_hash\": \"44ac240d72d32e21ca228c1ffe16f9e96f0a3fda00e9809377717f7daa77b72d\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
+  "output": "{\n  \"ok\": true,\n  \"skill_id\": \"security-researcher-readonly\",\n  \"version_hash\": \"f85ae35d2f6a1f2008669e03170234a42e48f824871f244b2f6143de6faf7a30\",\n  \"warnings\": [\n    \"parse.warning:companion_metadata_unavailable\",\n    \"admission.pending\"\n  ],\n  \"repository_root\": null\n}\n",
   "ok": true
  }
 }
