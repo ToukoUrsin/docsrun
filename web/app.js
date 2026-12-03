@@ -27,7 +27,7 @@ const ABOUT = {
 };
 const stamp = (cat, big) => { const [t, c] = STAMP[cat] || [cat, "other"]; return '<span class="stamp ' + c + (big ? " big" : "") + '">' + esc(t) + "</span>"; };
 const proven = (big) => '<span class="stamp proven' + (big ? " big" : "") + '">Fix proven</span>';
-const where = (it) => esc(it.page) + ", line " + it.line;
+const where = (it) => esc(it.page).replace(/\//g, "/<wbr>") + ", line " + it.line;
 
 function setNav(name) {
   document.querySelectorAll(".nav a").forEach((a) => {
@@ -60,7 +60,7 @@ async function report() {
     "</div>" +
     '<h1><span class="n">' + n.ran_as_written + "</span> of " + n.examples + " examples ran as written.</h1>" +
     '<p class="lead">The other ' + n.failed_as_written + " failed. Rules explained the obvious ones; an OpenMinion agent investigated the rest with the docs, the CLI and the installed source, and proposed fixes. " +
-      "A fix counts only when it runs: " + a.fixes_verified + " of " + a.fixes_proposed + " passed the sandbox re-run.</p>" +
+      "A fix counts only when it runs: " + a.fixes_verified + " of " + a.fixes_proposed + " passed the sandbox re‑run.</p>" +
     "<h2>Why " + n.failed_as_written + " examples failed</h2>" +
     '<table><thead><tr><th>Verdict</th><th>Meaning</th><th class="barcell"></th><th style="text-align:right">Count</th></tr></thead><tbody>' + rows + "</tbody></table>" +
     '<p class="note" style="margin-top:14px">Plus <a href="#/c/ran">' + n.ran_as_written + " that ran</a>. Every row opens the examples behind it, and every example shows its run, its verdict and the agent's steps.</p>" +
