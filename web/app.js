@@ -196,4 +196,4 @@ function route() {
 }
 window.addEventListener("hashchange", route);
 route();
-get("/data/numbers.json").then((n) => { document.getElementById("foot-run").textContent = "Recorded run: " + n.model + ", " + (n.agent.model_calls + n.oneshot.asked) + " model calls."; }).catch(() => {});
+get("/data/numbers.json").then((n) => { document.getElementById("foot-run").textContent = "Recorded run: " + n.model + ", " + (n.agent.model_calls + n.oneshot.asked) + " model calls (agent " + n.agent.model_calls + ", baseline " + n.oneshot.asked + ")."; }).catch(() => {});
