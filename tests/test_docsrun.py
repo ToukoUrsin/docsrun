@@ -181,5 +181,14 @@ class SetupStateTest(unittest.TestCase):
         self.assertEqual(c.output.strip(), "k=1")
 
 
+class CategoryTest(unittest.TestCase):
+    def test_near_miss_categories(self):
+        from docsrun.investigate import parse_verdict
+        v = parse_verdict('openminion: {"category": "example/model-output mismatch", "explanation": "x"}')
+        self.assertEqual(v.category, "model_output")
+        self.assertEqual(parse_verdict('{"category": "Doc bug", "explanation": "x"}').category, "doc_bug")
+        self.assertIsNone(parse_verdict('{"category": "weird", "explanation": "x"}'))
+
+
 if __name__ == "__main__":
     unittest.main()

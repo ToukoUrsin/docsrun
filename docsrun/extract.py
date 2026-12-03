@@ -138,7 +138,7 @@ def example_scripts(root: Path) -> list[Item]:
     items = []
     for p in sorted((root / "examples").rglob("*.py")):
         text = p.read_text(encoding="utf-8", errors="replace")
-        if "__main__" not in text:
+        if "__main__" not in text or p.name == "__main__.py":  # a package entry point runs with -m, not as a file
             continue
         rel = str(p.relative_to(root))
         cmd = f"python {rel}"
@@ -155,5 +155,7 @@ def extract_tree(root: Path, files: list[str] | None = None) -> list[Item]:
     items: list[Item] = []
     for rel in files:
         items.extend(extract_page(root, rel))
-    items.extend(example_scripts(root))
+    # Example scripts no page tells the reader how to run are run bare; the ones a page runs are covered there.
+    on_pages = {w for it in items if it.kind == "shell" for w in it.code.split() if w.startswith("examples/") and w.endswith(".py")}
+    items.extend(e for e in example_scripts(root) if e.page not in on_pages)
     return items

@@ -223,6 +223,20 @@ ALIASES = {"explanation": ("explanation", "reason", "cause", "verdict", "summary
            "fixed_code": ("fixed_code", "fix", "fixed", "corrected", "corrected_code")}
 
 
+CATEGORIES = Category.__args__
+
+
+def _category(value) -> str | None:
+    """Map near-misses such as "example/model-output mismatch" or "Doc bug" onto a known category."""
+    if not isinstance(value, str):
+        return None
+    norm = re.sub(r"[^a-z]+", "_", value.lower()).strip("_")
+    if norm in CATEGORIES:
+        return norm
+    hits = [c for c in CATEGORIES if c in norm]
+    return hits[0] if len(hits) == 1 else value
+
+
 def parse_verdict(text: str) -> Verdict | None:
     """Accept the verdict JSON even when the final-answer pass renames a field or adds a prefix."""
     m = re.search(r"\{.*\}", text or "", re.S)
@@ -234,7 +248,7 @@ def parse_verdict(text: str) -> Verdict | None:
         return None
     if not isinstance(raw, dict):
         return None
-    data = {"category": raw.get("category")}
+    data = {"category": _category(raw.get("category"))}
     for key, names in ALIASES.items():
         data[key] = next((str(raw[n]) for n in names if isinstance(raw.get(n), (str, int, float)) and str(raw[n]).strip()), "")
     try:
